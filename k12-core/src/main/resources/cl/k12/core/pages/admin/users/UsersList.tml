@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de usuarios">
+	<div id="UsersManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">Grupos y Usuarios </div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<div id="toolBar" t:type="icore/toolBar" source="toolBarButtons">
+				<t:icore.toolbar.Button 
+					title="Listar Grupos" 
+					text="Listar Grupos" 
+					onclick="UsersList.goTo(UsersList.listGroupsURL);"
+					clientId="listGroups">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Agregar un Usuario" 
+					text="Agregar Usuario" 
+					onclick="UsersList.goTo(UsersList.createNewUserURL);"
+					clientId="adduser">
+				</t:icore.toolbar.Button>
+				<t:remove>
+<!--				<t:icore.toolbar.Button-->
+<!--					title="Descargar" -->
+<!--					text="Descargar planilla" -->
+<!--					onclick="K12.showWindow($('massiveUserCreator').innerHTML,'hello',400,200);" -->
+<!--				/>-->
+				</t:remove>
+			</div>
+		  	<!-- <div id="ContentMenu">
+				<a title="Ver lista de Usuarios" href="#" id="um_listUsers" class="UserManager">Listar Usuarios</a>
+				<a title="Ver lista de Grupos" href="#" id="um_listGroups" class="UserManager">Listar Grupos</a>
+				<div class="ra_line"/>
+				<a title="Agregar un Usuario" href="#" id="um_addUser" class="UserManager">Agregar Usuario</a>
+				<a title="Agregar Usuarios por listado" href="#" id="um_addList" class="UserManager">Agregar Archivo</a>
+				<a title="Crear nuevo Grupo" href="#" id="um_addGroup" class="UserManager">Crear Grupo</a>
+				<div class="ra_line"/>
+			</div>-->
+			
+			<div class="actionMessages">
+				<div id="messagePlace" style="display: none;">Mensaje de acciones</div>
+			</div>
+			
+			<div id="horizontal_bar"/>
+			
+			<div id="${usersContainerId}">
+			
+				<div t:type="grid" t:source="users" t:row="currentUser"
+					t:exclude="id,plainPassword,email,modifiable,rut,birthday,firstName,lastName,secondLastName,phoneNumber,cellNumber" 
+					t:add="type,edit" 
+					t:reorder="username,displayName,completeName,type,active,edit"
+					rowsPerPage="10"
+					inPlace="true"
+					pagerPosition="bottom">
+					<p:completeNameCell>
+						${currentUser.completeName}
+					</p:completeNameCell>
+					<p:typeCell>
+						${userPrivileges}
+					</p:typeCell>
+					<p:activeCell>
+						<t:if test="currentUser.active">
+							<div class="user_able" title="Activo"/>
+						<p:else>
+							<div class="user_unable" title="Inactivo"/>
+						</p:else>
+						</t:if>
+					</p:activeCell>
+					<p:editCell>
+						<a class="user_change" id="user_bubble_button_${currentUser.id}" title="Modificar la Información de este Usuario" shape="rect" href="#" onclick="return false;"> </a>
+						<div class="userDialog" id="user_bubble_${currentUser.id}" style="display: none;">
+							<div class="userDialogContent">
+								<a class="userButton userDetail" href="#" t:type="pagelink" page="icore/admin/users/view" context="currentUser.id">Ver Detalle</a>
+								<a class="userButton userEdit" href="#" t:type="pagelink" page="icore/admin/users/edit" context="currentUser.id">Editar Información</a>
+								<t:ck.remove><a class="userButton userDelete" href="#" t:type="eventlink" event="deleteUser" context="currentUser.id">Eliminar Usuario</a></t:ck.remove>
+							</div>
+						</div>
+					</p:editCell>
+					<p:empty>
+						<div class="message">
+							No hay usuarios creados.
+						</div>
+					</p:empty>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div style="display:none;">
+		<div id="massiveUserCreator">
+			<iframe src="${multiUserCreatorURL}" style="border: 0;"></iframe>
+		</div>
+	</div>	
+</html>

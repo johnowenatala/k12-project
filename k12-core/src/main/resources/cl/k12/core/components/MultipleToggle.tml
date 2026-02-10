@@ -1,0 +1,13 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div class="multiToggleContainer ${extraCSSClasses}" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<a href="javascript:void(0)" class="btn" title="${title}"></a>
+	<div id="${dialogClientId}" class="menuDialog" style="display: none;">
+		<div class="menuDialogContent">
+			<span>${title}</span>
+			<t:loop source="enumValues" value="currentValue">
+				<a t:type="actionLink" context="contextList" class="${currentValueCSSClass}" title="${currentValueTitle}">${currentValueText}</a>
+			</t:loop>
+		</div>
+	</div>
+</div>

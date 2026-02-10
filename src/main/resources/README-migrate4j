@@ -1,0 +1,28 @@
+Quick Start
+Configure migrate4j
+
+Manually apply the following SQL to your database:
+
+create table migrate4j (version int primary key);
+insert into migrate4j values (0);
+
+Create a file named migrate4j.properties and add the following text (replacing the values in [brackets] with actual values for your database.
+
+connection.url=[jdbc connection url such as "jdbc:mysql://localhost:3306/mydb"]
+connection.driver=[jdbc driver class name such as "com.mysql.jdbc.Driver"]
+connection.username=[username]
+connection.password=[password]
+migration.package.name=cl.k12.migrations
+database.version.table=migrate4j
+
+Save this file to the source directory of your project.
+
+Apply the migration
+
+Locate migrate4j.jar, commons-logging.jar and the jar for your JDBC database driver (the following assumes these are in your projects source directory). To apply Migration_1, run the following command from the command line:
+
+java -cp .:mysql.jar:migrate4j.jar:lib/commons-logging.jar com.eroi.migrate.Engine
+
+Your database should now include simple_table. To remove the table, rerun the Engine with a target version of 0:
+
+java -cp .:mysql.jar:migrate4j.jar:lib/commons-logging.jar com.eroi.migrate.Engine 0

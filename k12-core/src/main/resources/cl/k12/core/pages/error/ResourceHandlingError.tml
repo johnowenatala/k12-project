@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Error">
+	<t:block id="errorBlock">
+	<p style="color: red;"><t:if test="message">${message}<t:parameter name="else">Ha ocurrido un error y el material pedido no ha podido ser manejado.</t:parameter></t:if></p>
+	</t:block>
+	<t:delegate to="block:errorBlock" />
+</html>

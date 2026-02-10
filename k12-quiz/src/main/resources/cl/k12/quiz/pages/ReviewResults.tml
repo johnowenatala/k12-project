@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="message:pageTitle" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<div t:type="icore/progressiveDisplay">
+			<div id="quizZone" t:id="quizZone" t:type="zone" update="show">
+				<h2>${message:quizTitle} - ${quiz.title}</h2>
+				<p class="quizIdentification">
+					<strong>${quiz.grade.name}</strong>
+					- ${quiz.subject.name}
+				</p>
+				<p>${message:subTitle}</p>
+				<a t:type="pageLink" t:mixins="icore/likeButton" t:page="quiz/ViewQuiz" t:context="prop:quiz.id" class="review" title="${message:viewQuizButton-title}">${message:viewQuizButton-text}</a>
+				<!-- por ahora no se puede eliminar una prueba que ya se puede tomar -->
+				<a t:type="actionLink" t:mixins="icore/likeButton" t:disabled="true" t:id="editQuiz" class="edit" title="${message:editQuizButton-title}">${message:editQuizButton-text}</a>
+				<a t:type="actionLink" t:mixins="icore/likeButton" t:id="openCloseQuiz" zone="quizZone" class="prop:openCloseButtonClass" title="prop:openCloseButtonTitle">${openCloseButtonText}</a>
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+					<div class="taskZoneBody">
+						<form t:type="form" t:zone="prop:quizReviewAnswersId" t:id="updateQuizResultsForm">
+							<div>
+								<h4>${message:qualificationCalculation}</h4>
+								<div class="qualificationConditions">
+									<label t:type="label" for="minimumQualification" />:
+									<input t:type="textfield" t:id="minimumQualification" value="quiz.minimumQualification" size="3" />
+								</div>
+								<div class="qualificationConditions">
+									<label t:type="label" for="maximumScore" />:
+									<input t:type="textfield" t:id="maximumScore" value="quiz.maximumScore"  size="3" />
+								</div>
+								<hr />
+								<p><small>${message:demandLevel-pretext}<strong>${message:demandLevel-label}</strong>${message:demandLevel-posttext}</small></p>
+								<!--Slider-->
+								<div t:type="icore/Slider" values="demandLevels" value="quiz.demandLevel" encoder="demandLevelsPrinter" />
+								<button t:type="icore/buttonSubmit" class="update" value="updateResults" title="${message:updateButton-title}">${message:updateButton-text}</button>
+							</div>
+						</form>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+				<t:if test="quiz.approved">
+				<a t:type="actionLink" t:mixins="icore/likeButton" t:id="sendResults" zone="quizZone" class="newmess" title="Envía los resultados a todos los alumnos que rindieron la evaluación">Enviar todos los resultados</a>
+				</t:if>
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+					<div class="taskZoneBody">
+						<h4>${message:resultsByStudent-title}</h4>
+						<p><small>${message:resultsByStudent-desc}</small></p>
+						<div id="${quizReviewAnswersId}" t:type="zone" t:id="quizReviewAnswers" t:update="show" class="quizReviewAnswers">
+							<t:grid t:source="quizResults" t:row="printableResult" t:add="details" t:exclude="time" t:inplace="true"  
+							t:rowsPerPage="20" t:pagerPosition="bottom">
+								<p:fullNameCell>
+									<div class="icon user_unable"></div> <a href="mailto:${printableResult.email}" title="${printableResult.email}">${printableResult.fullName}</a>
+								</p:fullNameCell>
+								<p:finishDateCell>
+									<span t:type="ck/tooltip" value="${finishDateTooltip}">${finishDate}</span>
+									<t:if test="timeExceded">
+										<span t:type="ck/tooltip" value="${timeExceded}"><span class="resultIcon fallBehind"></span></span>
+									</t:if>
+									<t:if test="printableResult.result.quizClosedAtSubmit">
+										<span t:type="ck/tooltip" value="${message:finishDate-quizClosed}"><span class="resultIcon outOfDate"></span></span>
+									</t:if>
+								</p:finishDateCell>
+								<p:scoreCell><t:output format="decimalFormat" value="printableResult.score" /></p:scoreCell>
+								<p:qualificationCell><t:output format="decimalFormat" value="printableResult.qualification" /></p:qualificationCell>
+								<p:detailsHeader></p:detailsHeader>
+								<p:detailsCell>
+									<a t:type="pageLink" t:page="quiz/ViewResult" t:context="resultDetailsContext" class="btn viewDetail" title="${message:viewDetailsButton-title}" target="_blank"></a>
+								</p:detailsCell>
+								<p:empty>${message:resultsByStudent-empty}</p:empty>
+							</t:grid>
+						</div>
+						<a t:type="actionLink" t:mixins="icore/likeButton" t:id="downloadSpreadsheet" class="download" title="${message:downloadAsSpreedsheetButton-title}" target="_blank">${message:downloadAsSpreedsheetButton-text}</a>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+					<div class="taskZoneBody">
+						<h4>${message:resultsByQuestion-title}</h4>
+						<p><small>${message:resultsByQuestion-desc}</small></p>
+						<div t:type="icore/progressiveDisplay">
+							<div t:type="zone" id="quizReviewAnswersByQuestion" t:id="quizReviewAnswersByQuestion" t:update="show" class="quizReviewAnswers">
+	<!--							<form t:type="form" zone="quizReviewAnswersByQuestion">-->
+	<!--								Preguntas por Unidad:-->
+	<!--								<select t:type="select" t:id="selectQuestionsUnit" model="quizUnits" value="selectedUnit" -->
+	<!--								zone="quizReviewAnswersByQuestion" blankOption="NEVER" style="width: 300px" />-->
+	<!--							</form> -->
+								<t:grid t:source="quizResultsByQuestion" t:row="printableQuestionResult" 
+								t:inplace="true" t:rowsPerPage="20" t:pagerPosition="bottom"
+								t:exclude="questionIndex, correctAnswersCount,incorrectResponsesCount,unansweredCount">
+	<!--							t:add="details" -->
+									<p:questionTextHeader>
+										${message:questionText-label}
+									</p:questionTextHeader>
+									<p:questionTextCell>
+										<div style="width: 360px">
+										${printableQuestionResult.questionIndex}.- <t:outputRaw value="printableQuestionResult.questionText" />
+										</div>
+									</p:questionTextCell>
+									<p:correctAnswersPercentCell>${printableQuestionResult.correctAnswersPercent}%</p:correctAnswersPercentCell>
+									<p:incorrectResponsesPercentCell>${printableQuestionResult.incorrectResponsesPercent}%</p:incorrectResponsesPercentCell>
+									<p:unansweredPercentCell>${printableQuestionResult.unansweredPercent}%</p:unansweredPercentCell>
+	<!--								<p:detailsHeader></p:detailsHeader>-->
+	<!--								<p:detailsCell>-->
+	<!--									<a class="btn viewDetail" title="Ver Detalle" t:type="actionLink" t:id="questionResultDetails" t:context="printableQuestionResult.question"></a>-->
+	<!--								</p:detailsCell>-->
+									<p:empty>${message:resultsByQuestion-empty}"</p:empty>
+								</t:grid>
+							</div>
+						</div>
+						<t:block id="loadingBlock">
+					        <div class="t-loading">${message:loading}</div>
+					    </t:block>
+						<a t:type="actionLink" t:mixins="icore/likeButton" t:id="downloadSpreadsheetByQuestion" class="download" title="${message:downloadAsSpreedsheetButton-title}" target="_blank">${message:downloadAsSpreedsheetButton-text}</a>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</html>

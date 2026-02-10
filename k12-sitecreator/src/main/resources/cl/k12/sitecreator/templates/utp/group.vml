@@ -1,0 +1,10 @@
+<h1>${title}</h1>
+<hr />
+<h2>${subtitle}</h2>
+<ul>
+	#foreach( $level in $levels )
+		<li>
+			<a href="${t.link($level.fullPath)}">${level.name}</a>
+		</li>
+	#end
+</ul> 

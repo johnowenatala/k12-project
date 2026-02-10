@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/messageslayout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Leer Mensaje">
+	<form t:type="form" t:id="messagesActions">
+		<div id="messagesMenubar">
+			<button t:type="icore/buttonSubmit" t:id="create" class="newmess" title="Crear un nuevo mensaje">Crear nuevo</button>
+			<button t:type="icore/buttonSubmit" t:id="replyTop" class="replymess" title="Responder este mensaje">Responder</button>
+			<button t:type="icore/buttonSubmit" t:id="forward" class="replymess" title="Reenviar este mensaje">Reenviar</button>
+			<button t:type="icore/buttonSubmit" t:id="delete" class="delete" title="Eliminar mensajes">Eliminar</button>
+		</div>
+		<hr />
+		<div id="messagesWriteBody">
+			<div>
+				<h6>
+					${messageSubject}
+					<t:if test="messageWithAttachments">
+						<a class="attachedFile" href="#attachedFileList"></a>
+					</t:if>
+				</h6>
+				<dl>
+					<dt>De:</dt>
+					<dd><t:icore.userPrinter user="message.from" inline="true" linkable="true" /></dd>
+					
+					<dt>Para:</dt>
+					<dd>
+						<t:loop source="destinataries" volatile="true" value="destinatary">
+							<t:icore.userPrinter user="destinatary" inline="true" linkable="true" />${destinatarySeparator}
+						</t:loop>
+					</dd>
+					
+					<dt>Fecha:</dt>
+					<dd><t:output value="messageDate" format="dateFormat"/></dd>
+					
+					<dt>Asunto:</dt>
+					<dd>${messageSubject}</dd>
+					
+				</dl>
+				<div id="messagesReadBody">
+					<t:outputRaw t:value="messageBody" />
+				</div>
+				<hr />
+				<t:if test="messageWithAttachments">
+					<div id="attachedFileList" class="attachedFileList">
+						<label>Adjuntos:</label>
+						<ul>
+							<li t:type="loop" t:source="containedFiles" t:value="containedFile" t:volatile="true">
+								<a t:type="eventLink" t:event="downloadContainedFile" t:context="containedFile.fileId" target="_blank">
+									<span class="attachedFile"></span>
+									<span class="attachedFileName">${containedFile.fileName}</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<hr />
+				</t:if>
+			</div>
+		</div>
+		<button t:type="icore/buttonSubmit" t:id="replyBottom" class="replymess" title="Responder este mensaje">Responder</button>
+	</form>
+</div>

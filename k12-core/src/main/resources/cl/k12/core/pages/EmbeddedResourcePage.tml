@@ -1,0 +1,6 @@
+<body xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<t:delegate to="prop:response" />
+	<t:block id="rawResponseBlock">
+		<t:outputraw value="rawResponseValue" />
+	</t:block>
+</body>

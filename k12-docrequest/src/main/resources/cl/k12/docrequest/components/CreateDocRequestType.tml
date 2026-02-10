@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" class="taskZone docRequestAdministrator">
+	<div class="taskZoneTop"></div>
+	<div class="taskZoneBody">
+		<h4>Agregar  nuevos tipos de documentos</h4>
+		<form t:type="form" t:id="create" t:zone="docRequestTypesZone">
+			<label t:type="label" t:for="docTypeName">Nombre del documento:</label>
+			<input t:type="textfield" t:id="docTypeName" t:value="name" t:validate="required,maxlength=250" />
+			<button t:type="icore/buttonSubmit" class="add" t:id="save" title="Agregar Documento">Agregar</button>
+		</form>
+		<fieldset>
+			<legend>Documentos disponibles</legend>
+			<div t:type="zone" id="docRequestTypesZone" t:id="docRequestTypesZone" t:update="show">
+				<strong>Activos:</strong>
+				<div class="falseInput">
+					<ul>
+						<li t:type="loop" t:source="activeDocRequestTypes" t:value="docRequestType">
+							${docRequestType.name}
+							<a t:type="eventLink" t:context="docRequestType" t:event="deactivateDocRequestType" t:zone="docRequestTypesZone" title="${deactivateTitle}" class="inlineActionButton substractElement"></a>
+						</li>
+					</ul>
+				</div>
+				<strong>Inactivos:</strong>
+				<div class="falseInput">
+					<ul>
+						<li t:type="loop" t:source="deactivatedDocRequestTypes" t:value="docRequestType">
+							${docRequestType.name}
+							<a t:type="eventLink" t:context="docRequestType" t:event="activateDocRequestType" t:zone="docRequestTypesZone" title="${activateTitle}" class="inlineActionButton addElement"></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<small>
+				<b>Advertencia:</b>
+				Al desactivar documentos las solicitudes
+				existentes no se perderán. Sólo evitará que se realicen nuevas solicitudes
+				para ese tipo de documento.
+			</small>
+		</fieldset>
+	</div>
+	<div class="taskZoneBottom"></div>
+</div>

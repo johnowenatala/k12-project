@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Página no encontrada">
+	<div id="error404" title="No fue posible encontrar la Página o Material que busca">
+		<p id="errorExplanation">Puede intentar lo siguiente:</p>
+		<ul>
+			<li>Regrese a la página anterior.</li>
+			<li>Intente con otro botón del menú.</li>
+			<li>Si es usted autor o colaborador de la página o material requerido,
+				verifique su ubicación o existencia en el administrador de
+				materiales.</li>
+		</ul>
+		<p>
+			<small>Detalles: ${message}</small>
+		</p>
+	</div>
+</html>

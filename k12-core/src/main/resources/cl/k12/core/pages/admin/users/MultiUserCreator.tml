@@ -1,0 +1,16 @@
+<html xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<head>
+	<title>MultiUserCreator</title>
+	</head>
+	<body>
+	<p><a href="${massiveUserCreationFileDownloadURL}">Descargar planilla para completar</a></p>
+		<t:form >
+			<t:errors/>
+			<input t:type="upload" t:value="uploadedMassiveUserCreationFile" validate="required" />
+			<br/>
+			<input type="submit" value="Upload" />
+		</t:form>
+		<!-- aqui se desplagaria todos los archivos subidos de carga de usuarios ... 
+		aun no se bien como hacer esto :D -->
+	</body>
+</html>

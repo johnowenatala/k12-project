@@ -1,0 +1,9 @@
+<h1>${title}</h1>
+<p>Asignaturas:</p>
+<ul>
+#foreach( $course in $courses )
+	<li>
+		<a href="${t.link($course.fullPath)}">${course.name}</a>
+	</li>
+#end
+</ul>

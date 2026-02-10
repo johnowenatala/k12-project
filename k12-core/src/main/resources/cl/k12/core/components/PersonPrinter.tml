@@ -1,0 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<t:unless test="anonymous">
+		<strong>
+		<span t:type="ck/tooltip" value="prop:moreUserInfo">
+			<a class="k12links" t:type="pagelink" page="icore/admin/users/view" context="user" disabled="notLinkable">${user.displayName}</a>
+		</span>
+		</strong>
+	<p:else>
+		<strong>${anonymousUser.name}</strong>
+	</p:else>
+	</t:unless>
+
+</html>

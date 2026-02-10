@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<a id="notificationDisplayControl"><span id="dcleft"></span><span id="dccenter">${unreadCount}</span><span id="dcright"></span></a>
+	<div id="viewnotes" style="display: none;">
+		<div>
+			<div>
+			</div>
+			<div id="viewnotesTop">
+			</div>
+			<div id="viewnotesMid">
+				<div id="notesDetail">
+					<div id="iconNotes">
+					</div>
+					<div>
+						<t:delegate to="block:notificationListBlock"/>
+					</div>
+				</div>
+			</div>
+			<div id="viewnotesBot">
+			</div>
+		</div>
+	</div>
+	<t:block id="notificationListBlock">
+		<div id="dataNotes">
+			<h6>Notificaciones <span>(${unreadCount})</span></h6>
+			<hr/>
+			<p>
+				<strong class="public">Públicas</strong>
+				<span>(${publicUnreadCount})</span>
+				/ <strong class="private">Privadas</strong>
+				<span>(${privateUnreadCount})</span>
+			</p>
+		</div>
+		<div id="activeNotes" t:type="zone">
+			<div class="singleNote ${siteNotificationCSSClass} ${readStatusCSSClass}" id="siteNotificationDiv-${siteNotificationController.siteNotification.id}" t:type="loop" t:source="siteNotificationList" t:value="siteNotificationController">
+				<div class="singleNoteTop">
+				</div>
+				<div class="singleNoteMid">
+					<div class="singleNoteContent">
+						<small>
+							<t:output value="siteNotificationController.siteNotification.sentAt" format="dateFormat"/>
+						</small>
+						<div class="noteFrom">
+							<span t:type="icore/UserPrinter" t:user="siteNotificationController.siteNotification.from" t:linkable="false"/>
+						</div>
+						<div class="noteBody">
+							:<h6>${siteNotificationController.siteNotification.subject}</h6>
+							${siteNotificationMessage}
+						</div>
+					</div>
+					<hr/><span class="readeable">${siteNotificationPublicStatus}</span>
+					<t:if test="userIsAdmin">
+						<a t:type="actionLink" t:id="markAsRead" t:context="siteNotificationController.siteNotification" t:zone="activeNotes">No Leído</a>
+					</t:if>
+				</div>
+				<div class="singleNoteBot">
+				</div>
+			</div>
+			<a t:type="pagelink" t:page="icore/notifications/viewReceivedSiteNotifications">[ Ver Todas ]</a>
+		</div>
+	</t:block>
+	<t:block id="noNotifications">
+		<div>
+			El sitio no tiene notificaciones.
+		</div>
+	</t:block>
+</t:container>

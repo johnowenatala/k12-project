@@ -1,0 +1,86 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" t:title="Formulario de Entrega">
+	<t:block id="view">
+		<t:icore.CSSIncluder stylesheet="formboxCss"/>
+		<div id="homework">
+			<h3>${formbox.title}</h3>
+			<div class="taskZone">
+				<div class="taskZoneTop">
+				</div>
+				<div class="taskZoneBody">
+					<h4>${message:instructions}</h4>
+					<div id="formInstructions" t:type="outputRaw" value="formbox.instructions"></div>
+				</div>
+				<div class="taskZoneBottom">
+				</div>
+			</div>
+			<t:if test="formbox.file">
+				<div class="taskZone">
+					<div class="taskZoneTop">
+					</div>
+					<div class="taskZoneBody" id="workDL">
+						<h4>${message:downloadLink}</h4>
+						<p>
+							<a href="${downloadURL}">${fileName}</a>
+						</p>
+					</div>
+					<div class="taskZoneBottom">
+					</div>
+				</div>
+			</t:if>
+			<div class="taskZone">
+				<div class="taskZoneTop">
+				</div>
+				<div class="taskZoneBody" id="workUL">
+					<h4>${message:submit}</h4>
+					<t:delegate to="formBlock" />
+					<t:block id="homeworkForm">
+						<t:if test="errorMessage">
+							<div class="message errorMessage">
+								${errorMessage}
+							</div>
+						</t:if>
+						<form t:type="form" t:id="homeworkDrop">
+							<fieldset>
+								<t:if test="anonUser">
+									<t:icore.anonymousUserCompiler>
+										<t:icore.captcha />
+									</t:icore.anonymousUserCompiler>
+								</t:if>
+								<hr />
+								<div>
+									<label t:type="label" for="inputFile">${message:fileUpload}</label>
+									<input t:id="inputFile" t:type="upload" t:value="currentUserUploadedFile" />
+								</div>
+								<div>
+									<label for="comments">
+										${message:comments}
+									</label>
+									<textarea t:type="icore/richTextEditor" t:id="comments" t:value="entryComments" class="field" editorType="MESSAGES" useSiteCSS="false">
+									</textarea>
+								</div>
+							</fieldset>
+							<button t:id="sendFormButton" t:type="icore/buttonSubmit" title="Enviar" class="send" value="Enviar">Enviar</button>
+						</form>
+					</t:block>
+					<t:block id="successMessage">
+						<p>
+							Su entrega se ha realizado exitosamente. 
+							Si quiere, puede <a t:type="pagelink" t:page="icore/ViewCore" t:context="formbox.id">realizar otra entrega</a>.
+						</p>
+					</t:block>
+					<t:block id="noAnonymousDeliveries">
+						<p>
+							Lo sentimos, este buzón no permite entregas anónimas.
+						</p>
+					</t:block>
+				</div>
+				<div class="taskZoneBottom">
+				</div>
+			</div>
+		</div>
+	</t:block>
+	<t:block id="edit">
+		<div>
+		</div>
+	</t:block>
+</html>

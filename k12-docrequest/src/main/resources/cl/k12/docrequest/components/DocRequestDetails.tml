@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<tbody class="docRequest${docRequest.requestState}" id="${clientId}">
+		<tr class="docRequestRow">
+			<td class="spacer">
+			</td>
+			<td>
+				<t:output value="docRequest.requestDate" format="dateFormat" />
+			</td>
+			<td>
+				${docTypeName}
+			</td>
+			<td>
+				<strong>${requestState}</strong>
+			</td>
+			<td>
+				<t:if test="resoluted">
+					<t:output value="docRequest.lastChangeDate" format="dateFormat" />
+					<p:else>
+					-
+					</p:else>
+				</t:if>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="5" class="docRequestComment">
+				<div>
+					<t:if test="resoluted" negate="true">
+						<a t:type="eventlink" t:event="cancelDocRequest" t:context="docRequest"
+							t:zone="prop:zone" class="statusButton cancelRequest">
+							Cancelar Solicitud
+						</a>
+					</t:if>
+					<t:if test="docRequest.documentComment">
+						<p>
+							<b>Comentario: </b>
+							${docRequest.documentComment}
+						</p>
+					</t:if>
+					<t:if test="resoluted">
+						<t:if test="docRequest.commentToUser">
+						<hr />
+							<p>
+								<b>Motivo: </b>
+								${docRequest.commentToUser}
+							</p>
+						</t:if>
+					</t:if>
+				</div>
+			</td>
+		</tr>
+	</tbody>
+</t:container>

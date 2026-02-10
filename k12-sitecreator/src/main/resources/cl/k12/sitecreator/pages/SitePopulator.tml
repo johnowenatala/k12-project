@@ -1,0 +1,32 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter"
+title="Site creator" hideLogin="true">
+
+<t:EnvironmentChecker type="DB" />
+
+<t:if test="done">
+	<p><strong>La populación del sitio ${hostname} ha sido completada. Detalles:</strong></p>
+	<t:loop source="errors" value="var:msg">
+		<p style="color: red;"><t:outputraw value="var:msg" /></p>
+	</t:loop>
+	<t:loop source="messages" value="var:msg">
+		<p style="color: blue;">${var:msg}</p>
+	</t:loop>
+	<t:delegate to="block:formX" />
+	<p><a t:type="pageLink" t:page="Index" >Crear un nuevo sitio</a></p>
+	
+<p:else>
+	<t:delegate to="block:formX" />
+</p:else>
+</t:if>
+
+<t:block t:id="formX">
+	<t:form>
+		<p><t:select t:value="admin" t:model="localUsers" t:validate="required" /></p>
+		<button class="save" title="Popular" t:type="icore/buttonsubmit">
+		<t:if test="done">Reintentar<p:else>Popular sitio ${hostname}</p:else></t:if>
+		</button>
+		<p><a t:type="actionLink"></a></p>
+	</t:form>
+</t:block>
+
+</html>

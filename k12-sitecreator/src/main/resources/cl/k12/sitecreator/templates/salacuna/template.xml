@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="http://k12.cl/sitecreator/template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://k12.cl/sitecreator/template template.xsd">
+	
+	<groups>
+	</groups>
+<!--	<rootFolder home="">-->
+	<rootFolder home="/inicio del sitio/inicio">
+		<contactForm name="contactoGeneral" />
+		<folder name="institucional">
+			<document templateName="porpublicar.vml" name="proyecto educativo"
+				title="Proyecto Educativo" />
+			<document templateName="porpublicar.vml" name="visión"
+				title="Visión" />
+			<document templateName="porpublicar.vml" name="misión"
+				title="Misión" />
+		</folder>
+	
+		<folder name="admisión">
+			<contactForm name="contáctenos" />
+			<document templateName="porpublicar.vml" name="proceso"
+				title="Proceso de admisión" />
+			<document templateName="porpublicar.vml" name="requisitos"
+				title="Requisitos" />
+		</folder>
+	
+		<folder name="inicio del sitio">
+			<document templateName="inicio.vml" name="inicio"
+				title="Inicio" 
+				requires="/admisión/proceso,/contactoGeneral" />
+		</folder>
+		
+		<folder name="familias">
+			<document templateName="familias.vml" name="inicio familias" title="Inicio familias" requires="/familias/restringido/galerías,/familias/restringido/planificación,/familias/restringido/minuta" />
+			<folder name="restringido">
+				<folder name="galerías de imágenes">
+					<photoAlbum name="galería 1" />
+					<photoAlbum name="galería 2" />
+					<photoAlbum name="galería 3" />
+					<photoAlbum name="galería 4" />
+					<photoAlbum name="galería 5" />
+					<photoAlbum name="galería 6" />
+				</folder>
+				<document templateName="galerias.vml" name="galerías" title="Galerías de Imágenes"
+				requires="/familias/restringido/galerías de imágenes/galería 1,/familias/restringido/galerías de imágenes/galería 2,/familias/restringido/galerías de imágenes/galería 3,/familias/restringido/galerías de imágenes/galería 4,/familias/restringido/galerías de imágenes/galería 5,/familias/restringido/galerías de imágenes/galería 6" />
+				<file name="planificación" fileName="files/nuevo_documento_word.doc"/>
+				<file name="minuta" fileName="files/nuevo_documento_word.doc"/>
+			</folder>
+		</folder>
+
+		<folder name="niveles">
+<!--			<document templateName="salamenor.vml" name="Sala cuna menor" title="Sala Cuna Menor" />-->
+<!--			<document templateName="salamayor.vml" name="Sala cuna mayor" title="Sala Cuna Mayor"  />-->
+<!--			<document templateName="mediomenor.vml" name="medio menor" title="Nivel Medio Menor"/>-->
+<!--			<document templateName="mediomayor.vml" name="medio mayor" title="Nivel Medio Mayor"/>-->
+			<document templateName="salamenor.vml" name="Sala cuna menor" title="Sala Cuna Menor" requires="/familias/inicio familias" />
+			<document templateName="salamayor.vml" name="Sala cuna mayor" title="Sala Cuna Mayor" requires="/familias/inicio familias" />
+			<document templateName="mediomenor.vml" name="medio menor" title="Nivel Medio Menor" requires="/familias/inicio familias" />
+			<document templateName="mediomayor.vml" name="medio mayor" title="Nivel Medio Mayor" requires="/familias/inicio familias" />
+		</folder>
+
+		<!-- en quantity va el numero de profesores a crear, no cuantos se quieren en total -->
+		<teachers name="equipo" quantity="8" coursesQuantity="0">
+			<!--
+				en teachers se definen las siguientes variables para templates:
+				$teacherIndex - el índice del profesor actual, desde 1
+				$teacherQuantity - el total de profesores 
+				$courseIndex - el índice del curso actual, desde 1 
+				$courseQuantity - el total de cursos por profesor
+			-->
+			<!--
+				${t.link("/profesores/profesor $teacherIndex/asignatura
+				$courseIndex/guías")}
+			-->
+			<homeFolderTemplate name="educadora $teacherIndex">
+				<contactForm name="mi formulario de contacto" />
+				<news name="atención de apoderados" title="Atención de apoderados" />
+				<news name="reunión de apoderados" title="Reunión de apoderados" />
+				<file name="mi título" fileName="files/titulo.png" />
+				<document templateName="educadora.vml" name="mi página de inicio" title="[Ponga su nombre aquí]" />
+			</homeFolderTemplate>
+			<courseTemplate name="a$courseIndex">
+ 				<document templateName="porpublicar.vml" name="esto ya no se usa" title="" />
+			</courseTemplate>
+			<document templateName="equipo.vml" name="inicio equipo" title="Equipo Educativo" />
+		</teachers>
+		
+	</rootFolder>
+	<menu>
+		<container name="PEI">
+			<menu name="Proyecto Educativo" resourcePath="/institucional/proyecto educativo"/>
+			<menu name="Visión" resourcePath="/institucional/visión"/>
+			<menu name="Misión" resourcePath="/institucional/misión"/>
+		</container>
+		<menu name="Equipo Educativo" resourcePath="/equipo/inicio equipo" />
+		<container name="Niveles">
+			<menu name="Nivel Medio Menor" resourcePath="/niveles/medio menor"/>
+			<menu name="Nivel Medio Mayor" resourcePath="/niveles/medio mayor"/>
+			<menu name="Sala Cuna Menor" resourcePath="/niveles/Sala cuna menor"/>
+			<menu name="Sala Cuna Mayor" resourcePath="/niveles/Sala cuna mayor"/>
+		</container>
+		<container name="Admisión">
+			<menu name="Proceso" resourcePath="/admisión/proceso"/>
+			<menu name="Requisitos" resourcePath="/admisión/requisitos"/>
+			<menu name="Contáctenos" resourcePath="/admisión/contáctenos"/>
+		</container>
+		<menu name="Familias" resourcePath="/familias/inicio familias"/>
+		<container name="Comunidad">
+			<menu name="JUNJI" externalURL="http://www.junji.cl"/>
+			<menu name="Otros links" externalURL="http://www.google.cl"/>
+		</container>
+	</menu>
+</template>

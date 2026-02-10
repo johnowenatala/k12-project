@@ -1,0 +1,10 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_0_0.xsd"
+title="Creación y populación de sitios de k12" hideLogin="true">
+
+<t:EnvironmentChecker type="DB" />
+
+<p><a t:type="pageLink" t:page="SingleEmptySiteCreator" >Crear un nuevo sitio</a></p>
+<p><a t:type="pageLink" t:page="PreSitePopulator" >Popular un sitio existente</a></p>
+
+
+</html>

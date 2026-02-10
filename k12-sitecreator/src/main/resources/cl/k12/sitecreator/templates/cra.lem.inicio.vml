@@ -1,0 +1,20 @@
+<p><img src="${t.er('images/logoLEM.png')}" alt=""
+	align="left" /></p>
+<h3>Lectura, Escritura y Matemática</h3>
+<p>La Campaña de Lectura, Escritura y Matemática (LEM) constituye el
+marco estratégico para el diseño e implementación de las líneas de
+acción del Nivel de Básica. Bajo esta campaña, se han definido acciones
+universales y focalizadas, orientadas a fortalecer la implementación
+curricular</p>
+<ul>
+	<li><a href="${t.link('/CRA/LEM/2NT')}">Descarga de Módulos 2º
+	Nivel de Transición - Educación Parvularia.</a></li>
+	<li><a href="${t.link('/CRA/LEM/descarga de las 4 unidades de 1° básico')}">Descarga de las Cuatro
+	Unidades de Primero Básico</a></li>
+	<li><a href="${t.link('/CRA/LEM/descarga de las 4 unidades de 2° básico')}">Descarga de las Cuatro
+	Unidades de Segundo Básico</a></li>
+	<li><a href="${t.link('/CRA/LEM/descarga de las 4 unidades de 3° básico')}">Descarga de las Cuatro
+	Unidades de Tercero Básico</a></li>
+	<li><a href="${t.link('/CRA/LEM/descarga de las 4 unidades de 4° básico')}">Descarga de las Cuatro
+	Unidades de Cuarto Básico</a></li>
+</ul>

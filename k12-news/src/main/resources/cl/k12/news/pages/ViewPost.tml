@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="${post.title}" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<t:if test="post">
+			<h1 class="newsParentTitle">${post.newsParent.title}</h1>
+			<a t:type="pagelink" t:mixins="icore/likeButton" class="back" page="icore/viewcore" context="post.newsParent.id">Volver al Diario</a>
+			<div class="newPost" style="clear: both;">
+				<h3 class="postTitle">${post.title}</h3>
+				<span class="creado">(por </span>
+				<span class="autor"><t:icore.userPrinter user="post.publishedBy" /></span>
+				<span class="creado"> el <t:output value="post.publishedDate" format="dateFormat"/>)</span>
+				<div class="postContent">
+					<t:outputRaw value="post.content?.text" />
+				</div>
+				<t:if test="post.moreContent">
+					<a id="moreContent"></a>
+					<t:outputRaw value="post.moreContent.text" />
+				</t:if>
+			</div>
+			<hr />
+		<p:else>
+			<h2 class="postTitle">Esa noticia no está publicada.</h2>
+		</p:else>
+		</t:if>
+		<div t:type="icore/commentsWidget" for="post" canAdmin="editPermissions"></div>
+	</div>
+</html>

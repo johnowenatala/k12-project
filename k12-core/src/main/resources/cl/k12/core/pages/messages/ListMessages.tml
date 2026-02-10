@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/messageslayout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter"	messagebox="prop:messageBoxType">
+	<div id="messagesSearchbar">
+	</div>
+	<div t:type="zone" t:id="messageList" id="messageList" t:update="show">
+		<form t:type="form" t:id="messagesActions">
+			<div id="messagesMenubar">
+				<button t:id="createMessageButton" t:type="icore/buttonsubmit" class="newmess" title="Crear un nuevo mensaje">Crear nuevo</button>
+				<button t:id="deleteMessageButton" t:type="icore/buttonsubmit" class="delete" title="Eliminar mensajes">Eliminar</button>
+			</div>
+
+			<table class="notificactions">
+				<thead>
+					<tr>
+						<td class="check"/>
+						<td class="space"/>
+						<td class="author"><t:if test="inbox">${message:from}<p:else>${message:to}</p:else></t:if> :</td>
+						<td class="line">|</td>
+						<td class="subject">Asunto :</td>
+						<td class="line">|</td>
+						<td class="date"><t:if test="inbox">Recibido :<p:else>Enviado :</p:else></t:if></td>
+						<td class="line">|</td>
+						<td class="state">Estado</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr t:type="loop" t:source="messageRows" t:value="messageRow" t:encoder="messageRowEncoder" class="${messageClass}">
+						<td class="check">
+							<input t:type="checkbox" t:value="messageRow.checked"/>
+						</td>
+						<td class="icon" onclick="${messageViewAction}"><div></div></td>
+						<td class="author" onclick="${messageViewAction}">
+							<t:if test="inbox">
+								<t:icore.userPrinter user="messageRow.message.from" inline="true" linkable="false"/>
+								<p:else>
+									<t:loop source="partialMessageDestinataries" value="destinatary" volatile="true">
+										<t:icore.userPrinter user="destinatary" inline="true" linkable="false"/>${partialDestinatariesSeparator}
+									</t:loop>
+									${elipsis}
+								</p:else>
+							</t:if>
+						</td>
+						<td class="line" onclick="${messageViewAction}">|</td>
+						<td class="subject" onclick="${messageViewAction}"><a t:type="pagelink" t:page="icore/messages/View" t:context="viewContext">${messageRow.message.subject}</a> <t:if test="messageWithAttachments"><span class="attachedFile" title="${messageAttachmentsNames}"></span></t:if></td>
+						<td class="line" onclick="${messageViewAction}">|</td>
+						<td class="date" onclick="${messageViewAction}"><t:output value="messageDate" format="dateFormat"/></td>
+						<td class="line" onclick="${messageViewAction}">|</td>
+						<td class="state" onclick="${messageViewAction}"><a title="Leído" class="${messageIconClass}" href="#"> </a></td>
+						
+						<p:empty>
+							<tr class="new">
+								<td class="check"> </td>
+								<td colspan="8">${message:no-messages}</td>
+							</tr>
+						</p:empty>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+	</div>
+</html>

@@ -1,0 +1,10 @@
+<html t:type="icore/layout" title="Álbum de fotos &quot;${photoAlbum.title}&quot;" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" t:title="Document">
+	<t:block id="view">
+		<t:photoalbum.photoAlbumSlideShow photoAlbum="photoAlbum" />
+	</t:block>
+	
+	<t:block id="edit">
+		<div>
+		</div>
+	</t:block>
+</html>

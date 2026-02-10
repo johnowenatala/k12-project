@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="Modificar Formulario de Contacto" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+    <div id="resourceView">
+        <div class="message">
+            ${message:formBoxLinkIntro} <a t:type="pagelink" page="icore/viewcore" context="formbox.id">${message:here}</a>.
+        </div>
+        <div id="EditorMessages">
+            <t:if test="infoMessage">
+                <div class="message">
+                    ${infoMessage}
+                </div>
+            </t:if>
+            <t:if test="warningMessage">
+                <div class="message warningMessage">
+                    ${warningMessage}
+                </div>
+            </t:if>
+            <t:if test="errorMessage">
+                <div class="message errorMessage">
+                    ${errorMessage}
+                </div>
+            </t:if>
+            <t:if test="successMessage">
+                <div class="message successMessage">
+                    ${successMessage}
+                </div>
+            </t:if>
+        </div>
+        <div id="homework">
+            <h3>${message:homework-edit-title}</h3>
+            <form t:type="form" t:id="editFormBoxData" context="formbox.id">
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+		            <div class="taskZoneBody">
+						<h4>${message:formBox-editLegend}</h4>
+						<fieldset class="k12fieldset">
+							<div>
+								<label t:type="label" for="formboxName">${message:name}: </label>
+								<input t:id="formboxName" type="text" t:type="textfield" value="formbox.title"/>
+							</div>
+							<div>
+								<label t:type="label" for="instructions">${message:instructions}: </label>
+								<textarea t:clientId="instructions" t:id="instructions" t:type="icore/richTextEditor" t:value="formbox.instructions" t:editorType="MESSAGES" useSiteCSS="false">
+								${message:defaultInstructions}
+								</textarea>
+							</div>
+							<div>
+								<label t:type="label" for="allowAnonymousDeliveries">${message:allowAnonymousDeliveries}</label>
+								<input t:type="checkbox" t:id="allowAnonymousDeliveries" t:value="formbox.allowAnonymousDeliveries" class="checkbox"/>
+							</div>
+						</fieldset>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+		            <div class="taskZoneBody" id="workDL">
+		            	<h4>${message:homework-download-title}</h4>
+						<fieldset class="k12fieldset">
+							<div>
+								<t:if test="formbox.file">
+									<p>
+										${message:current-file} 
+										<a id="currentFile" href="${downloadURL}" target="_blank">${fileName}</a>
+										<a class="btn deletebtn"  title="Eliminar" t:type="actionlink" t:id="deleteFormFile"> </a>
+									</p>
+									<hr />
+								</t:if>
+								<label for="templateFile">${message:fileUpload}: </label>
+								<input t:id="inputFile" t:type="upload" t:value="uploadedFile" />
+								<t:if test="formbox.file">
+									<p>El archivo que acá seleccione reemplazará al archivo actual.</p>
+								</t:if>
+							</div>
+						</fieldset>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+				<div class="taskZone">
+					<div class="taskZoneTop"></div>
+		            <div class="taskZoneBody savebox">
+		            	<button t:type="icore/buttonSubmit" title="message:save" t:id="sendFormButton" class="save" value="Save">${message:save-changes}</button>
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+			</form>
+
+			<div class="taskZone">
+				<div class="taskZoneTop"></div>
+				<div class="taskZoneBody" id="workUL">
+					<div id="deliveriesTitle">
+						<h4>${message:formBox-submissions}</h4>
+						<p>Usuarios que ya han entregado sus archivos:</p>
+					</div>
+					<div style="display: none;">
+						<div t:type="zone" t:id="formboxFeedbackMessage" id="formboxFeedbackMessage"></div>
+					</div>
+					<t:block t:id="sendFeedbackBlock">
+						<div class="popup-content">
+							<form t:id="sendFeedbackForm" t:type="form" zone="deliveriesTable" context="deliveryData">
+								<div class="sendFeedback">
+									<p>Responda o envíele comentarios a <strong>${deliverPersonName}</strong> sobre el documento entregado</p>
+										<p><label t:type="label" for="feedbackContent">Mensaje</label><br />
+											<textarea style="width: 97%; height: 120px;" t:id="feedbackContent" t:type="icore/RichTextEditor" t:value="feedbackContent" t:editorType="MINI" useSiteCSS="false" rows="10" cols="75">blabla</textarea>
+										</p>
+								</div>
+								<div class="actionButtonsHolder">
+									<button t:type="icore/ButtonSubmit" class="feedback">Enviar Respuesta</button>
+									<a t:type="icore/javaScriptButton" class="cancel" code="K12.FormBox.closeFeedback();">Cancelar</a>
+								</div>
+							</form>
+						</div>
+					</t:block>
+					<t:zone t:id="deliveriesTable" t:update="show" id="deliveriesTable">
+						<table class="workcomment">
+							<thead>
+								<tr>
+									<td class="user">${message:username}</td>
+									<td class="archive">${message:uploadedDate}</td>
+									<td class="comment">${message:comments}</td>
+									<td class="button"></td>
+									<td class="button"></td>
+									<td class="button"></td>
+								</tr>
+							</thead>
+							<tbody>
+								<tr t:type="loop" t:source="deliveries" t:value="deliveryData" t:encoder="deliveryDataEncoder" t:empty="block:noDeliveriesBlock" class="new">
+									<td class="user">
+										<div></div>
+										<t:if test="deliveryData.user">
+											<t:icore.UserPrinter t:user="deliveryData.user"/>
+										<p:else>
+											<span t:type="ck/tooltip" value="prop:anonymousUserInfo">
+												${anonymousUserName}
+											</span>
+										</p:else>										
+										</t:if>
+										
+									</td>
+									<td><t:output value="deliveryData.deliveredAt" format="dateFormat"/></td>
+									<td><div t:type="outputRaw" value="deliveryData.observations"></div></td>
+									<td class="button">
+										<t:if test="deliveryData.feedbackSent">
+											<a title="Respuesta enviada" class="btn sentFeedbackbtn" rel="${deliveryData.id}"></a>
+										<p:else>
+											<a title="Enviar respuesta" class="btn feedbackbtn" rel="${deliveryData.id}"></a>
+										</p:else>
+										</t:if>
+									</td>
+									<td class="button"><a class="btn downloadbtn" title="Descargar" href="${deliveryDataFileURL}" target="_blank"> </a></td>
+									<td class="button"><a t:type="actionlink" t:id="deleteDelivery" t:context="deliveryData.id" t:zone="deliveriesTable" class="btn deletebtn" title="Eliminar" t:mixins="tapx/confirm" message="¿Seguro que desea eliminar esta entrega?"> </a></td>
+								</tr>
+								<t:trigger event="addFeedbackButtonJS" />
+								<t:block id="noDeliveriesBlock">
+									<tr class="new">
+										<td  colspan="5">Aun no hay entregas</td>
+									</tr>
+								</t:block>
+							</tbody>
+						</table>
+					</t:zone>
+				</div>
+				<div class="taskZoneBottom"></div>
+			</div>
+		</div>
+    </div>
+</html>

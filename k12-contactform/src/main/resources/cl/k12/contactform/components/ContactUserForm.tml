@@ -1,0 +1,75 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div t:type="zone" t:id="formViewerZone" t:update="show" t:visible="true" class="contactMain">
+		<div class="t-zone-update">
+			<t:if test="formSendable">
+				<t:delegate to="block:userForm" />
+			<p:else>
+				<t:delegate to="block:userFormBlocked" />
+			</p:else>
+			</t:if>
+			<t:block id="userForm">
+			    <h3>${contactForm.title}</h3>
+			    <form t:type="form" t:zone="formViewerZone" t:id="userSenderForm" id="userSenderForm" context="contactForm.id">
+			        <fieldset class="k12fieldset">
+			            <legend>
+			                Datos a completar
+			            </legend>
+			            <div class="contactField">
+			                <p>
+			                    ${contactForm.description}
+			                </p>
+			                <div class="contactInputs">
+			                    <div class="contactForm">
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="name">
+			                            Nombre:
+			                        </label>
+			                        <input t:type="textfield" t:id="name" value="name" validate="required" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="email">
+			                            Correo:
+			                        </label>
+			                        <input t:type="textfield" t:id="email" value="email" validate="required,regexp=^\w+[\w\.\+-_]*@\w+[\w\.\+-_]*\.\w\w+$" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="phone">
+			                            Teléfono:
+			                        </label>
+			                        <input t:type="textfield" t:id="phone" value="phone" validate="phoneNumber" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="subject">
+			                            Asunto:
+			                        </label>
+			                        <input t:type="textfield" t:id="subject" value="subject" validate="required" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="message">
+			                            Mensaje:
+			                        </label>
+			                        <textarea t:type="textarea" t:id="message" value="message" rows="8">
+			                        </textarea>
+			                        <div style="clear: both" />
+			                    </div>
+			                </div>
+			                <div class="sendForm">
+			                    <button t:type="icore/buttonSubmit" class="send" t:id="sendButton">Enviar</button>
+			                </div>
+			            </div>
+			        </fieldset>
+			    </form>
+			</t:block>
+		</div>
+	</div>
+	<t:block id="userFormBlocked">
+		<h3>${contactForm.title}</h3>
+        <h4>Formulario deshabilitado</h4>
+        <div>
+            Este formulario de contacto se encuentra deshabilitado.
+        </div>
+	</t:block>
+	<t:block id="formSended">
+		<h3>${contactForm.title}</h3>
+        <h4>${resultMessage}</h4>
+        <div>
+            Si quieres volver a enviar este formulario, has clic <a t:type="pagelink" t:page="icore/viewcore" t:id="resend" context="contactForm.id">aquí</a>.
+        </div>
+    </t:block>
+</t:container>

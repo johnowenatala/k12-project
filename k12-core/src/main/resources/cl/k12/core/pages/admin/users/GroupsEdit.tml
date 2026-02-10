@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de grupos">
+	<div id="UsersManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">
+				<t:if test="creatingGroup">
+					Creación de grupo
+				<p:else>
+					Edición de grupo
+				</p:else>
+				</t:if>
+			</div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<form t:type="form" t:id="groupEditor">
+				<t:errors />
+				<div class="userDisplay">
+					<div t:type="beanEditor" object="group" exclude="joinPolicy,system"></div>
+					<div class="t-beaneditor-buttons actionButtonsHolder">
+						<button t:type="icore/buttonsubmit" value="prop:submitLabel" class="save" title="prop:submitLabel">${prop:submitLabel}</button>
+						<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users/groupsList" class="back">Volver</a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

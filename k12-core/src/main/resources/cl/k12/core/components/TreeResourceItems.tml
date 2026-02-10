@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:i="tapestry-library:icore" xmlns:p="tapestry:parameter">
+	<t:if test="resourceAFolder">
+		<div class="treeGridElement treeGridFolder${openedFolderClass}" id="treeGridData_${currentResource.id}">
+			<i:count start="0" end="currentResourceLevel">
+				<div class="treeViewSpace"/>
+			</i:count>
+			<div class="treeViewMoreLess" />
+			<img src="${resourceTypeIcon}" alt="ícono" />
+			<div class="treeName${selectedResourceClass}">${currentResource.name}</div>
+		</div>
+	<p:else>
+		<div class="treeGridElement treeGridResource" id="treeGridData_${currentResource.id}">
+			<i:count start="0" end="currentResourceLevel" inclusive="true">
+				<div class="treeViewSpace"/>
+			</i:count>
+			<img src="${resourceTypeIcon}" alt="ícono" />
+			<div class="treeName${selectedResourceClass}">${currentResource.name}</div>
+		</div>
+	</p:else>
+	</t:if>
+</t:container>

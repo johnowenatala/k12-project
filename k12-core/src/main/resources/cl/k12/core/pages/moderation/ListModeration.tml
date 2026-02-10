@@ -1,0 +1,28 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de recursos">
+	<div id="ResourceManager">
+		<div id="resourceView">
+			<fieldset class="k12fieldset">
+				<legend>Materiales esperando moderación</legend>
+				<t:grid source="prop:list" row="info" add="sp0,icon,user,sp1,name,sp2,date,link" 
+				exclude="history,id,entityClass,type,site" 
+				rowsPerPage="20" inPlace="true"
+				rowClass="rowClass"  class="waitingConfirmation">
+					<p:userCell>
+						<t:icore.userprinter user="lastHistory?.user" />
+					</p:userCell>
+					<p:sp1Cell>|</p:sp1Cell>						
+					<p:nameCell>${name}</p:nameCell>				
+					<p:sp2Cell>|</p:sp2Cell>						
+					<p:dateCell>${date}</p:dateCell>
+					<p:linkCell>
+						<t:if test="resource"><a t:type="pagelink" t:page="icore/moderation/View" context="linkContext" >Detalles/acciones</a></t:if>
+					</p:linkCell>
+					<p:empty>
+						No hay materiales esperando moderación
+					</p:empty>
+				</t:grid> 
+			</fieldset>
+		</div>
+	</div>
+</html>

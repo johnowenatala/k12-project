@@ -1,0 +1,92 @@
+<h1>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_titulo.png')}" alt="Asignatura" />
+	<span style="font-family: 'trebuchet ms', geneva; font-size: x-large; color: #008000;">${title}</span>
+</h1>
+
+<p style="padding-left: 30px;">
+	#if( $teachers.size() == 1 )
+	<strong>Profesor</strong>: #foreach( $teacher in $teachers ) ${teacher} #end
+	#else
+	<strong>Profesores</strong>: #foreach( $teacher in $teachers ) ${teacher}#if( $foreach.hasNext ),#end #end
+	#end
+</p>
+<p style="padding-left: 30px;">
+	<span style="font-size: small;">En esta parte va texto libre describiendo el curso o entregando 
+	cualquier <strong>informaci&oacute;n general</strong> que se desee, tambi&eacute;n es posible 
+	simplemente eliminarlo, poner un saludo para los alumnos, o alguna informaci&oacute;n del estilo 
+	"recuerden revisar la gu&iacute;a [Los peces y el c&aacute;lculo de sus horas de sue&ntilde;o] 
+	en la secci&oacute;n gu&iacute;as para la prueba del martes".</span>
+</p>
+
+<hr />
+
+<h2>
+	<a href="${t.link($news.fullPath)}">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_noticias.png')}" alt="Noticias" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #995b1e;"> Noticias</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	En las <a href="${t.link($news.fullPath)}">noticias</a> encontrar&aacute;s las &uacute;ltimas <strong>novedades del ramo</strong>, 
+	como las <strong>fechas de las pruebas</strong>&nbsp;y de las tareas o la lista de los contenidos que se 
+	evaluar&aacute;, e incluso algunos links que pueden ser de ayuda.
+</p>
+
+<hr />
+
+<h2>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_apuntes.png')}" alt="Apuntes" />
+	<span style="font-family: trebuchet ms,geneva; font-size: large; color: #eb8812;">Apuntes de clases</span>
+</h2>
+<p style="padding-left: 30px;">
+	A continuaci&oacute;n encontrar&aacute;s <strong>apuntes de las clases</strong> y otros 
+	<strong>materiales de apoyo</strong>.
+</p>
+<ul>
+	<li>No hay apuntes publicados</li>
+</ul>
+
+<hr />
+
+<h2>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_guias.png')}" alt="Guias" />
+	<span style="font-family: trebuchet ms,geneva; font-size: large; color: #b99400;">Gu&iacute;as de estudio y evaluaciones</span>
+</h2>
+<p style="padding-left: 30px;">
+	A continuaci&oacute;n encontrar&aacute;s <strong>gu&iacute;as de estudio</strong> y 
+	<strong>evaluaciones</strong> por si quieres probar cu&aacute;nto has aprendido.
+</p>
+<ul>
+	<li>No hay guías publicadas</li>
+</ul>
+
+<hr />
+
+<h2>
+	<a href="${t.link($formBox.fullPath)}">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_tareas.png')}" alt="Tareas" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #3075b0;">Buz&oacute;n de tareas</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	Con el <a href="${t.link($formBox.fullPath)}">buz&oacute;n de tareas</a> podr&aacute;s entregar la &uacute;ltima tarea del ramo, 
+	siempre y cuando est&eacute;s dentro del plazo. No se aceptar&aacute;n tareas atrasadas.
+</p>
+
+<hr />
+
+<h2>
+	<a href="${t.link($contactForm.fullPath)}">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_contacto.png')}" alt="Contacto" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #616161;">Contacto con el profesor</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	Si quieres contactarte con el profesor puedes hacerlo usando este <a href="${t.link($contactForm.fullPath)}">formulario de contacto</a>.
+</p>

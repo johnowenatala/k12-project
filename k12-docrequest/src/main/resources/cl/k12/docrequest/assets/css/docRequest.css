@@ -1,0 +1,245 @@
+@charset "utf-8";
+/** 
+ * $Id: docRequest.css 3099 2011-06-24 21:21:55Z rodrigo $
+ *
+ * k12 Core: Petición de Documentos 
+ */
+#docRequestsArea {
+	width:566px;
+	display:block;
+	margin:0 auto;
+	font:11px Arial, Helvetica, sans-serif;
+	background-repeat:no-repeat;
+	background-position:1px -42px;
+	background-image:url(../images/docRequest24.png)!important;
+	background-image:url(../images/docRequest8.png);
+}
+#docRequestsArea h2 {}
+#docRequestsArea p {
+	text-indent:0;
+	font-size:12px;
+	margin:5px 0;
+}
+#docRequestsArea table {
+	border-collapse:collapse;
+	cursor:default;
+	font:11px Arial, Helvetica, sans-serif;
+	color:#494949;
+}
+#docRequestsArea div#tableHead, #docRequestsArea div.paginatedLoopBody, #docRequestsArea div.paginatedLoopFoot {
+	width:566px;
+	border:1px solid #ccc;
+}
+#docRequestsArea div#tableHead {margin-top:5px;}
+#docRequestsArea div#tableHead, #docRequestsArea div.paginatedLoopFoot {background:#f6f6f6;}
+#docRequestsArea div#tableHead hr{border-color:#ddd;}
+#docRequestsArea table {border-collapse:collapse;}
+#docRequestsArea table thead td {
+	border-left:1px solid #ccc;
+	padding:4px 5px;
+	width:123px;
+	height:40px;
+	font-weight:bold;
+	vertical-align:top;
+}
+#docRequestsArea table thead input.searchButton {
+	float:right;
+	width:18px;
+	height:18px;
+	border:none;
+	padding:0;
+	cursor:pointer;
+	margin:2px 20px 0 1px!important;
+	margin:-28px 20px 0 1px;
+	vertical-align:top;
+	overflow:hidden;
+	text-indent:18px;
+	padding-left:18px;
+	background-repeat:no-repeat;
+	background-position:0 0;
+	background-image:url(../images/docRequest24.png)!important;
+	background-image:url(../images/docRequest8.png);
+	background-color:transparent;
+}
+*:first-child+html #docRequestsArea table thead input.searchButton {margin:-26px 20px 0 1px!important;}
+#docRequestsArea table thead input.searchButton:hover {
+	background-position:-20px 0;
+}
+select.docRequestSelect {
+	width:110px;
+	font:11px Arial, Helvetica, sans-serif;
+}
+#docRequestsArea table thead td select optgroup {
+	color:#ddd;
+}
+#docRequestsArea table thead td.spacer, #docRequestsArea div.paginatedLoopBody table tbody tr td.spacer {
+	width:6px;
+	border-left:none;
+	border-right:none;
+}
+#docRequestsArea div.paginatedLoopBody {
+	height:350px;
+	overflow-y:scroll;
+	background:#FFF;
+	border-top-color:#AAA;
+	border-bottom-color:#AAA;
+}
+#docRequestsArea table tbody {
+	width:100%;
+	border-bottom:1px solid #DDD;
+}
+#docRequestsArea table tbody:hover {
+	background:#F6F6F6;
+	cursor:pointer;
+}
+#docRequestsArea table tbody hr {
+	border-style:dotted;
+	border-color:#999;
+}
+#docRequestsArea table .docRequestRejected strong {color:#cc3333;}
+#docRequestsArea table .docRequestResolved strong {color:#339933;}
+#docRequestsArea table tbody:focus, #docRequestsArea table tbody:active, #docRequestsArea table tbody.selected {
+	background:#eee;
+	cursor:default;
+}
+#docRequestsArea table tbody td {
+	border:none;
+	padding:8px 5px;
+	width:123px;
+}
+#docRequestsArea table thead td.date, #docRequestsArea table tbody td.date {width:63px;}
+#docRequestsArea table thead td.user, #docRequestsArea table tbody td.user {width:183px;}
+#docRequestsArea table tbody td.docRequestComment {
+	width:524px;
+	padding:0;
+}
+#docRequestsArea table tbody td.docRequestComment div {
+	margin:5px;
+	padding-left:20px;
+	display:none;
+}
+#docRequestsArea table tbody.selected td.docRequestComment div {display:block;}
+#docRequestsArea table tbody.selected td.docRequestComment div hr {
+	font-size:0;
+	line-height:0;
+	height:1px;
+}
+/*botones*/
+td.docRequestComment div input.statusButton, td.docRequestComment div a.statusButton {
+	background:url(../../coreAssets/images/generalElements8.png) -10px -261px no-repeat;
+	border:1px solid #bbb;
+	display:inline-block;
+	text-align:center;
+	height:14px;
+	color:#777;
+	font:bold 11px Arial, Helvetica, sans-serif;
+	line-height:18px;
+	height:20px;
+	-moz-border-radius:3px;
+	-webkit-border-radius:3px;
+	border-radius:3px;
+	cursor:pointer;
+}
+td.docRequestComment div input.statusButton.disable, td.docRequestComment div input.statusButton.disable:hover {
+	color:#999;
+	border-color:#ccc;
+	background:#e9e9e9;
+	cursor:default;
+}
+td.docRequestComment div a.statusButton {padding:0 3px;}
+td.docRequestComment div input.statusButton:hover {
+	text-decoration:none;
+	background-position:-10px -291px;
+	border-color:#999;
+	color:#555;
+}
+td.docRequestComment div input.statusButton:active{
+	background-position:-10px -321px;
+	border-color:#FFF;
+}
+td.docRequestComment div input.statusButton:focus {outline:none;}
+td.docRequestComment div input.statusButton::-moz-focus-inner {border: 0;}
+td.docRequestComment div a.cancelRequest, td.docRequestComment div input.cancelRequest {color:#dd5733;}
+td.docRequestComment div a.cancelRequest:hover, td.docRequestComment div input.cancelRequest:hover {color:#C33; text-decoration:none;}
+td.docRequestComment div input.dispatchRequest{color:#5bab5b;}
+td.docRequestComment div input.dispatchRequest:hover{color:#393;}
+#docRequestsArea table tbody td.docRequestComment input.statusRadio {margin-left:28px;}
+#docRequestsArea table tbody td.docRequestComment input.statusReason {width:380px;}
+#docRequestsArea table tbody p {
+	text-indent:0;
+	font-size:11px;
+	line-height:13px;
+	margin:5px 5px 5px 0;
+}
+#docRequestsArea div#tableFoot {height:32px;}
+/* Paginación */
+#docRequestsArea div.paginatedLoopFoot {height:40px;}
+div#docRequestsArea div.pagination span {color:#494949;}
+div#docRequestsArea div.pagination a {color:#2e8db6;}
+div#docRequestsArea div.pagination a:hover {color:#22779c;}
+/* Solitar Documentos */
+#docRequestsArea fieldset {border:1px solid #DDD;}
+#docRequestsArea legend {
+	font-weight:bold;
+	font-size:11px;
+	padding:0 2px;
+	margin-left:7px;
+}
+#docRequestsArea div.docRequestColumn p {
+	display:block;
+	margin:3px 0;
+}
+#docRequestsArea fieldset div.clearLayer {
+	display:block;
+	margin-top:5px;
+}
+div.docRequestColumn span input {
+	vertical-align:top;
+	padding:3px;
+}
+#docRequestsArea div.docRequestColumn span input.docRequestConditions {display:none;}
+#docRequestsArea div.docRequestColumn span.selected input.docRequestConditions {display:inline;}
+div.docRequestColumn span label {
+	display:inline-block;
+	height:19px;
+}
+input.docRequestConditions {
+	width:240px;
+	margin:-1px 0 0 3px;
+}
+div.docRequestColumn {
+	width:100%;
+	height:100%;
+	column-width:260px;
+	column-gap:10px;
+	-moz-column-width:260px;
+	-moz-column-gap:10px;
+	-webkit-column-width:260px;
+	-webkit-column-gap:10px;
+}
+div.docRequestColumn span {
+	display:inline-block;
+	width:100%;
+	margin-bottom:8px;
+}
+/* Administrador */
+div.docRequestAdministrator form{margin-bottom:5px;}
+div.docRequestAdministrator label{
+	font-weight:bold;
+	color:#666;
+	margin-right:5px;
+}
+div.docRequestAdministrator fieldset{
+	padding:6px 10px 8px 10px;
+	margin-bottom:0;
+}
+div.docRequestAdministrator h4{
+	font:bold 15px "Trebuchet MS", Arial, Helvetica, sans-serif;
+	color:#666;
+	margin-bottom:10px;
+}
+div.docRequestAdministrator label{vertical-align:middle;}
+div.docRequestAdministrator input{font-size:12px; width:250px; vertical-align:top; height:16px!important; height:22px}
+div.docRequestAdministrator small{font-size:10px;}
+div.docRequestAdministrator div.taskZoneBody ul{list-style:disc; list-style-image:none; font-size:12px; margin-top:8px; margin-bottom:8px;}
+div.docRequestAdministrator div.taskZoneBody div.falseInput{width:518px!important; width:528px;}

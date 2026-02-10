@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:d="tapestry-library:docrequest" t:title="message:title">
+	<div id="docRequestsArea" t:id="docRequestsArea" t:type="zone" t:update="show">
+		<t:delegate t:to="currentBlock" />
+	</div>
+	<t:block t:id="reviewBlock">
+		<h2>Solicitudes de Documentos</h2>
+		<p>
+			Vista detallada para solicitudes de documentos realizadas por
+			usuarios a la fecha
+	</p>
+		<a t:type="eventlink" t:mixins="icore/likeButton" t:event="showRequests" t:zone="docRequestsArea" title="Actualizar Lista" class="update">Actualizar Lista</a>
+		<a t:type="eventlink" t:mixins="icore/likeButton" t:event="configure" t:zone="docRequestsArea" title="Editar" class="edit">Editar</a>
+		<d:docRequestDecision />
+	</t:block>
+	<t:block t:id="configureBlock">
+		<h2>Administrar Solicitudes de Documentos</h2>
+		<p>Determine los documentos disponibles para solicitar y quienes
+			pueden atender estos requerimientos.</p>
+		<a t:type="eventlink" t:mixins="icore/likeButton" t:event="showRequests" t:zone="docRequestsArea" title="Revisar Solicitudes" class="back">Revisar Solicitudes</a>
+		<d:createDocRequestType />
+		<d:permissionAssigner />
+	</t:block>
+</html>

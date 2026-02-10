@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+<head>
+	<title>k12: Lo sentimos, el servicio está experimentando algún problema</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="language" content="es-cl" />
+	<meta name="description" content="Colegio" />
+	<meta name="keywords" content="k12,educacion,liceo,instituto,colegio,corporacion,primaria,secundaria,besica,media" />
+	<link href="/images/favicon.ico" rel="shortcut icon" />
+</head>
+<body>
+	<div id="serviceUnavailable" title="El servicio no está disponible">
+		<p>Ya hemos tomado conocimiento de este error, trabajaremos<br /> 
+        para poder solucionar este inconveniente a la brevedad.<br />
+        <br />
+        Intente refrescar la página, si persiste el problema <a href="javascript:history.back();">vuelva a la página anterior</a>
+        </p>
+        <small>Detalles: ${message}</small>
+    </div>
+</body>
+</html>

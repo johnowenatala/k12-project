@@ -1,0 +1,389 @@
+/* QUILPUE SKIN BASE*******************************************************************/
+
+/*Estilos GENERALES*/
+body, #background {
+	background-image: url(/generated/200811051850/images/background.gif);
+	background-repeat: repeat-x;
+	background-color: #9EC1A6;
+	text-align: center;
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	line-height: 12px;
+	color: #666;
+}
+a {
+	color: #477518;
+	font-style: normal;
+	cursor: pointer;
+	text-decoration: none;
+}
+a:hover {
+	color: #990;
+	text-decoration: underline;
+}
+h1,h2,h4,h3,h5,h6 {
+	font-weight: bold;
+	font-style: italic;
+	margin-bottom: 2px;
+	margin-top: 0;
+	cursor: default;
+}
+h1 {
+	font-size: 22px;
+	line-height: 22px;
+	color: #E45D5D;
+}
+h2 {
+	font-size: 17px;
+	line-height: 17px;
+	color: #FCAF01;
+}
+h3 {
+	font-size: 17px;
+	line-height: 17px;
+	color: #453376;
+}
+h4 {
+	font-size: 15px;
+	line-height: 15px;
+	color: #333;
+}
+h5 {
+	font-size: 14px;
+	line-height: 146px;
+	color: #990;
+}
+h6 {
+	font-size: 13px;
+	line-height: 13px;
+	color: #888;
+}
+hr{
+	width: 100%;
+	height: 2px;
+	border-top: 2px dotted #CCC;
+	border-right: 0;
+	border-bottom: 0;
+	border-left: 0;
+	clear: both;
+}
+p {
+	text-indent: 2em;
+	line-height: 1.5em;
+	margin-top: 1.0em;
+	margin-bottom: 1.0em;
+}
+span {
+}
+ul,ol {
+	line-height: 1.5em;
+	margin-left: 3em; 
+	padding: 0;
+}
+ul {
+	list-style-image: url(/generated/200811051850/images/bullet.gif);
+}
+input {
+	font: 9px Verdana, Arial, Helvetica, sans-serif;
+	height: 13px;
+}
+#IE6Root input {
+	height: 15px;	
+}
+/*LAYOUT*/
+#background {
+	width: 900px;
+	margin: 0 auto;
+	background: #FFF;
+}
+#fckeditor {
+	background: #FFF;
+	width: 572px;
+	text-align: left;
+	margin: 0;
+}
+#layout {
+	width: 860px;
+	margin: 0 20px;
+	padding-top: 15px;
+	text-align: left;
+}
+/* header */
+#header {
+	width: 860px;
+	height: 150px;
+	background-color: #6C5E92;
+}
+#headerLogo {
+	position: absolute;
+	z-index: 2;
+	width: 108px;
+	height: 88px;
+	margin-top: 20px;
+	margin-left: 50px;
+	filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/200811051850/images/logo.png', sizingMethod='scale');
+}
+.headerLogo[class],#headerLogo[id] {
+	background: url(/generated/200811051850/images/logo.png) 0 0 no-repeat;
+}
+#headerTop {
+	width: 100%;
+	height: 120px;
+	background: url(/generated/200811051850/images/top.gif) repeat-x;
+}
+#headerExtra {
+	display: none;
+}
+#headerDown {
+	display: none;
+}
+/***/
+#main {
+	width: 860px;
+}
+#left {
+	float: left;
+	width: 656px;
+}
+#left-up {
+	display: none;
+}
+#left-middle {
+	width: 100%;
+	margin: 20px 0;
+}
+#left-down {
+	display: none;
+}
+#resourceView {
+	margin: 0 40px;
+	overflow: auto;
+	padding-bottom:10px;
+}
+#right {
+	float: left;
+	width: 200px;
+}
+#right-up {
+	display: none;
+}
+#right-middle {
+	width: 100%;
+	margin: 20px 0;
+}
+#right-down {
+	display: none;
+}
+/* Footer */
+#footer {
+	clear: both;
+	width: 860px;
+	height: 35px;
+	background-color: #FCF083;
+	font-size: 10px;
+	line-height: 10px;
+	color: #666;
+	cursor: default;
+}
+#footer-left {
+	display: none;
+}
+#footer-center {
+	width: 100%;
+}
+#footer-right {
+	display: none;
+}
+#K12 {
+	float: left;
+	color: #666;
+	width: 200px;
+	margin: 10px 0 10px 20px;
+	font-weight: bold;
+}
+#PUC {
+	float: left;
+	width: 600px;
+	margin: 10px 20px 10px 0;
+	text-align: right;
+}
+#PUC a, #PUC a:hover{
+	color: #666;
+}
+/* Ending */
+#ending {
+	width: 900px;
+	height: 50px;
+	margin: 0 auto;
+	background-color: #FFF;
+}
+#ending-right, ending-left, ending-center {
+	display: none;
+}
+/*MENU***********************************************************************************/
+#SiteMenu {
+	width: 100%;
+}
+div.dragMenu {
+	width: 200px;
+}
+div.MenuButton, div.ParentMenu {
+	width: 160px;
+	margin: 3px 0 0 0;
+	background-color: #62518E;
+}
+div.MenuButton span.menuName, div.ParentMenu span.menuName {
+	display: block;
+	width: 160px;
+	padding: 6px 0;
+	text-align: center;
+	font-weight: bold;
+	color: #FFF;
+}
+a.ParentMenu {
+	display: block;
+	background-color: #62518E;
+}
+a.ParentMenu:hover {
+	background-color: #453376;
+	text-decoration: none;
+}
+a.ParentMenu:hover span.menuName {
+	color: #FFF;
+}
+div.ChildrenButton {
+	width: 160px;
+	margin: 3px 0 0 0;
+	background-color: #FCF083;
+}
+div.ChildrenButton span.menuName {
+	display: block;
+	width: 160px;
+	padding: 4px 0;
+	text-align: center;
+	font-size: 10px;
+	color: #333;
+}
+a.ChildrenMenus {
+	display: block;
+	background: #FCF083;
+	text-decoration: none;
+}
+a.ChildrenMenus:hover {
+	background: #F8C847;
+	text-decoration: none;
+}
+a.ChildrenMenus:hover span.menuName {
+	color: #000;
+}
+span.menuTop {
+	display: none;
+}
+span.menuDown {
+	display: none;
+}
+
+/* LOGIN BAR ********************************************************************/
+#user {
+	width: 460px;
+	height: 31px;
+	margin: 0 0 0 360px;
+	position: absolute;
+	z-index: 3;
+	color: #000;
+}
+#user-left {
+	width: 80px;
+	height: 30px;
+	margin-top: 1px;
+	float: left;
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/images/k12.png', sizingMethod='scale'); /*LOGO K12*/
+}
+.user-left[class],#user-left[id] { /*LOGO K12*/
+	background: url(/images/k12.png) 0 0 no-repeat;
+}
+#user-center {
+	display: table;
+	height: 31px;
+	float: left;
+	width: 300px;
+	text-align: center;
+	font-size: 11px;
+	background-color: #F9C051;
+}
+#user-right {
+	display: none;
+}
+#userLogin {
+	height: 17px;
+	margin: 7px 0;
+}
+.user-descrip {
+	font-size: 9px;
+}
+.user-field {
+	width: 100px;
+	color: #000;
+	background: #FFF;
+	border-size: 2px;
+	border-style: solid;
+	border-color: #BBAFB6;
+}
+.userbtn {
+	width: 59px;
+	height: 18px;
+	margin: 5px 0 0 10px;
+	text-align: center;
+	float: left;
+}
+.userbtn a {
+	width: 100%;
+	height: 100%;
+	padding-top: 4px;
+	color: #000;
+	font-size: 9px;
+	font-weight: bold;
+	display: block;
+	background: url(/generated/200811051850/images/userbtn.gif) 0 0 no-repeat;
+}
+.userbtn a:hover {
+	color: #FFF;
+	background-position: 0 -22px;
+	text-decoration: none;
+}
+#welcome {
+	background: transparent url(/generated/200811051850/images/arrows.gif) no-repeat scroll 25px -10px;
+	color: #333;
+	cursor: pointer;
+	display: block;
+	font-size: 11px;
+	font-weight: bold;
+	height: 17px;
+	margin: 7px 0;
+	text-align: center;
+	width: 300px;
+}
+#welcome:hover {
+	background-position: 25px -40px;
+	text-decoration: none;
+}
+#actionMenuDialog {
+	padding-bottom: 5px;
+}
+.actionMenuDialogButton {
+	margin: 5px 20px;
+	padding: 4px 0 2px 0;
+	text-align: center;
+	font-size: 11px;
+	clear: both;
+	display: block;
+	color: #333;
+	background-position: 50px 0;
+	background-repeat: no-repeat;
+}
+.actionMenuDialogButton:hover {
+	background-color: #FCF083;
+	color: #333;
+	text-decoration: none;
+	font-weight: bold;
+	background-position: 50px -20px;
+}

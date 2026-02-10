@@ -1,0 +1,31 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div id="menuButtonTargetChoser" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div class="popup-content">
+		<form t:id="resourceTargetChoosing2" t:type="form" zone="menuTargetChoserDialog" context="menuItem.id">
+			<div class="popupTopText">Puedes establecer un enlace con:<br/>
+				<t:radiogroup t:id="target">
+					<input t:id="resource" t:type="radio" class="radio" t:mixins="triggerfragment" fragment="resourceSelectorFragment" />
+					<label t:type="label" for="resource">Materiales</label>
+					<input t:id="external_url" t:type="radio" class="radio" t:mixins="triggerfragment" fragment="externalURLSelectorFragment" />
+					<label t:type="label" for="external_url">Sitio Externo</label>
+				</t:radiogroup>
+			</div>
+	  		<div class="dottedline"/>
+	  		<t:formFragment visible="targetAResource" t:id="resourceSelectorFragment">
+				<div class="popupDownText">Selecciona un Material:</div>
+				<input t:id="selectedResourceInput" t:type="ck/Hidden" t:value="menuItemResourceId" />
+				<div t:type="icore/treeResourceSelector" selectedResourceId="menuItem?.resourceId" callback='function(selectedResource) {$("${selectedResourceHiddenId}").value=selectedResource;}'>
+				</div>
+			</t:formFragment>
+			<t:formFragment visible="targetAURL" t:id="externalURLSelectorFragment">
+				<div class="popupLinkText">Pega la dirección externa:
+				<input t:type="textfield" value="menuItemExternalURL" class="urlLink"/>
+				</div>
+			</t:formFragment>
+			<div class="actionButtonsHolder">
+				<button t:type="icore/buttonsubmit" class="accept" value="literal:Aceptar" onclick="K12.hideWindow();">Aceptar</button>
+				<button t:type="icore/javascriptbutton" class="cancel" code="K12.hideWindow();" value="Cancelar">Cancelar</button>
+			</div>
+		</form>				
+	</div>
+</div>

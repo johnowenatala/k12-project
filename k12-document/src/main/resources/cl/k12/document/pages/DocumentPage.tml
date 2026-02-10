@@ -1,0 +1,21 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" t:title="Documento">
+    <t:block id="view">
+        <div>
+            <div t:type="outputRaw" value="versionedDocumentData.body">
+                Contenido del documento...
+            </div>
+        </div>
+    </t:block>
+    <t:block id="edit">
+        <div>
+            <div id="EditorSubject">
+                <label t:type="label" t:for="documentTitle">Título:</label>
+                <input t:id="documentTitle" class="titulos" size="10" t:type="textfield" t:value="versionedDocumentData.title" validate="required"/>
+            </div>
+            <textarea t:id="documentEditor" t:type="icore/RichTextEditor" t:editorType="FULL" t:value="versionedDocumentData.body" t:resource="document" rows="35" cols="75">
+                BlaBla
+            </textarea>
+        </div>
+    </t:block>
+</div>

@@ -1,0 +1,9 @@
+<h1>${title}</h1>
+<hr />
+<p>Rese&ntilde;a de cosas que se les quiere decir p&uacute;blicamente a las familias. Puede ser una bienvenida, una invitaci&oacute;n a ingresar al sistema, etc.</p>
+<h2>Secciones con acceso restringido s&oacute;lo a las familias</h2>
+<ul>
+  <li><a target="_self" href="${t.link('/familias/restringido/galerías')}">Galer&iacute;as de im&aacute;genes</a></li>
+  <li><a target="_self" href="${t.link('/familias/restringido/planificación')}">Planificaci&oacute;n semanal</a></li>
+  <li><a target="_self" href="${t.link('/familias/restringido/minuta')}">Minuta semanal</a></li>
+</ul>

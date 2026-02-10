@@ -1,0 +1,55 @@
+@charset "utf-8";
+/**
+ * $Id: noie6.css 1923 2010-04-07 18:04:39Z reacuna $
+ */
+
+div#noIE6 {
+	position:absolute;
+	z-index:9000;
+	top:50%;
+	margin-top:-135px;
+	left:50%;
+	margin-left:-300px;
+	display:block;
+	width:600px;
+	height:270px;
+	color:#333;
+	font:12px Verdana, Geneva, sans-serif;
+	text-align:left;
+}
+div#noIE6 a {
+	color:#034568;
+}
+div#noIE6top, div#noIE6mid, div#noIE6bot {
+	width:100%;
+	height:15px;
+}
+div#noIE6top {
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/images/ie6top.png', sizingMethod='crop');
+}
+div#noIE6mid {
+	height:240px;
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/images/ie6mid.png', sizingMethod='crop');
+}
+div#noIE6inner {
+	height:240px;
+	background:url(../images/ie6inner.png) 0 0 no-repeat;
+}
+div#noIE6inner span {
+	float:left;
+	width:400px;
+	height:auto;
+	padding:0 0 0 40px;
+	margin:0;
+}
+div#noIE6inner p {
+	text-indent:0;
+	margin:0;
+	padding-top:100px;
+}
+div#noIE6inner span#noIE6links {
+	padding:10px 0 0 0;
+}
+div#noIE6bot {
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/images/ie6bot.png', sizingMethod='crop');
+}

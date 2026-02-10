@@ -1,0 +1,29 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div id="sitenote_detail">
+		<t:icore.notifications.SiteNotificationPrinter siteNotification="siteNotification" />
+	</div>
+	<div id="sendedNotes">
+		<table>
+			<thead>
+				<tr>
+					<td>
+						Sitio
+					</td>
+					<td>
+						Estado
+					</td>
+				</tr>
+			</thead>
+			<tbody>
+				<tr t:type="loop" t:source="recipientList" t:value="site">
+					<td>
+						<span t:type="icore/sitePrinter" t:site="site" />
+					</td>
+					<td>
+						${siteReadStatus}
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</t:container>

@@ -1,0 +1,14 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Lista de notificaciones recibidas">
+	<div id="sitenotes">
+		<h3>Notificaciones</h3>
+		<p>
+			<strong class="public">Públicas</strong>
+			<span>(${publicNotificationCount})</span>
+			/ <strong class="private">Privadas</strong>
+			<span>(${privateNotificationCount})</span>
+		</p>
+		<div t:type="Loop" t:source="siteNotificationList" t:value="var:siteNotification">
+			<t:icore.notifications.SiteNotificationPrinter siteNotification="var:siteNotification" />
+		</div>
+	</div>
+</html>

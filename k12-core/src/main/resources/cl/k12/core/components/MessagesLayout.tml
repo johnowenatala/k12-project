@@ -1,0 +1,18 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="${title}">
+	<div id="resourceView">
+		<div id="messagesField">
+			<h2>${title}</h2>
+			<div id="messagesLabels">
+				<t:loop source="messageboxes" value="currentMessageBox">
+					<a t:type="pagelink" page="icore/messages/List" context="prop:currentMessageBox.name()"
+						class="${isActiveMessageBox}">${currentMessageBoxName} (<span id="messageBoxCount_${currentMessageBox.toString().toLowerCase()}" class="messageBoxCount">${currentMessageBoxCount}</span>)</a>
+				</t:loop>
+			</div>
+			<div class="taskZoneBody">
+				<t:body />
+			</div>
+			<div class="taskZoneBottom" />
+		</div>
+	</div>
+</div>

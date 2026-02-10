@@ -1,0 +1,22 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<span class="quizItemData">
+		<strong>${message:contentSelector-label}: <span title="${question.content.description}">${question.content.name}</span> </strong> 
+		<em>(${message:complexitySelector-label} ${questionComplexity})</em>
+	</span>
+	
+	<t:body />
+	
+	<div class="itemStatement">
+		<t:outputraw value="question.container.text" />
+	</div>
+	
+	<div class="answerList">
+		<ul>
+			<li class="correctAnswer"><span class="resultIcon correctAnswer"></span><span>${question.correctAnswer.text}</span></li>
+			<li t:type="loop" source="question.incorrectAnswers" value="currentAnswer">
+				<span class="resultIcon incorrectAnswer"></span>
+				<span>${currentAnswer.text}</span>
+			</li>
+		</ul>
+	</div>
+</t:container>

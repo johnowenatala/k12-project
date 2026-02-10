@@ -1,0 +1,17 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_0_0.xsd"
+title="Populación de sitios de k12" hideLogin="true">
+
+<t:EnvironmentChecker type="DB" />
+<t:EnvironmentChecker type="K12FILES" />
+
+
+<t:form t:id="form">
+<t:errors />
+<t:label for="hostname"/>: <t:textfield t:id="hostname" t:value="hostname"  validate="required" t:mixins="autocomplete" t:frequency="1.0"/>
+<t:submit class="actionButtons" t:value="Continuar" />
+</t:form>
+
+<p><a t:type="pageLink" t:page="Index" >Volver</a></p>
+
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="message:pageTitle" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<div id="quizZone" t:type="zone" t:id="quizZone">
+			<t:delegate to="viewBlock" />
+		</div>
+		<t:block t:id="viewQuiz">
+			<div>
+				<a t:type="pageLink" t:mixins="icore/likeButton" t:page="quiz/ReviewResults" t:context="prop:quiz.id" class="back" title="${message:reviewButton-title}">${message:reviewButton-text}</a>
+				<!-- por ahora no se puede eliminar una prueba que ya se puede tomar -->
+				<a t:type="actionLink" t:mixins="icore/likeButton" t:disabled="true" t:id="editQuiz" class="edit" title="${message:editQuizButton-title}">${message:editQuizButton-text}</a>
+			</div>
+			<h2>${quiz.title}</h2>
+			<p class="quizIdentification">
+				<strong>${quiz.grade.name}</strong>
+				- ${quiz.subject.name}
+			</p>
+			<fieldset t:type="icore/slidingFieldset">
+				<legend>${message:infoLegend}</legend>
+				<t:quiz.basicInformationDisplay quiz="quiz" />
+			</fieldset>
+			<t:loop source="quiz.sections" value="currentQuizSection">
+				<ol type="1" id="quizEdit" class="lookThrough">
+					<t:loop source="currentQuizSection.questions" value="var:currentQuestion">
+						<li class="quizItem">
+							<t:quiz.questionEditorDisplay question="var:currentQuestion" />
+						</li>
+					</t:loop>
+				</ol>
+			</t:loop>
+		</t:block>
+		<t:block t:id="notReady">
+			<div>
+				<a t:type="pageLink" t:mixins="icore/likeButton" t:page="quiz/Edit" t:context="prop:quiz.id" class="back" title="${message:editButton-title}">${message:editButton-text}</a>
+			</div>
+			<div>${message:cantView}</div>
+		</t:block>
+	</div>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Buscador de Establecimientos Educacionales">
+	<div id="resourceView">
+		<div id="searchField">
+			<h2>Buscar Colegios</h2>
+			<div id="taskZoneTop"></div>
+			<div id="taskZoneBody">
+				<div id="searchBar">
+					<form t:type="form" t:id="schoolSearch" style="margin-bottom: 0;">
+						<input t:type="submit" value="buscar" style="display:none;"/>
+						<label>Establecimiento:</label>
+						<input t:type="textfield" t:value="schoolSearchValue" class="field" />
+						<button t:type="icore/buttonSubmit" class="find" type="submit">Buscar</button>
+					</form>
+				</div>
+			</div>
+			<div id="taskZoneBottom"></div>
+			<t:if test="hasResults">
+				<small><strong>${resultsCount}</strong> Establecimientos encontrados</small>
+				<hr />
+				<t:if test="results">
+					<t:loop source="results" value="result">
+						<div>
+							<p><a href="${resultURL}">${result.name}</a></p>
+							<p>${result.code}, Educación ${educationType}<t:if test="result.detailType"> (${result.detailType})</t:if>.</p>
+							<cite>${resultURL}</cite>
+						</div>
+						<hr />
+					</t:loop>
+				</t:if>
+			</t:if>
+		</div>
+	</div>
+</html>

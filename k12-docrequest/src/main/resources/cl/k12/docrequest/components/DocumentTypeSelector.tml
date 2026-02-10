@@ -1,0 +1,45 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<h2>Solicitar Documentos</h2>
+	<p>
+		Seleccione los documentos que desea solicitar. En caso de requerir alguna especificación,
+		según corresponda, agregue un comentario en el campo de texto adyancente al documento.
+	</p>
+	<div t:type="zone" id="docRequestPetitionZone" t:id="docRequestPetitionZone">
+		<form t:type="form" t:id="createDocRequest" t:zone="docRequestPetitionZone">
+			<fieldset>
+				<legend>
+					Documentos
+				</legend>
+	
+				<t:errors />
+
+				<t:delegate to="availableDocRequestTypesBlock" />
+	
+				<div class="clearLayer">
+					<button t:type="icore/buttonSubmit" title="Solicitar Documentos" value="Solicitar" class="exclamation">Solicitar Documentos</button>
+				</div>
+			</fieldset>
+		</form>
+	</div>
+	
+	<t:block id="docRequestTypesAvailable">
+		<div id="${docRequestSelectableDocumentsId}" class="docRequestColumn">
+			<p>
+				<span t:type="loop" t:source="selectableDocumentTypes" t:value="currentSelectableDocumentType" t:encoder="selectableDocumentTypeEncoder">
+					<input t:id="currentDocument" t:type="checkbox" t:value="currentSelectableDocumentType.checked" />
+					<label t:type="label" t:for="currentDocument">${currentSelectableDocumentType.documentTypeName}</label>
+					<input t:type="textfield" class="docRequestConditions" t:id="currentDocumentComment"
+						t:value="currentSelectableDocumentType.comment" t:validate="maxlength=250" />
+				</span>
+			</p>
+		</div>
+	</t:block>
+	
+	<t:block id="noDocRequestTypesAvailable">
+		<div id="${docRequestSelectableDocumentsId}">
+			<p>
+				Actualmente, no hay tipos de documento disponibles para solicitar.
+			</p>
+		</div>
+	</t:block>
+</t:container>

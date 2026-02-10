@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd"	xmlns:p="tapestry:parameter" class="taskZone docRequestAdministrator">
+	<div class="taskZoneTop"></div>
+	<div t:type="zone" t:id="permissionAssignerZone" t:update="show" class="taskZoneBody" id="${permissionAssignerClientId}">
+		<h4>Usuarios responsables de atender solicitudes</h4>
+		<form t:type="form" t:id="giveUserPermissionToProcessDocRequest" t:zone="${permissionAssignerClientId}">
+			<label t:type="label" t:for="userSelector">${message:username-input}</label>
+			<input t:type="icore/userAutocompleter" t:id="userSelector" t:value="userId" t:validate="required"/>
+			<button t:type="icore/buttonSubmit" title="Agregar Usuario" value="Agregar Usuario" class="add">${message:username-add}</button>
+		</form>
+		<fieldset>
+			<legend>Lista de usuarios designados</legend>
+			<div class="falseInput">
+				<ul>
+					<li t:type="loop" source="usersWithPermissions" value="user">
+						<p:empty>
+							<li>${message:no-users-assigned}</li>
+						</p:empty>
+						<t:icore.userPrinter user="user" />
+						<a t:type="eventLink" t:event="removePermission" t:context="user" t:zone="${permissionAssignerClientId}" class="inlineActionButton substractElement" ></a>
+					</li>
+				</ul>
+			</div>
+		</fieldset>
+	</div>
+	<div class="taskZoneBottom"></div>
+</div>

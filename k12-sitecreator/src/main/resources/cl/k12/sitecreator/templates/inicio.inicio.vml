@@ -1,0 +1,43 @@
+<table width="570">
+	<tbody>
+		<tr>
+			<td width="255" valign="top">
+
+			<h3 style="text-align: center;">Bienvenidos a Nuestro Nuevo
+			Sitio, Comunidad Estudiantil</h3>
+			<em>Hoy en día los establecimientos educacionales del país
+			también nos vemos en la necesidad de realizar los mayores esfuerzos
+			para insertarnos en el actual paradigma tecnológico. Todo esto
+			condicionado por la revolución de la tecnología, la informática y las
+			comunicaciones como una característica propia de la era postmoderna
+			que estamos viviendo.</em>
+			<hr />
+			<h4>Lo Último</h4>
+			<ul>
+				<li><a href="${t.link('/admisión/2012/proceso')}">Admisión 2012</a></li>
+			</ul>
+			</td>
+			<td width="20">&nbsp;</td>
+			<td valign="top">
+			<h2><img alt="" src="${t.er('images/alumnosLink.png')}"
+				style="padding: 5px; margin-right: 5px;" border="2" height="115"
+				width="120" align="left"><a
+				href="${t.link('/alumnos/inicio alumnos')}">Alumnos</a></h2>
+			<em>Formemos nuestra Comunidad Educativa, tendras acceso a foros
+			entre gente como tú, y muchos otros recursos.</em>
+			<hr />
+			<h2><img alt="" style="padding: 5px; margin-left: 5px;"
+				src="${t.er('images/profesoresLink.png')}" border="2" height="115"
+				width="120" align="right"><a
+				href="${t.link('/profesores/inicio profesores')}">Profesores</a></h2>
+			<em>Aquí tendrás información y recursos de interes para formarte
+			y desarrollarte.&nbsp;</em>
+			<hr />
+
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<h5>&nbsp;</h5>
+<h5>&nbsp;&nbsp;</h5>

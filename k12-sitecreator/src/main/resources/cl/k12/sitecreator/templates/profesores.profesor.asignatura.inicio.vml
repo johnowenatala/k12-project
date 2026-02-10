@@ -1,0 +1,49 @@
+<h1>$title</h1>
+<hr />
+<table>
+	<tbody>
+		<tr>
+			#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/planificación de asignatura" )
+			<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_planificacion.png')}" /> </a></td>
+			<td valign="middle">La planificación, son los objetivos
+			generales que pretendemos conseguir durante el transcurso del año
+			escolar, contemplando las tareas y actividades a realizar, así como
+			las personas de la Comunidad Educativa responsables de hacerlo, los
+			recursos de que dispondrán y el tiempo necesario para realizarlas,
+			así como los mecanismos de seguimiento pertinentes. <a
+				href="${t.link($linkURL)}">[Ver Planificación]</a></td>
+		</tr>
+		<tr>
+			<td colspan="2">
+			<hr />
+			</td>
+		</tr>
+		<tr>
+			#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/guías" )
+			<td valign="middle"><a href="${t.link($linkURL)}"><img
+				align="left" width="80" height="108" border="2" alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_guias.png')}" /></a></td>
+			<td valign="middle">Guías de apoyo para estimular el aprendizaje
+			de nuestros alumnos. <a href="${t.link($linkURL)}">[Ver Guías]</a></td>
+		</tr>
+		<tr>
+			<td colspan="2">
+			<hr />
+			</td>
+		</tr>
+		<tr>
+			#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/calendario de pruebas" )
+			<td valign="middle"><a href="${t.link($linkURL)}"><img
+				align="left" width="80" height="108" border="2" alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_calendario.png')}" /></a></td>
+			<td valign="middle">Calendario de Pruebas. <a
+				href="${t.link($linkURL)}">[Ver Calendario]</a></td>
+		</tr>
+	</tbody>
+</table>
+

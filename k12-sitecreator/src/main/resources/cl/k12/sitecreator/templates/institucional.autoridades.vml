@@ -1,0 +1,50 @@
+<h1>Autoridades</h1>
+<hr />
+<table border="0" cellpadding="0" cellspacing="0" width="570">
+	<tbody>
+		<tr>
+			<td>
+			<h2 style="text-align: left;"><img alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/insertar-imagen80x107.png')}" border="2"
+				height="107" width="80" align="left"> Director</h2>
+			<p>El gran desafío al trabajar con niños y adolescente se
+			manifiesta al poder facilitar la adquisición de conocimientos,
+			valores, destrezas, y toda gama de aprendizajes aprovechando al
+			máximo la asombrosa capacidad que poseen nuestros estudiantes para
+			asimilar y acomodar estas herramientas, las que a la larga permitirán
+			ser resultante de un desarrollo integral y con proyección en el
+			transcurso de su vida.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<h2 style="text-align: left;"><img alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/insertar-imagen80x107.png')}" border="2"
+				height="107" width="80" align="left"> Subdirector</h2>
+			<p>Nuestra institución de educación tiene su base en la formación
+			de personas y esta actividad es y debe ser la más delicada y compleja
+			que quizá podamos realizar. Y, cuando hablo de formación de personas,
+			no me refiero únicamente a la actividad académica de crear o recrear
+			el conocimiento técnico, científico o humanístico, si no a los
+			principios y valores que se deben inculcar, fomentar y respetar.</p>
+			</td>
+		</tr>
+		<tr>
+			<td>
+			<h2 style="text-align: left;"><img alt=""
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/insertar-imagen80x107.png')}" border="2"
+				height="107" width="80" align="left"> Jefe de UTP</h2>
+			<p>Para lograr la formación de personas íntegras, con una
+			expectativa que asegure una vida mejor para ellos y sus familias,
+			debemos asumir todos nuestro trabajo con responsabilidad, haciendo
+			cada uno la parte que le corresponde, sabedores que si una de las
+			partes falla, difícilmente logaremos el producto deseado, toda vez
+			que todas las actividades que se realizan tienen un gran valor y son
+			fundamentales para el propósito que esta institución fue creada.</p>
+			</td>
+		</tr>
+	</tbody>
+</table>

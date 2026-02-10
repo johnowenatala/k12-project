@@ -1,0 +1,59 @@
+<li t:type="zone" t:id="questionFormZone" update="show"
+	id="${questionFormZoneId}" class="quizItem"
+	xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	
+	<t:delegate to="questionBlock" />
+
+	<t:block t:id="questionViewingBlock">
+		<t:quiz.questionEditorDisplay question="actualQuestion">
+			<div class="quizItemButtons">
+				<a t:type="actionLink" href="javascript:void(0);" t:id="editQuestion" context="list:actualQuestion,containerId" zone="prop:questionFormZoneId" title="Editar" class="quizAction edit"></a>
+				<t:remove><a title="Mover" href="javascript:void(0);" class="quizAction move"> </a></t:remove>
+				<a t:type="actionLink" href="javascript:void(0);" t:id="deleteQuestion" context="list:actualQuestion,actualSection,containerId" zone="prop:questionFormZoneId" title="Eliminar" class="quizAction delete"></a>
+			</div>
+		</t:quiz.questionEditorDisplay>
+			
+	</t:block>
+	
+	<t:block t:id="questionEditingBlock">
+		<form t:type="form" t:id="questionForm" zone="prop:questionFormZoneId" context="questionFormContext">
+			<input t:type="hidden" t:id="containerId" value="containerId" />
+			<label t:type="label" for="contentSelector" class="quizData" />
+			<select t:type="select" t:value="actualQuestion.content" t:model="contentsModel" t:id="contentSelector" class="questionContent" />
+			<label t:type="label" for="complexitySelector" class="quizData" />
+			<select t:type="select" t:value="actualQuestion.complexity" t:id="complexitySelector" class="questionLevel" />
+			<div class="itemStatement">
+            	<textarea t:id="questionTextEditor" t:type="icore/RichTextEditor" t:editorType="MATH" t:value="actualQuestion.container.text" t:resource="quiz" useSiteCSS="false" rows="15">
+	                BlaBla
+	            </textarea>
+			</div>
+			<div class="answerList">
+				<ul>
+					<li class="correctAnswer">
+						<label t:type="label" t:for="correctAnswerChoice" />
+						<span class="resultIcon correctAnswer"></span>
+						<input t:type="textfield" t:id="correctAnswerChoice" value="actualQuestion.correctAnswer.text" class="text"/>
+					</li>
+				</ul>
+				<ul>
+					<li><span><strong>${message:incorrectAnswerChoiceLabel}</strong></span></li>
+					<li t:type="loop" source="actualQuestion.incorrectAnswers" value="currentAnswer" formState="iteration">
+						<span class="resultIcon incorrectAnswer"></span>
+						<input t:type="textfield" t:id="incorrectAnswerChoice" value="currentAnswer.text" class="text" />
+					</li>
+				</ul>
+				<div>
+					<t:if test="forCreate">
+						<button t:id="createQuestionButton" class="save" title="Crear" value="Crear" t:type="icore/buttonsubmit">Crear</button>
+						<a class="cancel" title="Cancelar" t:type="icore/javaScriptButton" t:id="cancelCreatingQuestion" code="K12.Quiz.cancelCreateQuestion(event);">Cancelar</a>
+					<p:else>
+						<button t:id="acceptQuizEditButton" class="save" title="Guardar Cambios" value="Guardar" t:type="icore/buttonsubmit">Guardar</button>
+						<a class="cancel" title="Cancelar" t:type="actionlink" t:mixins="icore/likeButton" t:id="cancelEditingQuestion" context="list:actualQuestion,containerId" zone="prop:questionFormZoneId">Cancelar</a>
+					</p:else>
+					</t:if>
+				</div>
+			</div>
+		</form>
+	</t:block>
+
+</li>

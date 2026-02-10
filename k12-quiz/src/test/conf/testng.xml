@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+  
+<suite name="k12-quiz Tests" verbose="1" >
+  <test name="Regression">
+    <classes>
+	    <!--<class name="cl.k12.contactform.components.ContactUserFormTest"/>-->
+    </classes>
+  </test>
+</suite>

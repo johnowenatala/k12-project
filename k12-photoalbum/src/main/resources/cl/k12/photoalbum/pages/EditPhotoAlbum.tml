@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="prop:pageTitle" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+    <div id="resourceEdit">
+    	<div t:type="icore/progressiveDisplay">
+			<div class="message">Si quiere, puede revisar el <a t:type="pagelink" page="icore/viewcore" context="photoAlbum.id">material actualmente publicado</a>.</div>
+			<div t:type="zone" class="albumDescription EditThis" id="albumDescriptionZone" update="show">
+				<t:delegate to="block:albumDescriptionView" />
+				<t:block t:id="albumDescriptionView">
+					<h2 class="photoAlbum">${photoAlbum.title}</h2>
+					<p><t:icore.utils.nonRichTextPrinter text="photoAlbum.description" /></p>
+					<a t:type="actionlink" t:mixins="icore/likeButton,icore/hoverZone" zone="albumDescriptionZone" t:id="editAlbumDescription" class="edit">${message:edit}</a>
+				</t:block>
+				<t:block t:id="albumDescriptionEdit">
+					<form t:type="form" t:id="photoAlbumData" zone="albumDescriptionZone">
+						<h2 class="photoAlbum">
+							<input t:type="textfield" t:id="title" value="photoAlbum.title" class="titulos" />
+						</h2>
+						<label t:type="label" for="description" class="labelInput"/>
+						<textarea t:type="textarea" t:id="description" rows="5" value="photoAlbum.description" class="albumDescript"> aaa </textarea>
+						<div class="newsEditRowLabel">
+							<button t:type="icore/buttonSubmit" class="save">${message:save}</button>
+							<a t:type="actionlink" t:mixins="icore/likeButton" zone="albumDescriptionZone" t:id="cancelEditAlbumDescription" class="cancel">${message:cancel}</a>
+						</div>
+					</form>
+				</t:block>
+			</div>
+			<div t:type="zone" t:id="photosZone" id="${photosZoneId}" class="allPhotos" update="show">
+				<h4>Fotos del álbum</h4>
+				<a t:type="actionlink" t:mixins="icore/likeButton" zone="${photosZoneId}" class="add" t:id="uploadPhotos">${message:addImages}</a>
+				<div id="onlyPhotos">
+					<t:loop source="photoAlbumImages" value="currentImage">
+						<div class="photoContainer" t:id="photoContainer" id="${currentPhotoContainerId}" t:type="zone" update="show">
+							<div class="undoDeletePhoto">
+								<p>
+									${message:youDeletedImage}<br />
+									<a t:type="eventlink" event="undelete" t:zone="${currentPhotoContainerId}" context="currentImage">${message:dontWantToDelete}</a>
+								</p>
+							</div>
+							<div class="photoActions" style="display: none;">
+								<a class="modalActions" t:type="eventlink" event="delete" context="currentImage" zone="photo_${currentImage.id}"><div class="btn deletebtn"></div>${message:deleteThisImage}</a>
+								<form t:type="form" t:id="modifyImageData" zone="photo_${currentImage.id}" context="currentImage.id">
+									<label t:type="label" for="photoDescription" />
+									<input type="hidden" class="ignored" name="ignored" value="${currentImageData.description}" />
+									<textarea t:type="textarea" t:id="photoDescription" value="currentImageData.description" />
+									<div class="commentsActionButtons">
+										<button t:type="icore/buttonSubmit" class="save">${message:save}</button>
+										<a t:type="icore/javascriptButton" class="cancel" code="K12.PhotoAlbum.hidePhotoActions(event)">${message:cancel}</a>
+									</div>
+								</form>
+							</div>
+							<div class="photoShowed">
+								<t:if test="currentImageDescriptionFiltered">
+									<div class="description"><t:outputRaw value="currentImageDescriptionTruncated" /></div>
+								<p:else>
+									<div class="description empty">${message:noDescription}</div>
+								</p:else>
+								</t:if>
+								<a href="${currentImageClientURL}" class="photoDisplay">
+									<span class="fancyboxTitle">
+										<t:outputRaw value="currentImageDescriptionFiltered" />
+									</span>
+									<span class="movingImages"> </span>
+									<img t:type="icore/thumbnail" eresource="currentImage" />
+								</a>
+							</div>
+							<div class="photoContainerTools">
+								<t:icore.commentsSettings for="currentImageData" />
+								<t:if test="canPublish">
+									<a class="k12links modify showPhotoActions"> </a>
+								</t:if>
+							</div>
+						</div>
+					</t:loop>
+				</div>
+				<t:trigger event="addSetupScript" />
+				<div class="cb"></div>
+			</div>
+			<t:block t:id="fileUploader">
+				<h4>Fotos del álbum</h4>
+				<a t:type="actionlink" t:mixins="icore/likeButton" zone="${photosZoneId}" class="back" t:id="backToPhotos">${message:backToPhotos}</a>
+				<t:icore.upload.multifileuploader t:id="imageToUpload" t:value="imageToUpload" callback="K12.PhotoAlbum.newImageCallback" />
+			</t:block>
+		</div>
+	</div>
+</html>

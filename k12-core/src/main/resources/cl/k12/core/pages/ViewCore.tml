@@ -1,0 +1,26 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:k="tapestry-library:icore" t:title="prop:title">
+	<t:if test="editMode">
+		<div class="editButtonHolder">
+			<a t:id="modifyResourceButton" class="edit" t:type="pagelink" t:mixins="icore/LikeButton" page="icore/editcore" context="resource.id">
+				Modificar
+			</a>
+		</div>
+	</t:if>
+	<div id="resourceView">
+		<t:if test="infoMessage"> 
+			<div id="EditorMessages">
+				<div class="message">${infoMessage}</div>
+			</div>
+		</t:if>
+		<t:if test="editMode">
+			<div id="${editableViewId}" class="EditThis">
+				<div t:type="delegate" t:to="resourceView"> </div>
+			</div>
+		<p:else>
+			<div>
+				<div t:type="delegate" t:to="resourceView"> </div>
+			</div>
+		</p:else>
+		</t:if>
+	</div>
+</html>

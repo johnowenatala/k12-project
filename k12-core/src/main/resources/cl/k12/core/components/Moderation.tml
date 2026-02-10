@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<t:delegate to="block:moderationFormBlock" />
+	<t:block t:id="moderationFormBlock">
+		<t:zone t:id="moderationFormZone" update="show">
+			<t:if test="responseMessage">
+				<div class="message">${responseMessage}</div>
+			</t:if>
+			<fieldset class="k12fieldset">
+				<legend>Moderaci&oacute;n</legend>
+				<t:loop t:source="info.history" t:value="prop:history">
+					<p class="moderationHistoryMessage">
+						${historyDate} - <t:icore.userprinter user="history.user" /> ${historyAction}. 
+						<t:if test="history.message">Comentario: <br />
+							<cite>${history.message}</cite>
+						</t:if>
+					</p>
+				</t:loop>
+				<hr />
+				<t:if test="showActions">
+					<form t:type="form" t:id="moderationForm" t:zone="moderationFormZone" context="resource.id">
+						<label t:type="label" for="message">Tu comentario:</label>
+						<textarea t:type="textarea" t:id="message" class="commentBody" t:value="message" t:validate="maxlength=255" rows="5" />
+						<t:if test="moderator">
+							<t:if test="moderationRequired">
+								<button t:type="icore/buttonsubmit" t:id="acceptPublish" value="Aceptar publicación" class="accept" title="Aceptar publicación">Aceptar publicación</button>
+								<button t:type="icore/buttonsubmit" t:id="rejectPublish" value="Rechazar publicación" class="no" title="Rechazar publicación">Rechazar publicación</button>
+							<p:else>
+								<button t:type="icore/buttonsubmit" t:id="comment" value="Comentar publicación" class="comment" title="Comentar publicación">Comentar publicación</button>
+							</p:else>
+							</t:if>
+						<p:else>
+							<t:if test="moderationRequired" negate="true">
+								<button t:type="icore/buttonsubmit" t:id="requirePublish" value="Solicitar publicación" class="exclamation" title="Solicitar publicación">Solicitar publicación</button>
+							<p:else>
+								<button t:type="icore/buttonsubmit" t:id="cancelPublish" value="Cancelar solicitud de publicación" class="cancel" title="Cancelar solicitud de publicación">Cancelar solicitud de publicación</button>
+							</p:else>
+							</t:if>
+						</p:else>
+						</t:if>
+					</form>
+				</t:if>
+			</fieldset>
+		</t:zone>
+	</t:block>
+</t:container>

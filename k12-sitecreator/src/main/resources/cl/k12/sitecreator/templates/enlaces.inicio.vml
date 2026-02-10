@@ -1,0 +1,6 @@
+<h1>Enlaces Interesantes</h1>
+<hr />
+<p>Haz clic en la imagenes para acceder a los sitios</p>
+<p><a href="http://juega.msf.es/" target="_blank"> <img
+	width="126" height="82" src="${t.er('images/enlaces.jpg')}"
+	alt="" /></a></p>

@@ -1,0 +1,34 @@
+<h1>${title}</h1>
+<hr />
+<h2>
+	#set( $linkURL = "/equipo/educadora $teacherIndex/mi título" )
+	<img alt="" style="padding: 5px; margin-right: 5px;"
+	src="${t.er('images/insertar-imagen80x107.png')}" border="2"
+	height="107" width="80" align="left" /> 
+	<a href="${t.link($linkURL)}">Título / profesión / cargo</a></h2>
+<p>Presentaci&oacute;n personal donde se puede hablar de las fortalezas para el trabajo en equipo con los ni&ntilde;os y ni&ntilde;as y de casi cualquier otra cosa que se desee para presentarse.</p>
+
+<hr />
+<table>
+	<tbody>
+		<tr>
+			<td style="text-align: center"> #set( $linkURL = "/equipo/educadora $teacherIndex/mi formulario de contacto" )
+				<a href="${t.link($linkURL)}"><small>Contacto</small></a><br />
+				<a href="${t.link($linkURL)}">
+					<img alt="correo" src="${t.er('images/profesores_mail.png')}" style="padding: 5px;" height="30" width="30" align="middle" />
+				</a>
+			</td>
+			<td>&nbsp;</td>
+			<td style="text-align: center"> #set( $linkURL = "/equipo/educadora $teacherIndex/atención de apoderados" )
+				<a href="${t.link($linkURL)}"><small>Atención</small></a><br />
+				<a href="${t.link($linkURL)}">
+					<img alt="atención de apoderados" src="${t.er('images/profesores_atencion.png')}" style="padding: 5px;" height="30" width="30" align="middle" />
+				</a>
+			</td>
+
+		</tr>
+	</tbody>
+</table>
+
+
+

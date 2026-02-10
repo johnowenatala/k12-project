@@ -1,0 +1,46 @@
+<h1>Profesores</h1>
+<hr />
+<table>
+	<tbody>
+		#foreach( $teacherIndex in $teachersList )
+			#set( $homePageURL = "/profesores/profesor $teacherIndex/mi página de inicio" )
+			#if ($velocityCount%2 != 0)
+			<tr>
+				<td valign="middle" width="150">
+				<h6 style="text-align: center;"><a
+					href="${t.link($homePageURL)}">Profesor $teacherIndex</a><br/>Rol o cargo</h6>
+				</td>
+				<td><img style="padding: 5px; margin-right: 5px;"
+					src="${t.er('images/insertar-imagen80x107.png')}" alt="" border="2"
+					height="107" width="80" align="left"></td>
+				<td valign="middle" width="70">&nbsp;</td>
+			#else
+				<td valign="middle" width="150">
+				<h6 style="text-align: center;"><a
+					href="${t.link($homePageURL)}">Profesor $teacherIndex</a><br/>Rol o cargo</h6>
+				</td>
+				<td><img style="padding: 5px; margin-right: 5px;"
+					src="${t.er('images/insertar-imagen80x107.png')}" alt="" border="2"
+					height="107" width="80" align="left"></td>
+			</tr>
+			<tr>
+				<td colspan="5">
+				<hr />
+				</td>
+			</tr>
+			#end
+		#end
+		#if ($teacherQuantity%2 != 0) 
+			<td valign="middle" width="150">
+				<h6 style="text-align: center;">&nbsp;</h6>
+				</td>
+				<td>&nbsp;</td>
+			</tr>
+			<tr>
+				<td colspan="5">
+				<hr />
+				</td>
+			</tr>
+		#end
+	</tbody>
+</table>

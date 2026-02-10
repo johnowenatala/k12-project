@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://k12.cl/sitecreator/template" xmlns="http://k12.cl/sitecreator/template"
+	elementFormDefault="qualified">
+
+	<xsd:element name="template">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="groups" type="GroupsType" minOccurs="0" />
+				<xsd:element name="rootFolder" type="RootFolderType" />
+				<xsd:element name="menu" type="RootMenuType" minOccurs="0" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:complexType name="GroupsType">
+		<xsd:sequence>
+			<xsd:element name="group" type="GroupType" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="GroupType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="RootFolderType">
+		<xsd:sequence>
+			<xsd:choice maxOccurs="unbounded" minOccurs="0">
+				<xsd:element name="folder" type="FolderType" />
+				<xsd:element name="document" type="DocumentType" />
+				<xsd:element name="file" type="FileType" />
+				<xsd:element name="contactForm" type="ContactFormType" />
+				<xsd:element name="photoAlbum" type="PhotoAlbumType" />
+				<xsd:element name="news" type="NewsType" />
+				<xsd:element name="formbox" type="FormBoxType" />
+			</xsd:choice>
+			<xsd:element name="teachers" type="TeachersType" minOccurs="0" />
+			<xsd:element name="students" type="StudentsType" minOccurs="0" />
+		</xsd:sequence>
+		<xsd:attribute name="home" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="FolderType">
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:element name="folder" type="FolderType" />
+			<xsd:element name="document" type="DocumentType" />
+			<xsd:element name="file" type="FileType" />
+			<xsd:element name="contactForm" type="ContactFormType" />
+			<xsd:element name="photoAlbum" type="PhotoAlbumType" />
+			<xsd:element name="news" type="NewsType" />
+			<xsd:element name="formbox" type="FormBoxType" />
+		</xsd:choice>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+	</xsd:complexType>
+
+	<xsd:complexType name="DocumentType">
+		<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="parameter" minOccurs="0" maxOccurs="0">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+					</xsd:sequence>
+					<xsd:attribute name="name" type="xsd:string" use="required" />
+					<xsd:attribute name="value" type="xsd:string" use="required" />
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+		<xsd:attribute name="title" type="xsd:string" use="required" />
+		<xsd:attribute name="templateName" type="xsd:string"
+			use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="FileType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+		<xsd:attribute name="fileName" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ContactFormType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+	</xsd:complexType>
+
+	<xsd:complexType name="PhotoAlbumType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+	</xsd:complexType>
+
+	<xsd:complexType name="NewsType">
+		<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="post">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+					</xsd:sequence>
+					<xsd:attribute name="title" type="xsd:string" use="required" />
+					<xsd:attribute name="contentTemplateName" type="xsd:string"
+						use="required" />
+					<xsd:attribute name="moreContentTemplateName" type="xsd:string"
+						use="optional" />
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+		<xsd:attribute name="title" type="xsd:string" use="required" />
+	</xsd:complexType>
+	
+	<xsd:complexType name="FormBoxType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+		<xsd:attribute name="title" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TeachersType">
+		<xsd:sequence>
+			<xsd:element name="homeFolderTemplate" type="FolderType" />
+			<xsd:element name="courseTemplate" type="FolderType" />
+			<xsd:element name="document" type="DocumentType" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+		<xsd:attribute name="quantity" type="xsd:unsignedInt"
+			use="required" />
+		<xsd:attribute name="coursesQuantity" type="xsd:unsignedInt"
+			use="required" />
+	</xsd:complexType>
+
+	<xsd:complexType name="StudentsType">
+		<xsd:sequence>
+			<xsd:element name="basicCourses" type="StudentCourseType"
+				minOccurs="0" />
+			<xsd:element name="mediaCourses" type="StudentCourseType"
+				minOccurs="0" />
+			<xsd:element name="document" type="DocumentType" />
+		</xsd:sequence>
+		<xsd:attributeGroup ref="BasicResourceAttributes" />
+	</xsd:complexType>
+
+	<xsd:complexType name="StudentCourseType">
+		<xsd:complexContent>
+			<xsd:extension base="FolderType">
+				<xsd:attribute name="courses" type="xsd:string" use="required">
+					<xsd:annotation>
+						<xsd:documentation>
+							Lista separada por comas de los cursos, con el
+							número del curso seguido (opcionalmente) de la letra máxima
+							mayúscula desde la A. Si se usa A o se omite la letra, no se
+							usará cursos por nivel. Ejemplos: "1C,2D,3B,4C" "1,2B,3,4A,5X"
+						</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="levelName" type="xsd:string" use="required" />
+				<xsd:attribute name="courseName" type="xsd:string"
+					use="required" />
+				<xsd:attribute name="humanLevelName" type="xsd:string"
+					use="required" />
+				<xsd:attribute name="humanCourseName" type="xsd:string"
+					use="required" />
+				<xsd:attribute name="initDocumentName" type="xsd:string"
+					use="required" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:attributeGroup name="BasicResourceAttributes">
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+		<xsd:attribute name="requires" type="xsd:string" use="optional" />
+		<xsd:attribute name="editableByGroups" type="xsd:string"
+			use="optional">
+			<xsd:annotation>
+				<xsd:documentation>
+					Lista separada por comas de los grupos que pueden
+					editar este material. Si el grupo no existe, se crea.
+				</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+
+	<xsd:complexType name="RootMenuType">
+		<xsd:sequence>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element name="menu" type="MenuType" />
+				<xsd:element name="container" type="MenuContainerType" />
+			</xsd:choice>
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:complexType name="MenuContainerType">
+		<xsd:sequence>
+			<xsd:element name="menu" type="MenuType" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+	</xsd:complexType>
+	
+	<xsd:complexType name="MenuType">
+		<xsd:sequence>
+			<xsd:element name="none" minOccurs="0" maxOccurs="0" />
+		</xsd:sequence>
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+		<xsd:attribute name="externalURL" type="xsd:anyURI" />
+		<xsd:attribute name="resourcePath" type="xsd:string"  />
+	</xsd:complexType>
+
+</xsd:schema>

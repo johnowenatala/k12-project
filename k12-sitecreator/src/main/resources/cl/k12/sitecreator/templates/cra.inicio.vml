@@ -1,0 +1,13 @@
+<h1>Centro de Recursos para el Aprendizaje - CRA</h1>
+<hr />
+<p>Las bibliotecas escolares se han transformado y tienen como
+misión apoyar la implementación del currículum y generar instancias de
+aprendizaje, en un espacio adecuado y que contenga todos los recursos de
+aprendizaje del establecimiento (impresos, digitales, casete, videos,
+etc.) recibiendo el nombre de Centros de Recursos para el Aprendizaje o,
+más simplemente, CRA.</p>
+<h2>Materiales Importantes</h2>
+<p><img src="${t.er('images/logoLEM.png')}" align="absMiddle"
+	border="2" alt="" style="padding: 5px; margin-right: 5px;" /> <a
+	href="${t.link('/CRA/LEM/inicio LEM')}">Lectura, Escritura y
+Matemática</a></p>

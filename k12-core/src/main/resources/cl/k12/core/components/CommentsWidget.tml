@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<t:icore.progressiveDisplay>
+		<div t:type="zone" t:id="commentsZone" id="commentsZone" class="k12Comment" t:update="show">
+			<t:if test="commentsContainer">
+				<t:if test="viewSpams">
+					<t:delegate to="block:spamComments" />
+				<p:else>
+					<t:delegate to="block:normalComments" />
+				</p:else>
+				</t:if>
+			<p:else>
+				<div class="message errorMessage">${message:em-commentsNotFound}</div>
+			</p:else>
+			</t:if>
+		</div>
+	</t:icore.progressiveDisplay>
+	
+	<t:block id="spamComments">
+		<t:if test="showAdministration">
+			<div class="spamReported">
+				<div class="commentPost">
+					<div class="actionButtonsHolder">
+						<a t:type="eventLink" t:mixins="icore/likeButton" class="delete" event="deleteAllSpam" context="!viewSpams" zone="commentsZone">${message:deleteSpamComments}</a>
+						<a t:type="eventLink" t:mixins="icore/likeButton" class="comment" event="toggleSpams" context="!viewSpams" zone="commentsZone">${message:showComments}</a>
+					</div>
+					<h6>${message:commentsMarkedAsSpam}</h6>
+					<p class="commentData">${spamCommentsSummary}</p>
+					<div t:type="icore/paginatedLoop" source="spamCommentsSource" row="currentComment" rowsPerPage="3" pagerPosition="both">
+						<t:delegate to="block:singleComment" />
+						<p:empty>
+						</p:empty>
+					</div>
+				</div>
+			</div>
+		</t:if>
+	</t:block>
+	
+	
+	<t:block id="singleComment">
+		<div class="singlePost">
+			<div class="avatar">
+				<img width="70" height="70" src="${getPersonGravatarURL(currentComment.author)}" alt="Gravatar" />
+			</div>
+			<div class="text">
+				<t:if test="showAdministration">
+					<div class="actionButtonsHolder">
+						<t:unless test="viewSpams">
+							<a t:type="eventlink" t:mixins="icore/likeButton" class="spam" event="markSpamComment" context="currentComment" zone="commentsZone">${message:markSpam}</a>
+						<p:else>
+							<a t:type="eventlink" t:mixins="icore/likeButton" class="comment" event="markHamComment" context="currentComment" zone="commentsZone">${message:markHam}</a>
+						</p:else>
+						</t:unless>
+						<a t:type="eventlink" t:mixins="icore/likeButton" class="delete" event="deleteComment" context="currentComment" zone="commentsZone">${message:eliminate}</a>
+					</div>
+				</t:if>
+				<p class="autor">
+					<t:icore.personprinter person="currentComment.author" />
+					<span> ${message:said}:</span>
+				</p>
+				<p>
+					<t:outputRaw value="currentComment.cleanBody" />
+				</p>
+				<p class="commentData">
+					<em>${currentCommentDate}</em>
+				</p>
+			</div>
+		</div>
+	</t:block>
+	
+	<t:block id="normalComments">
+		<t:if test="showComments">
+			<div class="commentPost">
+				<t:if test="showAdministration">
+					<div class="actionButtonsHolder">
+						<a t:type="eventLink" t:mixins="icore/likeButton" class="cancel" event="toggleSpams" context="!viewSpams" zone="commentsZone">${message:showSpams}</a>
+					</div>
+				</t:if>
+				<h6>${message:comments}</h6>
+				<p class="commentData">${commentsSummary}</p>
+				<div t:id="commentsLoop" t:type="icore/paginatedLoop" source="notSpamCommentsSource" row="currentComment" rowsPerPage="3" pagerPosition="both">
+					<t:delegate to="block:singleComment" />
+					<p:empty>
+					</p:empty>
+				</div>
+			</div>
+			
+			<h3>${message:leaveYourComment}</h3>
+			<div class="taskZone">
+				<div class="taskZoneTop"></div>
+				<div class="taskZoneBody">
+					<form t:id="publishComment" t:type="form" zone="commentsZone" autofocus="false">
+						<div class="commentForm">
+							<t:if test="cantCommentMessage">
+								<div class="message">${cantCommentMessage}</div>
+							</t:if>
+							<t:unless test="anonymous">
+								<div class="avatar">
+									<img width="70" height="70" src="${userGravatarURL}" alt="Gravatar" />
+									<span t:type="icore/userPrinter" user="user" />
+									${message:say}:
+								</div>
+								<p:else>
+									<t:if test="canComment">
+										<t:icore.anonymousUserCompiler t:id="anonymousUserCompiler" />
+									</t:if>
+								</p:else>
+							</t:unless>
+							<textarea t:id="commentText" t:type="textarea" disabled="!canComment" class="commentBody" rows="5" value="newComment.body" />
+							<button t:type="icore/buttonsubmit" t:id="publishCommentButton" value="Publicar Comentario" class="comment" title="${message:publishComment}"
+								disabled="!canComment">${message:publishComment}</button>
+						</div>
+					</form>
+				</div>
+				<div class="taskZoneBottom"></div>
+			</div>
+		</t:if>
+	</t:block>
+</div>

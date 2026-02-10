@@ -1,0 +1,100 @@
+<h1>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_titulo.png')}" alt="Asignatura" />
+	<span style="font-family: 'trebuchet ms', geneva; font-size: x-large; color: #008000;">Nombre de la asignatura $simpleCourseName</span>
+</h1>
+
+<p style="padding-left: 30px;">
+	<strong>Profesor</strong>: Escriba acá el nombre del profesor
+</p>
+<p style="padding-left: 30px;">
+	<strong>Horario</strong>: Y aquí qué día(s) / hora(s) se dicta esta asignatura
+	<br />
+</p>
+<p style="padding-left: 30px;">
+	<span style="font-size: small;">En esta parte va texto libre describiendo el curso o entregando 
+	cualquier <strong>informaci&oacute;n general</strong> que se desee, tambi&eacute;n es posible 
+	simplemente eliminarlo, poner un saludo para los alumnos, o alguna informaci&oacute;n del estilo 
+	"recuerden revisar la gu&iacute;a [Los peces y el c&aacute;lculo de sus horas de sue&ntilde;o] 
+	en la secci&oacute;n gu&iacute;as para la prueba del martes".</span>
+</p>
+
+<hr />
+
+<h2>
+	<a href="#">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_noticias.png')}" alt="Noticias" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #995b1e;"> Noticias</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	En las <a href="#">noticias</a> encontrar&aacute;s las &uacute;ltimas <strong>novedades del ramo</strong>, 
+	como las <strong>fechas de las pruebas</strong>&nbsp;y de las tareas o la lista de los contenidos que se 
+	evaluar&aacute;, e incluso algunos links que pueden ser de ayuda.
+</p>
+
+<hr />
+
+<h2>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_apuntes.png')}" alt="Apuntes" />
+	<span style="font-family: trebuchet ms,geneva; font-size: large; color: #eb8812;">Apuntes de clases</span>
+</h2>
+<p style="padding-left: 30px;">
+	A continuaci&oacute;n encontrar&aacute;s <strong>apuntes de las clases</strong> y otros 
+	<strong>materiales de apoyo</strong>.
+</p>
+<ul>
+	<li><a href="#">Clase n&deg;2 - Los tri&aacute;ngulos equil&aacute;teros, is&oacute;seles y rect&aacute;ngulos</a></li>
+	<li><a href="#">Clase n&deg;7 - Geometr&iacute;a polar - parte 1</a></li>
+	<li><a href="#">Clase n&deg;8 - Geometr&iacute;a polar - parte 2</a></li>
+	<li><a href="http://www.mitecnologico.com/Main/CoordenadasPolares" target="_blank">Explicaci&oacute;n simple sobre las coordenadas polares</a></li>
+	<li><a href="#">Clase n&deg;9 - Geometr&iacute;a polar versus la euclidiana</a>&nbsp;<span style="color: #ff0000;">(nuevo!)</span></li>
+	<li>Clase n&deg;10 - Coordenadas curvil&iacute;neas generales y por qu&eacute; no las veremos (pronto)</li>
+</ul>
+
+<hr />
+
+<h2>
+	<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+	src="${t.er('images/asignatura2_guias.png')}" alt="Guias" />
+	<span style="font-family: trebuchet ms,geneva; font-size: large; color: #b99400;">Gu&iacute;as de estudio y evaluaciones</span>
+</h2>
+<p style="padding-left: 30px;">
+	A continuaci&oacute;n encontrar&aacute;s <strong>gu&iacute;as de estudio</strong> y 
+	<strong>evaluaciones</strong> por si quieres probar cu&aacute;nto has aprendido.
+</p>
+<ul>
+	<li><a href="#">Gu&iacute;a n&deg;1 - C&aacute;lculo de &aacute;ngulos en tri&aacute;ngulos</a></li>
+	<li><a href="#">Gu&iacute;a n&deg;2 - Segmentos, rectas y &aacute;ngulos</a></li>
+	<li><a href="#">Evaluaci&oacute;n voluntaria n&deg;1 - C&aacute;lculo de largo de segmentos y &aacute;ngulos usando teor&iacute;a de tri&aacute;ngulos</a></li>
+	<li>Gu&iacute;a n&deg;3 - C&aacute;lculo de &aacute;reas en coordenadas polares usando integrales de flujo (pronto)</li>
+</ul>
+
+<hr />
+
+<h2>
+	<a href="#">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_tareas.png')}" alt="Tareas" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #3075b0;">Buz&oacute;n de tareas</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	Con el <a href="#">buz&oacute;n de tareas</a> podr&aacute;s entregar la &uacute;ltima tarea del ramo, 
+	siempre y cuando est&eacute;s dentro del plazo. No se aceptar&aacute;n tareas atrasadas.
+</p>
+
+<hr />
+
+<h2>
+	<a href="#">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+		src="${t.er('images/asignatura2_contacto.png')}" alt="Contacto" />
+		<span style="font-family: trebuchet ms,geneva; font-size: large; color: #616161;">Contacto con el profesor</span>
+	</a>
+</h2>
+<p style="padding-left: 30px;">
+	Si quieres contactarte con el profesor puedes hacerlo usando este <a href="#">formulario de contacto</a>.
+</p>

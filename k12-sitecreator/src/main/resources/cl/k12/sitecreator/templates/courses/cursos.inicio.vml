@@ -1,0 +1,6 @@
+<h1>Página de cursos</h1>
+#foreach( $level in $levels )
+	<p>
+		<a href="${t.link($level.fullPath)}">${level.name}</a>
+	</p>
+#end

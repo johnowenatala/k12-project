@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:n="tapestry-library:icore/notifications">
+	<a id="user-left" title="K12.cl" href="http://www.k12.cl"> </a>
+	<n:siteNotifications />
+	<t:if test="loggedIn">
+		<t:delegate to="block:actionMenuBlock" />	
+	<p:else>
+		<t:delegate to="block:loginFormBlock" />
+	</p:else>
+	</t:if>
+	<div id="user-right"></div>
+	
+	<t:block id="actionMenuBlock">
+		<div id="user-center">
+			<div id="userLogin">
+                <a href="#" id="welcome" class="actionMenuDialogButton" onclick="return false;"  title="Panel de Usuario">
+                    <span class="dialogButtonTop"> </span>
+                    <span class="dialogButtonText">Bienvenido, ${currentUser.displayName}</span>
+                    <span class="dialogButtonDown"> </span>
+                </a>
+            </div>
+		</div>
+		<div class="userbtn"><a href="#" t:type="actionlink" t:id="logoutButton">Salir</a></div>
+		
+		<div id="${actionMenuDialogClientId}" style="display: none;">
+			<div>
+				<div id="user-options">
+					<div id="user-options-main">
+						<a href="#" t:type="ActionLink" t:id="toggleEditMode" class="actionMenuDialogButton" id="${toggleEditModeId}">
+							<span class="dialogButtonTop"> </span>
+	                        <span class="dialogButtonText">
+	                        	<t:if test="sessionState?.editMode">
+									Vista Normal
+								<p:else>
+									Vista de Editor					
+								</p:else>
+								</t:if>
+							</span>
+	                        <span class="dialogButtonDown"> </span>
+						</a>
+						<a href="#" id="opt_resources" class="actionMenuDialogButton" t:type="pageLink" page="icore/ResourceAdministrator">
+							<span class="dialogButtonTop"> </span>
+	                        <span class="dialogButtonText">Mis Materiales</span>
+	                        <span class="dialogButtonDown"> </span>
+						</a>
+						<a id="opt_messages" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/messages/list">
+							<span class="dialogButtonTop"> </span>
+							<span class="dialogButtonText">Mis mensajes</span>
+							<span class="dialogButtonDown"> </span>
+						</a>
+						<a id="opt_profile" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/admin/users/View">
+							<span class="dialogButtonTop"> </span>
+	                        <span class="dialogButtonText">Mi cuenta</span>
+	                        <span class="dialogButtonDown"> </span>
+						</a>
+						<t:if test="canEditConfiguration">
+							<a id="opt_siteconfig" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/admin/configuration/edit">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Configuración</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+						<t:if test="canListUsers">
+							<a id="opt_users" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/admin/users">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Usuarios</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+						<t:if test="canModerate">
+							<a id="opt_moderate" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/moderation/list">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Moderación pendiente</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+						<t:if test="canSendSiteNotification">
+							<a id="opt_sendsitenotification" class="actionMenuDialogButton" t:type="pagelink" t:page="icore/notifications/viewSentSiteNotificationsStatus">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Notificaciones a sitios</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+						<t:if test="canDocRequestCreate">
+							<a id="opt_docRequestCreate" class="actionMenuDialogButton" t:type="pagelink" t:page="docrequest/Create">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Solicitar Documentos</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+						<t:if test="canDocRequestReview">
+							<a id="opt_docRequestReview" class="actionMenuDialogButton" t:type="pagelink" t:page="docrequest/Review">
+								<span class="dialogButtonTop"> </span>
+		                        <span class="dialogButtonText">Atender Solicitudes</span>
+		                        <span class="dialogButtonDown"> </span>
+							</a>
+						</t:if>
+					</div>
+				</div>
+				<div class="user-options-bottom"> </div>
+			</div>
+		</div>
+	</t:block>
+	
+	<t:block id="loginFormBlock">
+		<t:if test="hideLogin" negate="true">
+			<form t:type="form" t:id="loginForm" autofocus="false">
+				<div id="user-center">
+					<div id="userLogin">
+						<label t:type="label" t:for="formusername" class="user-descrip">Usuario:</label>
+						<input t:type="textfield" t:id="formusername" value="username" class="user-field" />
+						<label t:type="label" t:for="formpassword" class="user-descrip">Clave:</label>
+						<input t:type="passwordfield" t:id="formpassword" value="password" class="user-field"/>
+					</div>
+				</div>
+				<div class="userbtn"><a t:type="linkSubmit">Entrar</a><input type="submit" class="innerSubmit" /></div>
+			</form>
+		</t:if>
+	</t:block>
+	
+</t:container>

@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div>
+		${message:takingQuiz}
+	</div>
+	<div class="fullScreenQuiz" id="${fullQuizDivId}" style="display: none;">
+		<div id="quizContainer">
+			<t:if test="quiz.minutesToComplete">
+				<div title="Tiempo Restante" id="quizTimer" style="display: none">
+					<div>
+						<a href="javascript:void(0)" id="clock"> </a>
+						<div id="timeRemaining">
+							<div>
+								<span><big id="timeRemainingContainer">105</big> ${message:minutes}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</t:if>
+			<div id="quizContainerTop"></div>
+			<div id="quizContainerMain">
+				<div id="quizZone">
+					<span id="quizUserName">
+						<strong>${message:name}:</strong>
+						${result.anonymousUser?.name}
+					</span>
+					<h2>${quiz.title}</h2>
+					<p class="quizIdentification">
+						<strong>${quiz.grade}</strong> - ${quiz.subject}
+					</p>
+					<fieldset t:type="icore/slidingFieldset" closed="true">
+						<legend>${message:quizDetails}</legend>
+						<t:quiz.basicInformationDisplay quiz="quiz" />
+					</fieldset>
+					<!--Lista de Preguntas-->
+					<div id="quizPageViewer">
+						<form t:type="form" t:id="answersForm" context="list:result,seedhash">
+							<t:block t:id="pagination">
+								<div class="pagination">
+									<a class="first" href="javascript:void(0)" title="${message:first}"> ${message:first} </a>
+									<a class="previous" href="javascript:void(0)" title="${message:previous}"> « </a>
+									<span class="pagesWindow">
+										<t:remove>
+										<!--<a t:type="actionlink" class="page" href="#" title="2" disabled="true"> 2 </a>
+										<a class="page" href="#" title="3"> 3 </a>
+										<a class="page" href="#" title="4"> 4 </a>
+										<span class="current"> 5 </span>
+										<a class="page" href="#" title="6"> 6 </a>
+										<a class="page" href="#" title="7"> 7 </a>
+										<a class="page" href="#" title="8"> 8 </a>-->
+										</t:remove>
+									</span>
+									<a class="next" href="javascript:void(0)" title="${message:next}"> » </a>
+									<a class="last" href="javascript:void(0)" title="${message:last}"> ${message:last} </a>
+								</div>
+							</t:block>
+							<t:delegate to="block:pagination" />
+							<div style="width: 1200px;" id="quizPageHolder">
+								<div class="quizPage" id="quizPage_1">
+									<ul class="quizView">
+										<t:loop source="quiz.questions" value="currentQuestion" index="currentQuestionIndex" class="quizView">
+											<li class="quizItem publishedItem">
+												<div class="itemStatement">
+													<strong>${currentHumanQuestionIndex}</strong>
+													<div>
+														<t:outputRaw value="currentQuestion.container.text" />
+													</div>
+												</div>
+												<div class="answerList">
+													<t:radiogroup t:id="chosenAlternative" value="currentMultipleChoiceAnswer.answerChoice">
+														<ol>
+															<li t:type="loop" value="currentAnswerChoice" source="answerChoices">
+																<input t:type="radio" t:id="alternative" value="currentAnswerChoice" />
+																<label t:type="label" for="alternative">${currentAnswerChoice.text}</label>
+															</li>
+														</ol>
+													</t:radiogroup>
+													<a title="Omitir" href="javascript:void(0)" class="quizAction leaveOut">${message:omitQuestion}</a>
+												</div>
+											</li>
+											<t:if test="questionsPageBreak">
+												<t:outputRaw value="questionsPageBreakContent" />
+											</t:if>
+										</t:loop>
+									</ul>
+								</div>
+							</div>
+							<t:delegate to="block:pagination" />
+							
+							<div class="endingQuiz">
+								<a class="endTest" t:type="icore/javaScriptButton" id="finishTakingQuizButton" t:id="finishTakingQuiz" t:value="message:endTest" code="K12.Quiz.toggleFinishing(true)">${message:endTest}</a>
+								<div id="finishingQuizWarning" class="message warningMessage" style="display: none;">
+									<h5>${message:endTest}</h5>
+									<hr />
+									<p>${message:usedTime}: <strong id="minutesUsed">35</strong>&nbsp;<strong>${message:minutes}</strong></p>
+									<p>${message:answeredQuestions}: <strong id="answeredQuestions">14</strong> ${message:of} <strong>${quiz.questionsQuantity}</strong></p>
+									<hr />
+									<p>${message:wannaConclude}</p>
+									<button class="yes" t:type="icore/buttonsubmit" t:id="yesFinishTakingQuiz" t:value="message:yes">${message:yes}</button>
+									<a class="no" t:type="icore/javaScriptButton" t:id="noFinishTakingQuiz" t:value="message:no" code="K12.Quiz.toggleFinishing(false)">${message:no}</a>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div id="quizContainerBottom"></div>
+		</div>
+	</div>
+</t:container>

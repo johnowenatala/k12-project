@@ -1,0 +1,13 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" class="AnonymousUserCompiler">
+	<label t:type="label" for="anonymousName" />
+	<br />
+	<input t:type="textfield" t:id="anonymousName" value="anonymousUser.name" />
+	<br />
+	<label t:type="label" for="anonymousEmail" />
+	<br />
+	<input t:type="textfield" t:id="anonymousEmail" value="anonymousUser.emailAddress" />
+	
+	<t:body />
+</div>

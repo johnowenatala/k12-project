@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div id="${containerDivId}" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<t:if test="editMode">
+		<div t:id="mainMenuZone" t:type="zone" t:update="show">
+			<t:delegate to="block:mainMenuContent" />
+		</div>
+		<p:else>
+			<t:delegate to="block:titlePageMenuItem" />
+			<t:delegate to="block:generatedMenuItems" />
+		</p:else>
+	</t:if>
+
+	<t:zone t:id="menuTargetChoserDialog" t:visible="false">
+	</t:zone>
+
+	<t:block t:id="mainMenuContent">
+		<div class="actionButtonsHolder">
+			<a class="edit" t:id="editMenuButton"
+				t:type="actionlink" t:mixins="icore/likeButton,icore/hoverZone" t:zone="^">
+				<t:if test="editingMenu">
+					Volver
+					<p:else>
+						Modificar
+					</p:else>
+				</t:if>
+			</a>
+		</div>
+		<div id="menu" class="EditThis" style="margin-top: 6px;">
+			<t:if test="editingMenu">
+				<t:delegate to="block:actionMenuButtons" />
+			</t:if>
+			<t:delegate to="block:titlePageMenuItem" />
+			<div id="editableMenuItems">
+				<t:delegate to="block:generatedMenuItems" />
+			</div>
+		</div>
+		<t:if test="editingMenu">
+			<t:icore.mainmenu.sortingScript containerId="editableMenuItems" />
+		</t:if>
+	</t:block>
+	<t:block t:id="actionMenuButtons">
+		<a t:type="actionlink" t:mixins="icore/likeButton" t:id="addMenuButton" zone="mainMenuZone" class="add">Agregar Botón</a>
+		<a t:type="actionlink" t:mixins="icore/likeButton" t:id="addMenuContainer" zone="mainMenuZone" class="addMenuContainer">Agregar Contenedor</a>
+	</t:block>
+	<t:block t:id="titlePageMenuItem">
+		<div class="MenuButton">
+			<a class="ParentMenu" title="Portada" href="/">
+				<span class="menuTop">
+				</span>
+				<span class="menuName">Inicio</span>
+				<span class="menuDown">
+				</span>
+			</a>
+		</div>
+	</t:block>
+	<t:block t:id="generatedMenuItems">
+		<t:loop source="mainMenu.menuItems" value="currentMenuItem">
+			<t:icore.mainmenu.mainMenuItem menuItem="currentMenuItem" />
+		</t:loop>
+	</t:block>
+
+	<t:block t:id="menuButtonTargetChoserBlock">
+		<t:icore.mainmenu.menuButtonTargetChoser menuItem="currentMenuItem" />
+	</t:block>
+	<t:block t:id="blankBlock">
+	</t:block>
+</div>

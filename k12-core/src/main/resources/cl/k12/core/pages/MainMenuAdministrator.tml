@@ -1,0 +1,14 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador del Menú Principal">
+	<div id="menuEditor">
+		<form t:type="form" t:id="updateMenu">
+			<div t:type="ajaxformloop" source="menu?.menuItems" value="currentMenuItem" encoder="menuItemEncoder">
+				<span t:id="menuItemNameEditor"/>
+				
+				<p:addRow>
+					<a t:type="addrowlink" t:id="addMenuItem">Insertar</a>
+				</p:addRow>
+			</div>
+		</form>
+	</div>
+</html>

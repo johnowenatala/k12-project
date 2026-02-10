@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de usuarios">
+	<div id="UsersManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">
+				Información de grupo
+			</div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<div class="userDisplay">
+				<div t:type="beanDisplay" object="group"
+					exclude="joinPolicy,system"
+					add="size">
+					<p:size>
+						${group.users.size()}
+					</p:size>
+				</div>
+				<fieldset class="PersonalData">
+					<legend>Usuarios en el grupo</legend>
+					<t:if test="groupHasUsers">
+						<t:loop source="group.users" value="var:user" index="var:loopIndex">
+							<t:if test="var:loopIndex">, </t:if>
+							<t:icore.userprinter user="var:user"/>
+						</t:loop>
+						<p:else>
+							No hay usuarios en este grupo
+						</p:else>
+					</t:if>
+				</fieldset>
+			</div>
+			<div class="actionButtonsHolder t-beaneditor-buttons">
+				<t:if test="${group.system}" negate="true">
+					<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users/groupsedit" class="edit" t:context="group.id">Modificar</a>
+				</t:if>
+				<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users/groupslist" class="back">Volver</a>
+			</div>
+		</div>
+	</div>
+</div>

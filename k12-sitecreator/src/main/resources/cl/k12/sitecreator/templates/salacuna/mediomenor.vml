@@ -1,0 +1,15 @@
+<h1>${title}</h1>
+<p>Ac&aacute; va una descripci&oacute;n general del nivel medio menor donde se describen diversos aspectos generales que hablan del jardín. 
+En este mismo espacio se puede ingresar cualquier contenido o informaci&oacute;n que se desee para invitar a quien visita el sitio a saber las cosas interesantes. Luego de esta bonita descripci&oacute;n podr&iacute;an ir algunas fotos, o incluso podr&iacute;an ir fotos entre medio de la descripci&oacute;n, para hacerlo m&aacute;s amigable.</p>
+<table style="width: 100%;">
+    <tbody>
+        <tr>
+            <td>&nbsp;</td>
+            <td style="width: 220px; text-align: center;"><img src="${t.er('images/thumb_medio_menor.png')}" alt="" /></td>
+            <td>&nbsp;</td>
+            <td style="width: 220px; text-align: center;"><img src="${t.er('images/thumb_medio_menor.png')}" alt="" /></td>
+            <td>&nbsp;</td>
+        </tr>
+    </tbody>
+</table>
+<p>Luego una invitaci&oacute;n para visitar la secci&oacute;n que est&aacute; restringida <a target="_self" href="${t.link('/familias/inicio familias')}">s&oacute;lo a las familias</a>.</p>

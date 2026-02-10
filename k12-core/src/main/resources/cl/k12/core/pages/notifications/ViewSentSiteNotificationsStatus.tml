@@ -1,0 +1,21 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Lista de notificaciones enviadas">
+	<div id="sitenotes">
+		<h3>Notificaciones</h3>
+		<div class="taskZone">
+			<div class="taskZoneTop">
+			</div>
+			<div class="taskZoneBody">
+				<a t:type="eventlink" t:mixins="icore/likeButton" t:event="sendNew" t:zone="sitenoteContent" class="newSiteNote" title="Enviar">Escribir notificación</a>
+				<a t:type="eventlink" t:mixins="icore/likeButton" t:event="goBack" t:zone="sitenoteContent" class="reviewSiteNotes" title="Ver notificaciones enviadas">Lista de las notificaciones</a>
+				<t:zone t:id="sitenoteContent" t:update="show" id="${zoneId}">
+					<t:delegate to="activeBlock" />
+				</t:zone>
+			</div>
+			<div class="taskZoneBottom">
+			</div>
+		</div>
+	</div>
+	<t:block>
+		<t:icore.notifications.viewSentSiteNotificationsList t:id="viewSentSiteNotificationsList" /><t:icore.notifications.writeSiteNotification t:id="writeSiteNotification"/><t:icore.notifications.viewSiteNotificationReadStatus t:id="viewSiteNotificationReadStatus"/>
+	</t:block>
+</html>

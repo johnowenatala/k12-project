@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+  
+<suite name="k12-core Tests" verbose="1" >
+  <test name="Regression">
+    <classes>
+      <class name="cl.k12.core.components.SitePrinterTest"/>
+    </classes>
+  </test>
+</suite>

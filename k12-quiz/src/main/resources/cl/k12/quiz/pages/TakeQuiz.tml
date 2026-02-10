@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" t:title="Rendición de evaluación">
+		<div id="quizZone" t:type="zone" t:id="quizZone" t:update="show">
+			<t:if test="quizOpen">
+				<t:delegate to="userTakingQuiz" />
+			<p:else>
+				<h2>${quiz.title}</h2>
+				<p class="quizIdentification"><strong>${quiz.grade}</strong> - ${quiz.subject}</p>
+				<div class="message warningMessage">
+					<p><span class="iconTip alertTip"></span><strong>${message:quizClosedLine1}</strong>.<br />
+						${message:quizClosedLine2}</p>
+				</div>
+			</p:else>
+			</t:if>
+		</div>
+
+		<t:block t:id="userQuizSetup">
+			<h2>${quiz.title}</h2>
+			<p class="quizIdentification">
+				<strong>${quiz.grade}</strong> - ${quiz.subject}
+			</p>
+			<form t:type="form" t:id="userQuizSetupInfo" zone="quizZone">
+				<fieldset t:type="icore/slidingFieldset">
+					<legend>${message:detailsLegend}</legend>
+					<t:quiz.basicInformationDisplay quiz="quiz" />
+				</fieldset>
+				<h5>${message:identifyYourself}</h5>
+				<p class="intructions">${message:identifyInstructions}</p>
+				<hr />
+				<t:icore.anonymousUserCompiler>
+					<t:icore.captcha />
+				</t:icore.anonymousUserCompiler>
+				<hr />
+				<button t:type="icore/buttonsubmit" title="message:startEvaluation" class="startTest">${message:startEvaluation}</button>
+			</form>
+		</t:block>
+		<t:block t:id="userQuizResolving">
+			<t:quiz.fullscreenResolving t:result="result" />
+		</t:block>
+</div>

@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div class="albumDescription">
+		<h2 class="photoAlbum">${photoAlbum.title}</h2>
+		<a t:type="icore/javascriptButton" code="literal:" rel="slideShowButton" class="slideShow" title="Presentación">Presentación</a>
+		<div t:type="icore/sharer"></div>
+		<p><t:icore.utils.nonRichTextPrinter text="photoAlbum.description" /></p>
+	</div>
+	
+	<div class="allPhotos" t:type="zone" t:id="photosZone" id="photosZone">
+		<t:loop source="photoAlbumImages" value="currentImage">
+			<t:delegate to="block:oneImage" />
+			<t:if test="photoAlignerNeeded">
+				<div class="cb"></div>
+			</t:if>
+		</t:loop>
+		<div class="cb"></div>
+		<t:block t:id="oneImage">
+			<div class="photoViewContainer" id="photo_${currentImage.id}">
+				<t:if test="currentImageDescriptionFiltered">
+					<div t:type="ck/tooltip" value="prop:currentImageDescriptionFiltered">
+						<t:delegate to="block:photoFrame" />
+					</div>
+				<p:else>
+					<t:delegate to="block:photoFrame" />
+				</p:else>
+				</t:if>
+			</div>
+		</t:block>
+	</div>
+	<a t:type="icore/javascriptButton" code="literal:" rel="slideShowButton" class="slideShow" title="Presentación">Presentación</a>
+	<t:block t:id="photoFrame">
+		<div class="photoFrame">
+			<div style="display: none" class="description">${currentImageData.description}
+			</div>
+			<a href="${currentImageClientURL}"
+				onclick='window.location = "${currentImageViewURL}"; return false;'
+				rel="lightbox[photoAlbum]">
+				<img t:type="icore/thumbnail" eresource="currentImage" />
+			</a>
+		</div>
+	</t:block>
+</t:container>

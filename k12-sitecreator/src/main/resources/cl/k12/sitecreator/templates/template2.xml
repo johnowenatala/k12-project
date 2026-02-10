@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="http://k12.cl/sitecreator/template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://k12.cl/sitecreator/template template.xsd">
+	
+	<groups>
+<!--		<group name="profesores"/>-->
+<!--		<group name="alumnos"/>-->
+<!--		<group name="centro de alumnos"/>-->
+<!--		<group name="centro de padres"/>-->
+<!--		<group name="biblioteca"/>-->
+<!--		<group name="ex alumnos"/>-->
+<!--		<group name="orientación"/>-->
+	</groups>
+	<rootFolder home="/inicio del sitio/inicio">
+<!--	<rootFolder home="">-->
+<!--	<rootFolder home="/noticias/noticias">-->
+	
+		<folder name="institucional">
+			<document templateName="porpublicar.vml" name="proyecto educativo"
+				title="Proyecto Educativo" />
+			<document templateName="institucional.autoridades.vml" name="autoridades"
+				title="Autoridades" />
+			<document templateName="porpublicar.vml" name="reglamento"
+				title="Reglamento" />
+			<document templateName="institucional.contacto.vml" name="contáctate con nosotros"
+				title="Contáctate con nosotros" requires="/institucional/formulario de contacto" />
+			<document templateName="porpublicar.vml" name="reseña histórica"
+				title="Reseña Histórica" />
+			<document templateName="porpublicar.vml" name="himno del colegio"
+				title="Himno del Colegio" />
+			<document templateName="porpublicar.vml" name="organización"
+				title="Organización" />
+			<document templateName="porpublicar.vml" name="visión"
+				title="Visión" />
+			<document templateName="porpublicar.vml" name="misión"
+				title="Misión" />
+			<news name="circulares" title="Circulares">
+				<post contentTemplateName="institucional.circulares.post1.vml"
+					title="Nuevo Sitio" />
+			</news>
+			<contactForm name="formulario de contacto" />
+		</folder>
+	
+		<folder name="admisión">
+			<folder name="2011">
+				<contactForm name="contáctenos" />
+				<document templateName="porpublicar.vml" name="proceso"
+					title="Proceso de admisión" />
+				<document templateName="porpublicar.vml" name="vacantes"
+					title="Vacantes" />
+				<document templateName="porpublicar.vml" name="requisitos"
+					title="Requisitos" />
+			</folder>
+		</folder>
+
+		<folder name="noticias">
+			<news name="noticias" title="Noticias">
+				<post
+					title="Ministra Mónica Jiménez celebró Día del Profesor condecorando a docentes destacados"
+					contentTemplateName="noticias.noticias.post1.vml"
+					moreContentTemplateName="noticias.noticias.post1m.vml" />
+				<post title="Bienvenidos a nuestro nuevo sitio"
+					contentTemplateName="noticias.noticias.post2.vml"
+					moreContentTemplateName="noticias.noticias.post2m.vml" />
+				<post title="Bullying en la escuela" contentTemplateName="noticias.noticias.post3.vml"
+					moreContentTemplateName="noticias.noticias.post3m.vml" />
+			</news>
+		</folder>
+	
+		<folder name="CRA" editableByGroups="biblioteca">
+			<folder name="LEM">
+				<file name="2NT" fileName="files/2NT.rar" />
+				<file name="descarga de las 4 unidades de 1° básico" fileName="files/1basico2007.rar" />
+				<file name="descarga de las 4 unidades de 2° básico" fileName="files/2basico2007.rar" />
+				<file name="descarga de las 4 unidades de 3° básico" fileName="files/3basico2007.rar" />
+				<file name="descarga de las 4 unidades de 4° básico" fileName="files/4basico2007.rar" />
+				<document templateName="cra.lem.inicio.vml" name="inicio LEM"
+					title="Lectura, Escritura y Matemáticas"
+					requires="/CRA/LEM/2NT,/CRA/LEM/descarga de las 4 unidades de 1° básico, /CRA/LEM/descarga de las 4 unidades de 2° básico, /CRA/LEM/descarga de las 4 unidades de 3° básico, /CRA/LEM/descarga de las 4 unidades de 4° básico" />
+			</folder>
+			<document templateName="cra.inicio.vml" name="inicio CRA"
+				title="Centro de Recursos de Aprendizaje" requires="/CRA/LEM/inicio LEM" />
+		</folder>
+	
+		<folder name="orientación" editableByGroups="orientación">
+			<document name="orientación" templateName="porpublicar.vml"
+				title="Orientación" />
+		</folder>
+		
+		<folder name="centro de padres" editableByGroups="centro de padres">
+			<contactForm name="contáctenos" />
+			<photoAlbum name="galería de imágenes" />
+			<news name="noticias" title="Noticias" />
+			<file name="políticas de participación" fileName="files/apoderados.pdf" />
+			<document templateName="porpublicar.vml" name="actividades"
+				title="Actividades" />
+			<document templateName="ccpp.directiva.vml" name="directiva"
+				title="Directiva" />
+		</folder>
+		
+		<folder name="centro de alumnos" editableByGroups="centro de alumnos">
+			<photoAlbum name="galería de imágenes" />
+			<contactForm name="contáctenos" />
+			<news name="noticias" title="Noticias" />
+			<document name="directiva" templateName="ccaa.directiva.vml"
+				title="Directiva" />
+			<document name="actividades" templateName="porpublicar.vml"
+				title="Actividades" />
+		</folder>
+		
+		<folder name="ex-alumnos">
+			<document templateName="porpublicar.vml" name="inicio ex-alumnos"
+				title="Ex-alumnos" />
+		</folder>
+		
+		<folder name="galerías de imágenes">
+			<photoAlbum name="galería 1" />
+			<photoAlbum name="galería 2" />
+			<photoAlbum name="galería 3" />
+			<photoAlbum name="galería 4" />
+			<photoAlbum name="galería 5" />
+			<document templateName="galerias.inicio.vml" name="inicio galerías"
+				title="Galerías de Imágenes"
+				requires="/galerías de imágenes/galería 1,/galerías de imágenes/galería 2,/galerías de imágenes/galería 3,/galerías de imágenes/galería 4,/galerías de imágenes/galería 5" />
+		</folder>
+<!--		-->
+<!--		<folder name="proyectos">-->
+<!--			<document templateName="porpublicar.vml" name="inicio de proyectos"-->
+<!--				title="Proyectos" />-->
+<!--		</folder>-->
+<!--		-->
+		<folder name="enlaces">
+			<document templateName="enlaces.inicio.vml" name="inicio enlaces"
+				title="Enlaces Interesantes" />
+		</folder>
+		
+		<!-- <folder name="ejercicios">
+			<document templateName="ejercicios.123.vml" name="123"
+				title="Ejercicio de ejemplo" />
+		</folder> -->
+
+		<folder name="inicio del sitio">
+			<document templateName="inicio.inicio.vml" name="inicio"
+				title="Inicio" />
+		</folder>
+
+
+		<!-- en quantity va el numero de profesores a crear, no cuantos se quieren en total -->
+<!--		<teachers name="profesores" quantity="15" coursesQuantity="3">-->
+			<!--
+				en teachers se definen las siguientes variables para templates:
+				$teacherIndex - el índice del profesor actual, desde 1
+				$teacherQuantity - el total de profesores 
+				$courseIndex - el índice del curso actual, desde 1 
+				$courseQuantity - el total de cursos por profesor
+			-->
+			<!--
+				${t.link("/profesores/profesor $teacherIndex/asignatura
+				$courseIndex/guías")}
+			-->
+<!--			<homeFolderTemplate name="profesor $teacherIndex">-->
+<!--				<news name="atención de apoderados" title="Atención de apoderados" />-->
+<!--				<contactForm name="mi formulario de contacto" />-->
+<!--				<news name="reunión de apoderados" title="Reunión de apoderados" />-->
+<!--				<news name="mis asignaturas" title="Asignaturas profesor $teacherIndex" />-->
+<!--				-->
+<!--				 <document templateName="profesores.profesor.asignaturas.vml" name="mi página de asignaturas"-->
+<!--					title="Asignaturas profesor $teacherIndex" -->
+<!--					requires="/profesores/profesor $teacherIndex/asignatura $coursesQuantity/calendario de pruebas,/profesores/profesor $teacherIndex/asignatura $coursesQuantity/guías,/profesores/profesor $teacherIndex/asignatura $coursesQuantity/planificación de asignatura,/profesores/profesor $teacherIndex/asignatura $coursesQuantity/clases,/profesores/profesor $teacherIndex/asignatura $coursesQuantity/buzón de tareas" />-->
+<!--				<document templateName="profesores.profesor.inicio.vml" name="mi página de inicio" title="Profesor $teacherIndex"-->
+<!--				requires="/profesores/profesor $teacherIndex/mi página de asignaturas" />-->
+<!--			</homeFolderTemplate>-->
+<!--			<courseTemplate name="asignatura $courseIndex">-->
+<!-- 				<document templateName="porpublicar.vml" name="calendario de pruebas"-->
+<!--					title="Calendario de Pruebas" />-->
+<!--				<document templateName="porpublicar.vml" name="guías"-->
+<!--					title="Guías de la asignatura $courseIndex" />-->
+<!--				<document templateName="porpublicar.vml" name="planificación de asignatura"-->
+<!--					title="Planificación de la asignatura $courseIndex" />-->
+<!--				<news name="clases" title="Clases" />-->
+<!--				<formbox name="buzón de tareas" title="Buzón de Tareas"/>-->
+<!--			</courseTemplate>-->
+<!--			<document templateName="profesores.inicio.vml" name="inicio profesores"-->
+<!--				title="Profesores" />-->
+<!--		</teachers>-->
+
+<!--		<students name="cursos"> -->
+			<!--
+				en teachers se definen las siguientes variables para templates:
+				$levelNumber - el número de curso actual 
+				$levelName - el número de curso actual, pero en palabras como "primero, ..." 
+				$courseLetter - la letra de curso actual
+				
+				$basicCoursesLevelList lista de listas. Cada sublista posee una serie de
+					elementos con atributos de tipo string name y fullpath. name posee el nombre
+					del curso, listo a imprimir, y fullPath, el fullPath a utilizar para un link,
+					por ejemplo. Esta variable sólo debe usarse en el template de inicio de alumnos.
+					Esta variable podria no estar definida.
+				$mediaCoursesLevelList analogo a $basicCoursesLevelList, pero con los cursos de media.
+				
+				$simpleCourseName - si el nivel actual llega hasta A, entonces igual a levelName. 
+					Sino, igual a courseName.
+			-->
+			
+			
+<!--			-->
+<!--				-->
+<!--			<basicCourses name="básica" courses="1,2,3B,4,5B,6,7,8"-->
+<!--				levelName="$levelNumber°" courseName="$levelNumber° $courseLetter" -->
+<!--				humanLevelName="$levelName" humanCourseName="$levelName $courseLetter" -->
+<!--				initDocumentName="inicio del curso" editableByGroups="$simpleCourseName">-->
+<!--				<document templateName="porpublicar.vml" name="inicio del curso" title="Inicio $simpleCourseName" />-->
+<!--				-->
+<!--			</basicCourses>-->
+<!--			<mediaCourses name="media" courses="1,2B,3B,4B"-->
+<!--				levelName="$levelNumber° Medio" courseName="$levelNumber° Medio $courseLetter"-->
+<!--				humanLevelName="$levelName Medio" humanCourseName="$levelName Medio $courseLetter"  -->
+<!--				initDocumentName="inicio del curso" editableByGroups="$simpleCourseName">-->
+<!--				<document templateName="porpublicar.vml" name="inicio del curso"-->
+<!--					title="Inicio $simpleCourseName" />-->
+<!--			</mediaCourses>-->
+<!--			-->
+<!--			<document templateName="cursos.inicio.vml" name="inicio cursos"-->
+<!--				title="Cursos" />-->
+
+			<!-- configuracion util para niveles vespertinos -->
+<!--			<basicCourses name="básica vespertina" courses="2A,3A"-->
+<!--				levelName="$levelNumberer nivel básico vespertino" courseName="$levelNumberer nivel básico vespertino $courseLetter" -->
+<!--				humanLevelName="$levelNumberer nivel básico vespertino" humanCourseName="$levelNumberer nivel básico vespertino $courseLetter" -->
+<!--				initDocumentName="inicio del curso" editableByGroups="$simpleCourseName">-->
+<!--				<document templateName="porpublicar.vml" name="inicio del curso" title="Inicio $simpleCourseName" />-->
+<!--			</basicCourses>-->
+<!--			<mediaCourses name="media vespertina" courses="1B,2C"-->
+<!--				levelName="$levelNumberer nivel medio vespertino" courseName="$levelNumberer nivel medio vespertino $courseLetter"-->
+<!--				humanLevelName="$levelNumberer nivel medio vespertino" humanCourseName="$levelNumberer nivel medio vespertino $courseLetter"  -->
+<!--				initDocumentName="inicio del curso" editableByGroups="$simpleCourseName">-->
+<!--				<document templateName="porpublicar.vml" name="inicio del curso"-->
+<!--					title="Inicio $simpleCourseName" />-->
+<!--			</mediaCourses>-->
+				
+			<!-- configuracion util para jardines -->
+			<!--<basicCourses name="niveles" courses="1,2,3,4,5,6"
+				levelName="nivel $levelNumber" courseName="nivel $levelNumber" 
+				humanLevelName="nivel $levelNumber" humanCourseName="nivel $levelNumber" 
+				initDocumentName="inicio del curso" editableByGroups="$simpleCourseName">
+				<document templateName="porpublicar.vml" name="inicio del curso" title="Inicio $simpleCourseName" />
+			</basicCourses>
+			<document templateName="alumnos.inicioJardin.vml" name="inicio alumnos"
+				title="Alumnos" /> -->
+<!--		</students>-->
+		
+	</rootFolder>
+	<menu>
+		<container name="Institucional">
+			<menu name="Autoridades" resourcePath="/institucional/autoridades"/>
+			<menu name="Misión" resourcePath="/institucional/misión"/>
+			<menu name="Visión" resourcePath="/institucional/visión"/>
+			<menu name="Reseña Histórica" resourcePath="/institucional/reseña histórica"/>
+			<menu name="Organización" resourcePath="/institucional/organización"/>
+			<menu name="Proyecto Educativo" resourcePath="/institucional/proyecto educativo"/>
+			<menu name="Reglamento" resourcePath="/institucional/reglamento"/>
+			<menu name="Himno del Colegio" resourcePath="/institucional/himno del colegio"/>
+			<menu name="Circulares" resourcePath="/institucional/circulares"/>
+			<menu name="Contáctenos" resourcePath="/institucional/contáctate con nosotros"/>
+		</container>
+		<container name="Admisión 2011">
+			<menu name="Proceso" resourcePath="/admisión/2011/proceso"/>
+			<menu name="Vacantes" resourcePath="/admisión/2011/vacantes"/>
+			<menu name="Requisitos" resourcePath="/admisión/2011/requisitos"/>
+			<menu name="Contáctenos" resourcePath="/admisión/2011/contáctenos"/>
+		</container>
+		<menu name="Noticias" resourcePath="/noticias/noticias"/>
+<!--		<menu name="Profesores" resourcePath="/profesores/inicio profesores"/>-->
+		<menu name="CRA" resourcePath="/CRA/inicio CRA"/>
+		<menu name="Orientación" resourcePath="/orientación/orientación"/>
+		<container name="Centro de Padres">
+			<menu name="Directiva" resourcePath="/centro de padres/directiva"/>
+			<menu name="Políticas de Participación" resourcePath="/centro de padres/políticas de participación"/>
+			<menu name="Actividades" resourcePath="/centro de padres/actividades"/>
+			<menu name="Noticias" resourcePath="/centro de padres/noticias"/>
+			<menu name="Galería de Imágenes" resourcePath="/centro de padres/galería de imágenes"/>
+			<menu name="Contáctenos" resourcePath="/centro de padres/contáctenos"/>
+		</container>
+		<container name="Centro de Alumnos">
+			<menu name="Directiva" resourcePath="/centro de alumnos/directiva"/>
+			<menu name="Actividades" resourcePath="/centro de alumnos/actividades"/>
+			<menu name="Noticias" resourcePath="/centro de alumnos/noticias"/>
+			<menu name="Galería de Imágenes" resourcePath="/centro de alumnos/galería de imágenes"/>
+			<menu name="Contáctenos" resourcePath="/centro de alumnos/contáctenos"/>
+		</container>
+<!--		<menu name="Alumnos" resourcePath="/alumnos/inicio alumnos"/>-->
+		<menu name="Ex Alumnos" resourcePath="/ex-alumnos/inicio ex-alumnos"/>
+		<menu name="Galería de Imágenes" resourcePath="/galerías de imágenes/inicio galerías"/>
+	</menu>
+</template>

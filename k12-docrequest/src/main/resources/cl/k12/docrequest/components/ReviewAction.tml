@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<tbody xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter"
+	id="${docRequestDetailId}" t:type="zone" t:id="docRequestDetailsZone" t:show="show" t:update="show">
+	<tr class="docRequest${docRequest.requestState}">
+		<td class="spacer">
+		</td>
+		<td class="date">
+			<t:output format="dateFormat" value="docRequest.requestDate" />
+		</td>
+		<td class="user">
+			<t:icore.userPrinter user="docRequest.owner" linkable="false" />
+		</td>
+		<td>
+			${docTypeName}
+		</td>
+		<td>
+			<strong>${requestState}</strong>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="5" class="docRequestComment">
+			<div>
+			<p>
+				<b>Comentario: </b>
+				${docRequest.documentComment}
+			</p>
+			<hr />
+			<form t:type="form" t:zone="${docRequestDetailId}" t:id="changeRequestStatus" t:context="docRequest">
+				<p>
+					<label t:type="label" t:for="statusReason">Comentario al usuario:</label>
+					<input t:type="textfield" t:value="docRequest.commentToUser" t:id="statusReason" class="statusReason" />
+				</p>
+				<p>
+					<span>Marcar como: </span>
+					<input t:type="submit" t:id="pending" t:disabled="docRequestPending" value="${message:PENDING}" class="statusButton" />
+					<input t:type="submit" t:id="processing" t:disabled="docRequestProcessing" value="${message:PROCESSING}" class="statusButton" />
+					<input t:type="submit" t:id="resolved" t:disabled="docRequestResolved" value="${message:RESOLVED}" class="statusButton dispatchRequest" />
+					<input t:type="submit" t:id="rejected" t:disabled="docRequestRejected" value="${message:REJECTED}" class="statusButton cancelRequest" />
+				</p>
+			</form>
+			</div>
+		</td>
+	</tr>
+</tbody>

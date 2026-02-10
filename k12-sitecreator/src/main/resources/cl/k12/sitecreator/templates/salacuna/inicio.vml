@@ -1,0 +1,16 @@
+<div style="text-align: center;"><img width="350" height="263" src="${t.er('images/portada.jpg')}" alt="Aqui puede ir un flash" /></div>
+<div style="text-align: center;">&nbsp;</div>
+<table width="200" cellspacing="0" cellpadding="0" border="1" align="center">
+    <tbody>
+        <tr>
+            <td bgcolor="#ffffcc" scope="col" bordercolor="#333333" style="text-align: center;">
+            <div><span style="font-size: 1.2em;">&nbsp;</span></div>
+            <div><span style="font-size: 1.2em;"><strong><a href="${t.link('/admisión/proceso')}">Admisi&oacute;n</a></strong></span></div>
+            <div><span style="font-size: 1.2em;">&nbsp;</span></div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<p>&nbsp;</p>
+<hr />
+<address style="text-align: center;">Calle con un nombre # 341, comuna, Chile&nbsp; -&nbsp; Tel: (+56 2) 354 1406 / <a href="${t.link('/contactoGeneral')}">Contacto</a></address>

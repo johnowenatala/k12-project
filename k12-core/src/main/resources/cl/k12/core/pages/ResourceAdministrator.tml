@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de Materiales">
+	<div id="ResourceManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">Mis Materiales</div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			
+			<div id="${createNewDialogClientId}" style="display: none;">
+				<div class="docs" t:type="loop" source="allResourceTypes" value="currentNewType" onclick='ResourceAdministrator.makeAction("newResource",${currentNewType.id});'>
+					<img alt="${currentNewType.humanName}" src="${currentNewTypeImage}" />${currentNewType.humanName}
+				</div>
+			</div>
+			<div id="toolBar" t:type="icore/toolBar" source="toolBarButtons">
+				<t:icore.toolbar.Button 
+					title="Retrocede a la vista anterior" 
+					text="Atr&aacute;s" 
+					onclick="ResourceAdministrator.makeAction('back', null);"
+					clientId="backButton">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Vuelve al principio" 
+					text="Inicio" 
+					onclick="ResourceAdministrator.makeAction('home',null);"
+					clientId="upButton">
+				</t:icore.toolbar.Button>
+				<div class="rs_line"></div>
+				<t:icore.toolbar.Button 
+					title="Crea un nuevo Material" 
+					text="Crear" 
+					disabled="prop:cantCreateResource"
+					clientId="newResourceButton">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Modifica un Material" 
+					text="Modificar" 
+					disabled="true"
+					onclick="ResourceAdministrator.makeAction('edit',null);"
+					clientId="editResourceButton">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Elimina un Material" 
+					text="Eliminar"  
+					disabled="true"
+					onclick="if(confirm('¿Seguro que desea eliminar estos materiales?')) ResourceAdministrator.makeAction('delete', null);"
+					clientId="deleteResourceButton">
+				</t:icore.toolbar.Button>
+				<div class="rs_line"></div>
+				<t:icore.toolbar.Button 
+					title="Copia un Material en otra Carpeta" 
+					text="Copiar&nbsp;a..."  
+					disabled="true"
+					onclick="ResourceAdministrator.makeAction('copyTo', null);"
+					clientId="copyResourceButton">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Mueve un Material a otra Carpeta" 
+					text="Mover&nbsp;a..."  
+					disabled="true"
+					onclick="ResourceAdministrator.makeAction('moveTo', null);"
+					clientId="moveResourceButton">
+				</t:icore.toolbar.Button>
+				<t:icore.toolbar.Button 
+					title="Edita los permisos de un material" 
+					text="Permisos"  
+					disabled="true"
+					onclick="ResourceAdministrator.makeAction('editPermissions', null);"
+					clientId="permissionsResourceButton">
+				</t:icore.toolbar.Button>
+				<t:ck.remove>
+				<t:icore.toolbar.Button image="1" disabled="true" title="probando una imagen simple" onclick="alert(this.title);"></t:icore.toolbar.Button>
+				<t:icore.toolbar.Button image="default" text="deshabilitar/habilitar boton 1" onclick='ToolBar.toggle("button");'></t:icore.toolbar.Button>
+				</t:ck.remove>
+			</div>
+			<div class="actionMessages">
+				<div id="messagePlace" style="display: none;">Mensaje de acciones</div>
+			</div>
+			<!-- </div>-->
+			<div id="horizontal_bar"/>
+			
+			<div t:type="icore/progressiveDisplay">
+				<div t:id="updateableContent" id="updateableContent" t:type="zone" t:update="show">
+					<div t:type="delegate" to="block:updateableContentBlock" class="t-zone-update">
+						
+					</div>
+				</div>
+				<t:trigger event="addContentJavascript" />
+			</div>
+		</div>
+	</div>
+	
+	<t:block t:id="updateableContentBlock">
+		<script type="text/javascript">
+			//
+			try {
+				ResourceAdministrator.resetSelectedResources();
+				ResourceAdministrator.upFolderId = ${folder.parent.id};
+				ResourceAdministrator.currentFolderId = ${folder.id};
+				ResourceAdministrator.nameEditorIdPrefix = "${nameEditorIdPrefix}";
+				<t:if test="cantCreateResource">
+					ToolBar.disable("newResourceButton");
+					if(ResourceAdministrator.newResourceButton) {
+						ResourceAdministrator.newResourceButton.disable();
+					}
+				<p:else>
+					ToolBar.enable("newResourceButton");
+					if(ResourceAdministrator.newResourceButton) {
+						ResourceAdministrator.newResourceButton.enable();
+					}
+				</p:else>
+				</t:if>
+			} catch(e) {
+			}
+			//
+		</script>
+		
+		<div id="resourceListing">
+			<div id="breadcrumbs">
+				<div>Estás en:</div>
+				<a href="#" class="bags" title="Inicio" t:type="eventlink" event="getFolder" context="prop:rootFolderId" onclick='ResourceAdministrator.makeAction("toFolder",${rootFolderId}); return false;'>	</a>
+				<t:loop t:source="breadCrumbs" value="resource">
+					<div>
+						&gt;
+						<a t:type="eventlink" event="getFolder" context="prop:resource.id" onclick='ResourceAdministrator.makeAction("toFolder",${resource.id}); return false;'>
+							${resource.name}
+						</a>
+					</div>
+				</t:loop>
+			</div>
+			<div id="inWindow">
+				<t:if test="isRootFolder(folder)">
+					<div class="Start">
+					  <p>Inicio</p>
+					</div>
+					<p:else>
+						<div class="Current">
+						  <p>${folder.name}</p>
+						</div>
+					</p:else>
+				</t:if>
+				<table id="ra_resources">
+					<tr>
+						<th class="ra-type">Tipo</th>
+						<!-- <th style="width: 150px;">Nombre</th>-->
+						<th class="ra-name">Nombre</th>
+						<th class="ra-weight">Peso</th>
+						<th class="ra-date">Fecha modificaci&oacute;n</th>
+						<th class="ra-author">Autor</th>
+					</tr>
+					<tr id="rowFor-.." ondblclick="ResourceAdministrator.getFolder(${folder.parent.id}); return false;">
+						<td><img src="${folderTypeIcon}" alt="${folder.parent.type.humanName}" title="${folder.parent.name}" /></td>
+						<td>..
+							<span t:type="icore/inplaceeditor" value="backFolderString" align="left" size="10" elementId="backFolder" style="display: none"/>
+						</td>
+						<td>
+							${folder.parent.humanSize}
+						</td>
+						<td>
+							<t:output value="folder.parent.lastModified" format="dateFormat"/>
+						</td>
+						<td>
+							<t:icore.userprinter user="prop:folder.parent.permission.owner" />
+						</td>
+					</tr>
+					<tr id="rowFor-${resource.id}" class="${editableClass}" t:type="loop" source="children" value="resource" ondblclick="${openResourceAction}" onmouseup="K12.unSelectThings();" onmousedown="ResourceAdministrator.handleRowClick(event,this,${resource.id});">
+						<td><img src="${resourceTypeIcon}" alt="${resource.type.humanName}" title="${resource.name}" /></td>
+						<td>
+							<t:delegate to="block:resourceNameEditorBlock" />
+						</td>
+						<td>
+							${resource.humanSize}
+						</td>
+						<td>
+							<t:output value="resource.lastModified" format="dateFormat"/>
+						</td>
+						<td>
+							<t:icore.userprinter user="prop:resource.permission.owner" />
+						</td>
+					</tr>
+				</table>
+				<div style="clear: both;"></div>
+			</div>
+		</div>
+		
+	</t:block>
+	
+	<t:block id="resourceNameEditorBlock">
+		<t:if test="canEditResource">
+			<span t:type="icore/inplaceeditor" t:id="resourceNameEditor" value="resource.name" align="left" context="resource.id" size="10" elementId="prop:nameEditorId" />
+		<p:else>
+			${resource.name}
+		</p:else>
+		</t:if>
+	</t:block>
+	
+	<t:block t:id="targetChooserDialog">
+		<div class="popup-content">
+			<div class="popupDownText">Elige el destino:</div>
+			<script type="text/javascript">
+				ResourceAdministrator.targetChooserSelected = null;
+			</script>
+			<div t:type="icore/treeResourceSelector" selectableFolders="true" showOnlyFolders="true" callback="function(selectedResource) {ResourceAdministrator.targetChooserSelected = selectedResource;}">
+			</div>
+			<div class="actionButtonsHolder">
+				<a t:type="icore/javaScriptButton" class="accept" code="K12.hideWindow(); ResourceAdministrator.destinationCallback(ResourceAdministrator.targetChooserSelected);">Aceptar</a>
+				<a t:type="icore/javaScriptButton" class="cancel" code="K12.hideWindow();">Cancelar</a>
+			</div>
+		</div>
+	</t:block>
+</div>

@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="${resourceName}">
+	<div id="resourceEdit">
+		<div class="message">Si quiere, puede revisar el <a t:type="pagelink" page="icore/viewcore" context="resource.id">material actualmente publicado</a>.</div>
+		<div id="Editor">
+			<div id="EditorTitle">
+				<div id="EdTi_left"/>
+				<div id="EdTi_center">Borrador de Documento</div>
+				<div id="EdTi_right"/>
+			</div>
+			<div id="EditorMessages">
+				<t:if test="infoMessage">
+					<div class="message">${infoMessage}</div>
+				</t:if>
+				<t:if test="warningMessage">
+					<div class="message warningMessage">${warningMessage}</div>
+				</t:if>
+				<t:if test="errorMessage">
+					<div class="message errorMessage">${errorMessage}</div>
+				</t:if>
+				<t:if test="successMessage">
+					<div class="message successMessage">${successMessage}</div>
+				</t:if>
+			</div>
+			<form t:type="form" t:id="editorForm">
+				<t:if test="resourcePreview">
+					<div class="resourcePreview">
+						<div t:type="delegate" t:to="resourcePreview"></div>
+					</div>
+				</t:if>
+				<div class="actionButtonsHolder">
+					<t:if test="hasPreview">
+						<button t:type="icore/buttonSubmit" class="preview" t:id="preview" t:value="Vista previa">Vista previa</button>
+					</t:if>
+					<button t:type="icore/buttonSubmit" class="save" t:id="save" t:value="Guardar">Guardar</button>
+					<t:if test="hasVersioning">
+						<t:if test="canPublish">
+							<button t:type="icore/buttonSubmit" class="publish" t:id="publish" t:value="Publicar">Publicar</button>
+						</t:if>
+						<a t:type="actionlink" t:mixins="icore/likeButton" context="resource.id" class="delete" t:id="restore" onclick='return confirm("Seguro desea eliminar el borrador? Perderá los cambios hechos.");'>Eliminar borrador</a>
+					</t:if>
+					<a t:type="pagelink" t:mixins="icore/likeButton" page="icore/viewcore" context="resource.id" class="cancel" t:id="cancel" onclick='if (confirm("Seguro desea salir? Perderá los cambios que haya hecho.")){ return true; } return false;'>Salir sin guardar</a>
+				</div>
+				<div t:type="delegate" t:to="resourceEdit"></div>
+			</form>
+			<t:icore.moderation t:for="resource" t:onlyModerated="true" />
+		</div>
+	</div>
+</html>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+		targetNamespace="http://www.k12.cl/xml/schema/EmbeddedResourceLanguage" 
+		xmlns:tns="http://www.k12.cl/xml/schema/EmbeddedResourceLanguage" 
+		elementFormDefault="qualified">
+    <annotation>
+    	<documentation>Este esquema describe un elemento object utilizado para definir un EmbeddedResource en un documento (o sección de un documento) HTML o XML.</documentation>
+    </annotation>
+    <complexType name="EmbeddedResourceObject">
+    	<sequence>
+    		<element name="param" minOccurs="0" maxOccurs="unbounded">
+    			<complexType>
+    				<attribute name="id" type="ID" use="optional"></attribute>
+    				<attribute name="name" use="required" type="tns:NotEmptyAttribute"></attribute>
+    				<attribute name="value" type="tns:NotEmptyAttribute" use="optional"></attribute>
+    			</complexType>
+    		</element>
+    	</sequence>
+    	<attribute name="name" use="required" fixed="EmbeddedResource" type="string">
+    	</attribute>
+    	<attribute name="id" use="required">
+    		<simpleType>
+    			<restriction base="string">
+    				<pattern value="^id:[1-9]\d*$"></pattern>
+    			</restriction>
+    		</simpleType>
+    	</attribute>
+    </complexType>
+    <element name="object" type="tns:EmbeddedResourceObject">
+    	<annotation>
+    		<documentation>Este elemento es un &quot;subset&quot; del elemento object de XHTML 1.0 Strict. 
+Para más detalles, ver http://www.w3.org/TR/html/#a_dtd_XHTML-1.0-Strict</documentation>
+		</annotation>
+	</element>
+
+    <simpleType name="NotEmptyAttribute">
+    	<restriction base="string">
+			<pattern
+				value='^[^"&lt;\s]+[^"&lt;]*$'>
+			</pattern>
+		</restriction>
+    </simpleType>
+</schema>

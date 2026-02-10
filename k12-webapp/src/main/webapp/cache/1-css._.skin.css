@@ -1,0 +1,467 @@
+/*Estilos GENERALES*/
+body{
+	text-align: center;
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	color: #666;
+	margin: 0;
+	background: url(/generated/201101201724/images/background.gif) center repeat-y #94CFEB;
+}
+a {
+	color: #F28B1C;
+	font-style: normal;
+	text-decoration: none;
+	cursor: pointer;
+}
+a:hover {
+	color: #E64B27;
+	text-decoration: underline;
+}
+h1,h2,h3,h4,h5,h6 {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	line-height: 1.1em;
+	margin-bottom: 2px;
+	margin-top: 0;
+	cursor: default;
+}
+h1,h2,h3,h4,h5,h6 {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	line-height: 1.1em;
+	margin-bottom: 2px;
+	margin-top: 0;
+	cursor: default;
+}
+h1 {
+	font-size: 26px;
+	color: #135FAA;
+}
+h2 {
+	font-size: 20px;
+	color: #EB8812;
+}
+h3 {
+	font-size: 18px;
+	color: #C90;
+}
+h4 {
+	font-size: 16px;
+	color: #FC0;
+}
+h5 {
+	font-size: 14px;
+	color: #409BC6;
+}
+h6 {
+	font-size: 14px;
+	color: #AAA;
+}
+hr{
+	width: 100%;
+	height: 2px;
+	margin: 10px 0;
+	border-top: 2px dotted #FC3;
+	border-right: 0;
+	border-bottom: 0;
+	border-left: 0;
+	clear: both;
+}
+p {
+	font: 14px "Trebuchet MS", Trebuchet, Verdana, Arial, Helvetica, sans-serif;
+	text-indent: 2em;
+	line-height: 1.4em;
+	margin-top: 1.0em;
+	margin-bottom: 1.0em;
+}
+span {
+}
+ul {
+	font: 13px "Trebuchet MS", Trebuchet, Verdana, Arial, Helvetica, sans-serif;
+	line-height: 1.5em;
+	list-style-image: url(/generated/201101201724/images/bullet.gif);
+	margin-left: 3em;
+	margin-bottom: 1.3em;
+	padding: 0;
+}
+input {
+	font: 9px Verdana, Arial, Helvetica, sans-serif;
+	height: 13px;
+}
+#IE6Root input {
+	height: 15px;	
+}
+/*LAYOUT*/
+#opening {
+	display: none;
+}
+#background {
+	width: 900px;
+	margin: 0 auto;
+	height: 100%;
+	background-color: #FBFBF7;
+}
+#fckeditor {
+	width: 576px;
+	text-align: left;
+	background: #FBFBF7;
+}
+#layout {
+	width: 896px;
+	display: table;
+	margin: 0 2px;
+	text-align: left;
+}
+/* header */
+#header {
+	width: 100%;
+	height: 210px;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/top.png', sizingMethod='scale');
+}
+#header[id] {
+	background: url(/generated/201101201724/images/top.png) repeat-x;
+}
+#headerLogo {
+	width: 150px;
+	height: 100px;
+	margin: 115px 0 0 690px;
+	position: absolute;
+	z-index: 2;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/logo.png', sizingMethod='scale');
+}
+#headerLogo[id] {
+	background: url(/generated/201101201724/images/logo.png) 0 0 no-repeat;
+}
+#headerTop {
+	width: 100%;
+	height: 165px;
+	filter: none !important;
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/top-extra.png', sizingMethod='scale');
+}
+#headerTop[id] {
+	background: url(/generated/201101201724/images/top-extra.png) 0 0 no-repeat;
+}
+#headerExtra {
+	display: none;
+}
+#headerDown {
+	height: 30px;
+}
+/***/
+#main {
+	width: 100%;
+}
+#left {
+	float: left;
+	width: 656px;
+	margin-left: 20px !important;
+	margin-left: 10px;
+}
+#left-up {
+	display: none;
+}
+#left-middle {
+	width: 100%;
+	margin: 40px 0;
+}
+#left-down {
+	display: none;
+}
+#resourceView {
+	margin: 0 40px;
+}
+#right {
+	float: left;
+	width: 200px;
+	margin-left: 10px;
+}
+#right-up {
+	display: none;
+}
+#right-middle {
+	width: 100%;
+	margin: 40px 0;
+}
+#right-down {
+}
+#partnerLogo {
+	display: block;
+	width: 100%;
+	height: 200px;
+	background-position: 0 0;
+	background-repeat: no-repeat;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/partner.png', sizingMethod='scale');
+}
+#partnerLogo[id] {	
+	background: url(/generated/201101201724/images/partner.png);
+}
+/* Footer */
+#footer {
+	float: left; 
+	width: 100%;
+    font-size: 10px;
+    color: #369;
+    cursor: default;
+	background-color: #FBFBF7;
+}
+#footer-left {
+	width: 100%;
+	height: 50px;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/footer.png', sizingMethod='scale');
+}	
+#footer-left[id] {	
+	background: url(/generated/201101201724/images/footer.png) bottom center no-repeat #FBFBF7;
+}
+#footer-center {
+	margin: 30px 0 10px 48px;
+}
+#footer-right {
+    display: none;
+}
+#K12 {
+    float: left;
+    color: #069;
+    width: 200px;
+    font-weight: bold;
+}
+#PUC {
+    float: left;
+    width: 600px;
+    text-align: right;
+}
+#PUC a, #PUC a:hover {
+    color: #369;	
+}
+/* Ending */
+#ending {
+    width: 900px;
+	height: 160px;
+    margin: 0 auto;
+	background: url(/generated/201101201724/images/ending.png) bottom repeat-x #FBFBF7;
+	clear: both;
+}
+/*MENU***********************************************************************************/
+#SiteMenu {
+	font: 14px "Trebuchet MS", Trebuchet, Verdana, Arial, Helvetica, sans-serif;
+	width: 100%;
+}
+div.dragMenu {
+	width: 200px;
+}
+div.MenuButton, div.ParentMenu {
+	width: 160px;
+	margin: 3px 0 0 0;
+	background-color: #3873AC;
+}
+div.MenuButton span.menuName, div.ParentMenu span.menuName {
+	display: block;
+	width: 160px;
+	padding: 3px 0;
+	text-align: center;
+	font-weight: bold;
+	color: #FFF;
+	background-repeat: repeat-x;
+	background-position: center;
+	_filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/menu-name.png', sizingMethod='scale');
+}
+div.MenuButton span.menuName[class], div.ParentMenu span.menuName[class] {
+	background-image: url(/generated/201101201724/images/menu-name.png);
+}
+a.ParentMenu {
+	display: block;
+	background-color: #3873AC;
+}
+a.ParentMenu:hover {
+	background-color: #004F9C;
+	text-decoration: none;
+}
+a.ParentMenu:hover span.menuName {
+	color: #FFF;
+}
+div.ChildrenButton {
+	width: 160px;
+	margin: 3px 0 0 0;
+	background-color: #409BC6;
+}
+div.ChildrenButton span.menuName {
+	display: block;
+	width: 160px;
+	padding: 1px 0;
+	text-align: center;
+	font-size: 11px;
+	color: #FFF;
+	font-weight: bold;
+	background-repeat: repeat-x;
+	background-position: center;
+	_filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/menu-name.png', sizingMethod='scale');
+}
+div.ChildrenButton span.menuName[class] {
+	background-image: url(/generated/201101201724/images/menu-name.png);
+}
+a.ChildrenMenus {
+	display: block;
+	background-color: #409BC6;
+	text-decoration: none;
+}
+a.ChildrenMenus:hover {
+	background-color: #0085C4;
+	text-decoration: none;
+}
+a.ChildrenMenus:hover span.menuName {
+	color: #FFF;
+}
+span.menuTop {
+	display: block;
+	height: 5px;
+	width: 100%;
+	font-size: 5px;
+	filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/menu-top.png', sizingMethod='scale');
+}
+span.menuTop[class] {
+	background: url(/generated/201101201724/images/menu-top.png) 0 0 no-repeat;
+}
+span.menuDown {
+	display: block;
+	height: 5px;
+	width: 100%;
+	font-size: 5px;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/menu-bottom.png', sizingMethod='scale');
+}
+span.menuDown[class] {
+	background: url(/generated/201101201724/images/menu-bottom.png) 0 0 no-repeat;
+}
+/* LOGIN BAR */
+#user {
+	width: 490px;
+	height: 31px;
+	margin: 3px 0 0 210px;
+	position: absolute;
+	z-index: 3;
+	color: #630;
+}
+#user-left {
+	width: 80px;
+	height: 31px;
+	float: left;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/images/k12.png', sizingMethod='scale');
+}
+#user-left[id] {
+	background: url(/generated/201101201724/images/k12.png) 0 0 no-repeat;
+}
+#user-center {
+	float: left;
+	width: 340px;
+	text-align: center;
+	font-size: 11px;
+	line-height: 11px;
+}
+#user-right {
+	display: none;
+}
+#userLogin {
+	height: 17px;
+	margin: 7px 0;
+}
+.user-descrip {
+	font-size: 9px;
+}
+.user-field {
+	width: 100px;
+	color: #000;
+	background: #FFC;
+	border-size: 2px;
+	border-style: solid;
+	border-color: #FDA926;
+}
+.userbtn a {
+	width: 59px;
+	height: 18px;
+	margin: 5px 0 0 10px;
+	text-align: center;
+	float: left;
+	padding-top: 4px;
+	color: #630;
+	font-size: 9px;
+	font-weight: bold;
+	display: block;
+	background: url(/generated/201101201724/images/userbtn.gif) 0 0 no-repeat;
+}
+.userbtn a:hover {
+	color: #FCEAAC;
+	background-position: 0 -22px;
+	text-decoration: none;
+}
+#user-options {
+	display: table;
+	width: 348px;
+	margin-left: 80px;
+	text-align: center;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/option-side.png', sizingMethod='scale');
+}
+#user-options[id] {
+	background: url(/generated/201101201724/images/option-side.png) no-repeat;
+}
+#user-options-main {
+	float: left;
+	width: 341px;
+	background: #FFCD38 !important;
+	background: #FFC72E;
+}
+.dialogButtonTop, .dialogButtonDown {
+	display: none;
+}
+.user-options-bottom {
+	display: block;
+	clear: both;
+	width: 348px;
+	height: 11px;
+	margin-left: 80px;
+	_filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/generated/201101201724/images/option-bottom.png', sizingMethod='scale');
+}
+.user-options-bottom[class] {
+	background: url(/generated/201101201724/images/option-bottom.png) no-repeat;
+}
+#welcome {
+	height: 20px;
+	width: 301px;
+	background: transparent url(/generated/201101201724/images/arrows.gif) no-repeat scroll 25px -10px;
+	font-weight: bold;
+	display: block;
+	margin: 5px 20px;
+}
+#welcome:hover {
+	background-position: 25px -40px;
+	background-color: #FDDE7F;
+	color: #630;
+}
+.actionMenuDialogButton {
+	display: block;
+	clear: both;	
+	height: 20px;
+	width: 301px;
+	margin: 5px 20px;
+	font-size: 11px;
+	color: #333;
+	background-position: 50px 0;
+	background-repeat: no-repeat;
+}
+.actionMenuDialogButton:hover {
+	background-color: #FDDE7F;
+	color: #630;
+	text-decoration: none;
+	font-weight: bold;
+	background-position: 50px -20px;
+}
+span.dialogButtonDown, span.dialogButtonTop{
+	display: block;
+	width: 301px;
+	height: 3px;
+	font-size: 3px;
+	line-height: 3px;
+}
+a.actionMenuDialogButton:hover span.dialogButtonTop, #welcome:hover span.dialogButtonTop{
+	background: url(/generated/201101201724/images/user-top.gif) 0 0 no-repeat;
+}
+a.actionMenuDialogButton:hover span.dialogButtonDown, #welcome:hover span.dialogButtonDown{
+	background: url(/generated/201101201724/images/user-down.gif) 0 0 no-repeat;
+}
+#actionMenuDialog {
+	position: absolute;
+}

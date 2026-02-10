@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="Modificar Evaluación" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<div id="quizZone" t:type="zone" t:id="quizZone" t:update="show">
+			<div t:type="delegate" to="editBlock" />
+		</div>
+
+		<t:block t:id="setupBlock">
+			<h2>${message:setupTitle}</h2>
+			<p>${message:setupDescription}</p>
+			<div id="quizEditor">
+				<form t:type="form" t:zone="quizZone" t:id="setupForm">
+					
+					<label t:type="label" t:for="quizGrade" class="quizHeader" />
+					<select t:type="select" t:id="quizGrade" class="quizGrade" t:value="quiz.grade" model="grades" blankOption="ALWAYS" zone="subjectsZone" />
+					
+					<t:zone t:id="subjectsZone" update="show">
+						<label t:type="label" t:for="quizSubject" class="quizHeader" />
+						<select t:type="select" t:id="quizSubject" class="quizSubject" t:value="quiz.subject" model="subjects" blankOption="ALWAYS" />
+					</t:zone>
+					
+					<label class="quizHeader">${message:quizContents-label}:</label>
+					<small>${message:quizContents-detail}</small>
+					
+					<div class="editorField">
+						<div class="quizContents">
+							<strong>${message:quizContents-label}</strong>
+							<p><small>${message:quizContentsInstructions}</small></p>
+							<div t:type="zone" id="contentsZone" t:id="contentsZone" update="show">
+								<span class="selected" t:type="loop" source="quiz.contents" value="content" formState="NONE">
+									${content.description}
+									<a t:type="actionLink" t:id="deleteContent" zone="contentsZone" context="content" class="inlineActionButton deleteElement"></a>
+								</span>
+							</div>
+							<div class="ac-listContainer">
+								<div class="falseInput">
+									<a t:type="icore/javaScriptButton" t:id="quizAddContent" id="quizAddContent" class="add">Agregar</a>
+									<input t:type="textfield" class="hideInput" t:mixins="autocomplete" t:minChars="3" t:frequency="0.7" value="unusedContentDescription" />
+								</div>
+							</div>
+						</div>
+						<div class="cb"></div>
+					</div>
+					
+					<hr />
+					
+					<t:delegate to="block:titleEditor" />
+					<t:block t:id="titleEditor">
+						<label t:type="label" t:for="quizTitle" class="quizHeader" />
+						<input t:type="textfield" t:id="quizTitle" class="quizTitle" t:value="quiz.title" />
+					</t:block>
+					
+					<t:delegate to="block:descriptionEditor" />
+					<t:block t:id="descriptionEditor">
+						<label t:type="label" t:for="quizDescription" class="quizHeader" />
+						<textarea t:type="textarea" t:id="quizDescription" class="quizDescription" t:value="quiz.description" rows="6" />
+					</t:block>
+
+					<t:delegate to="block:instructionsEditor" />
+					<t:block t:id="instructionsEditor">
+						<label t:type="label" t:for="quizInstructions" class="quizHeader" />
+						<textarea t:type="icore/richTextEditor" editorType="MINI" useSiteCSS="false" resource="quiz" t:id="quizInstructions" t:value="quiz.instructions" rows="6" class="quizInstructions"></textarea>
+					</t:block>
+
+					<hr />
+					<label t:type="label" t:for="choicesQuantity" class="quizHeader" />
+					<select t:type="select" t:id="choicesQuantity" t:value="multipleChoiceQuizSection.alternativesQuantity" model="message:choicesQuantities" />
+
+					<t:delegate to="block:wrongsDiscountEditor" />
+					<t:block t:id="wrongsDiscountEditor">
+						<label t:type="label" t:for="wrongsDiscount" class="quizHeader" />
+						${message:wrongsDiscount-text-pref}<input t:type="textfield" t:id="wrongsDiscount" t:value="multipleChoiceQuizSection.wrongsDiscount" size="2" maxLength="2" /> ${message:wrongsDiscount-text-suf}
+					</t:block>
+
+					<t:delegate to="block:timeEditor" />
+					<t:block t:id="timeEditor">
+						<label t:type="label" t:for="quizTime" class="quizHeader" />
+						<input t:type="textfield" t:id="quizTime" t:value="quiz.minutesToComplete" t:validate="min=1" size="3" maxLength="3" /> minutos
+						<small>Indique el tiempo máximo (expresado en minutos) para responder esta evaluación.</small>
+					</t:block>
+					
+					<t:delegate to="block:approvedEditor" />
+					<t:block t:id="approvedEditor">
+						<label t:type="label" t:for="quizApproved" class="quizHeader" />
+						<input t:type="checkbox" t:id="quizApproved" t:value="quiz.approved" label="No enviar resultados automáticamente" />
+						<small>Marque si desea que no se envíe automáticamente el resultado de la evaluación luego de completarla.</small>
+					</t:block>
+					<hr />
+					
+<!--					<input t:type="checkbox" t:id="quizAnonymously" t:value="quiz.allowAnonymousAnswers" />-->
+<!--					<label t:type="label" t:for="quizAnonymously" class="quizHeader">Permitir que usuarios anónimos respondan la evaluación</label>-->
+					
+					<button t:type="icore/buttonsubmit" title="Generar Evaluación" value="generar" class="testPublishing">Generar Evaluación</button>
+				</form>
+			</div>
+		</t:block>
+
+		<t:block t:id="questionsBlock">
+			<div t:type="zone" t:id="quizProperties" id="quizProperties" t:update="show">
+				<div class="EditThis">
+					<h2>${quiz.title}</h2>
+					<p class="quizIdentification">
+						<strong>${quiz.grade.name}</strong>
+						- ${quiz.subject.name}
+					</p>
+					<fieldset t:type="icore/slidingFieldset">
+						<legend>${message:evaluationDetails}</legend>
+						<t:quiz.basicInformationDisplay quiz="quiz" displayQuestionQuantity="false" />
+					</fieldset>
+					<a t:id="editProperties" t:type="actionlink" t:mixins="icore/likeButton,icore/hoverZone" class="edit" zone="quizProperties">${message:editButton-text}</a>
+				</div>
+			</div>
+			<t:block t:id="quizEditProperties">
+				<div class="EditThis">
+					<h2>${quiz.title}</h2>
+					<p class="quizIdentification">
+						<strong>${quiz.grade.name}</strong>
+						- ${quiz.subject.name}
+					</p>
+					<form t:type="form" t:id="quizPropertiesEditor" zone="quizProperties">
+						<div>
+							<t:delegate to="block:titleEditor" />
+	
+							<t:delegate to="block:descriptionEditor" />
+	
+							<t:delegate to="block:InstructionsEditor" />
+	
+							<t:delegate to="block:wrongsDiscountEditor" />
+	
+							<t:delegate to="block:timeEditor" />
+							
+							<t:delegate to="block:approvedEditor" />
+							<hr />
+							<button t:type="icore/buttonsubmit" title="Guardar Cambios" value="generar" class="save">Guardar Cambios</button>
+							<a t:type="actionlink" t:mixins="icore/likeButton" class="cancel" zone="quizProperties" t:id="cancelEditProperties">Cancelar</a>
+						</div>
+					</form>
+				</div>
+			</t:block>
+				
+			<div id="quizEditor">
+				<t:loop source="quiz.sections" value="currentQuizSection">
+					<ol id="quizEdit" type="1" t:type="zone" t:mixins="icore/ZoneInserter" insertion="bottom" update="show">
+						<t:if test="currentQuizSection.questions">
+							<t:loop source="currentQuizSection.questions" value="currentQuestion">
+								<t:delegate to="block:questionEditor" />
+							</t:loop>
+						<p:else>
+							<li t:type="quiz/questionEditor" quiz="quiz" section="currentQuizSection" />
+						</p:else>
+						</t:if>
+					</ol>
+					<div class="addQuestion">
+						<a t:type="actionlink" t:mixins="icore/likeButton" t:zone="quizEdit" t:id="newQuestion" context="currentQuizSection" class="add">Agregar nueva pregunta</a>
+					</div>
+				</t:loop>
+				<a class="testPublishing" title="Publicar Evaluación" t:type="actionlink" t:mixins="icore/likeButton" t:id="publishQuiz" zone="quizZone">Publicar Evaluación</a>
+			</div>
+		</t:block>
+		
+		
+		<t:block t:id="questionEditor">
+			<li t:type="quiz/questionEditor" question="currentQuestion" quiz="quiz" section="currentQuizSection" />
+		</t:block>
+		
+	</div>
+</html>

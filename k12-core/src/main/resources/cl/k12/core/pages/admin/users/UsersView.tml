@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de usuarios">
+	<div id="UsersManager">
+		<t:if test="message">
+			<div class="actionMessages" style="border: none;">
+				<div id="messagePlace">${message}</div>
+			</div>
+		</t:if>
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">
+				Información de usuario
+			</div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<div class="userDisplay">
+				<div t:type="beanDisplay" object="user"
+					exclude="plainPassword,completeName"
+					add="userProfile,userPrivileges"
+					reorder="username,email,rut,displayName,firstName,lastName,secondLastName,phoneNumber,cellNumber,birthday,active,modifiable,userProfile,userPrivileges">
+					<p:active>
+						<t:if test="user.active">Sí<p:else>No</p:else></t:if>
+					</p:active>
+					<p:modifiable>
+						<t:if test="user.modifiable">Sí<p:else>No</p:else></t:if>
+					</p:modifiable>
+					<p:userProfile>
+						${userProfile}
+					</p:userProfile>
+					<p:userPrivileges>
+						${userPrivileges}
+					</p:userPrivileges>
+				</div>
+				<fieldset class="PersonalData">
+					<legend>Grupos</legend>
+					<t:loop source="groups" value="group" index="var:loopIndex"><t:if test="var:loopIndex">, </t:if>${group.name}</t:loop>
+				</fieldset>
+			</div>
+			<t:if test="canModify">
+				<div class="actionButtonsHolder t-beaneditor-buttons" style="margin-top: 12px;">
+					<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users/edit" class="edit" context="user.id">Modificar</a>
+					<t:if test="canListUsers">
+						<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users" class="back">Volver</a>
+					</t:if>
+				</div>
+			</t:if>
+		</div>
+	</div>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:it="tapestry-library:icore/toolbar" 
+	title="Administrador de grupos">
+	<div id="UsersManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">Grupos y Usuarios </div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<div id="toolBar" t:type="icore/toolBar" source="toolBarButtons">
+				<it:button 
+					title="Listar Usuarios" 
+					text="Listar Usuarios" 
+					onclick="UsersList.goTo(UsersList.listUsersURL);"
+					clientId="listUsers">
+				</it:button>
+				<it:button 
+					title="Agregar un Grupo" 
+					text="Agregar Grupo" 
+					onclick="UsersList.goTo(UsersList.createNewGroupURL);"
+					clientId="addGroup">
+				</it:button>
+			</div>
+			
+			<div class="actionMessages">
+				<div id="messagePlace" style="display: none;">Mensaje de acciones</div>
+			</div>
+			
+			<div id="horizontal_bar"/>
+			
+			<div id="${groupsContainerId}">
+			
+				<div t:type="grid" t:source="groups" t:row="currentGroup"
+					t:exclude="id,joinPolicy,system" 
+					t:add="groupSize,edit" 
+					rowsPerPage="10"
+					inPlace="true"
+					pagerPosition="bottom">
+					<p:nameCell>
+						<t:if test="currentGroup.system">
+							${currentGroup.name}
+						<p:else>
+							<span t:id="nameEditor"></span>
+						</p:else>
+						</t:if>
+					</p:nameCell>
+					<p:groupSizeCell>
+						${currentGroup.getUsers().size()}
+					</p:groupSizeCell>
+					<p:editCell>
+						<a class="user_change" id="user_bubble_button_${currentGroup.id}" title="Modificar la Información de este Grupo" href="#" onclick="return false;"> </a>
+						<div class="userDialog" id="user_bubble_${currentGroup.id}" style="display: none;">
+							<div class="userDialogContent">
+								<a class="userButton userDetail" href="#" t:type="pagelink" page="icore/admin/users/groupsview" context="currentGroup.id">Ver Detalle</a>
+								<t:unless test="currentGroup.system">
+									<a class="userButton userEdit" href="#" t:type="pagelink" page="icore/admin/users/groupsedit" context="currentGroup.id">Editar Información</a>
+									<a class="userButton userDelete" href="#" t:type="eventlink" event="deleteGroup" context="currentGroup.id">Eliminar Grupo</a>
+								</t:unless>
+							</div>
+						</div>
+					</p:editCell>
+					<p:empty>
+						<div class="message">
+							No hay grupos creados.
+						</div>
+					</p:empty>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

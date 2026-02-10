@@ -1,0 +1,15 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_0_0.xsd">
+<p><strong>${title}:</strong></p>
+<t:if test="infoMessage">
+	<div class="message warningMessage">${infoMessage}</div>
+</t:if>
+<t:if test="warningMessage">
+	<div class="message warningMessage" style="color:red">${warningMessage}</div>
+</t:if>
+<t:if test="errorMessage">
+	<div class="message errorMessage" style="color:red"><blink>${errorMessage}</blink></div>
+</t:if>
+<t:if test="successMessage">
+	<div class="message successMessage">${successMessage}</div>
+</t:if>
+</t:container>

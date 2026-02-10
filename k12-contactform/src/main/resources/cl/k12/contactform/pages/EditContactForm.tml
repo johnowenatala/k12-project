@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="Modificar Formulario de Contacto" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+    <div id="resourceView">
+        <div class="message">
+            Si quiere, puede revisar el <a t:type="pagelink" page="icore/viewcore" context="contactForm.id">material actualmente publicado</a>.
+        </div>
+        <div t:type="zone" t:id="contactFormZone" id="contactFormZone" update="show" visible="true">
+        	<t:delegate to="block:editContactFormBlock" />
+			<t:block t:id="editContactFormBlock">
+		        <div id="EditorMessages">
+		            <t:if test="infoMessage">
+		                <div class="message">
+		                    ${infoMessage}
+		                </div>
+		            </t:if>
+		            <t:if test="warningMessage">
+		                <div class="message warningMessage">
+		                    ${warningMessage}
+		                </div>
+		            </t:if>
+		            <t:if test="errorMessage">
+		                <div class="message errorMessage">
+		                    ${errorMessage}
+		                </div>
+		            </t:if>
+		            <t:if test="successMessage">
+		                <div class="message successMessage">
+		                    ${successMessage}
+		                </div>
+		            </t:if>
+		        </div>
+				<div class="contactMain">
+		            <h3>Formulario de Contacto </h3>
+		            <fieldset class="k12fieldset">
+		                <legend>
+		                    Modifique las características de su Formulario de Contacto
+		                </legend>
+						<form t:type="form" t:id="editContactFormData" zone="contactFormZone" context="contactForm.id">
+			                <div class="contactField">
+			                    <div class="contactForm">
+			                        <label t:type="label" for="destinationEmail" />
+			                        <input t:type="textfield" t:id="destinationEmail" value="contactForm.destinationEmail" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="title" />
+			                        <input t:type="textfield" t:id="title" value="contactForm.title" />
+			                        <div style="clear: both" />
+			                        <label t:type="label" for="descriptionMessage" />
+			                        <textarea t:type="textarea" t:id="descriptionMessage" value="contactForm.description" rows="6">
+			                            Completa los datos a continuación y envíanos tus consultas, dudas y sugerencias, para que recibas pronta respuesta o solución a tu requerimiento
+			                        </textarea>
+			                    </div>
+			                    <div class="sendForm">
+			                    	<button t:type="icore/buttonSubmit" class="save" t:id="save">Guardar</button>
+			                        <a t:type="pagelink" t:mixins="icore/likeButton" class="cancel" t:id="cancel" t:page="icore/viewcore" context="contactForm.id">Cancelar</a>
+			                    </div>
+			                </div>
+						</form>
+		            </fieldset>
+				</div>
+			</t:block>
+        </div>
+    </div>
+</html>

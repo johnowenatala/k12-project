@@ -1,0 +1,42 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div>
+		<h6>Escriba una Notificación</h6>
+		<form t:type="form" t:id="writeNotification">
+			<t:errors/>
+			<label t:type="label" t:for="subject">Asunto:</label>
+			<input t:id="subject" t:type="textfield" t:validate="required,maxlength=250" size="10" class="field"/>
+			<fieldset>
+				<legend>
+					Seleccione los establecimientos destinatarios
+				</legend>
+				<input t:type="checkbox" t:value="allSitesChecked" t:id="selectAllCheckbox" t:clientId="selectAllCheckbox" />
+				<label t:type="label" t:for="selectAllCheckbox">Seleccionar todos</label>
+				<div id="enabledSchools">
+					<div t:type="loop" t:source="possibleRecipients" t:value="siteRow" t:encoder="siteEncoder">
+						<input t:id="siteRowChecked" t:type="checkbox" t:value="siteRow.checked" class="useCheck" />
+						<label t:type="label" t:for="siteRowChecked">
+							<span t:type="icore/SitePrinter" t:site="siteRow.site" />
+						</label>
+					</div>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>
+					Tipo de Notificación
+				</legend>
+				<t:radiogroup t:id="publicNotification">
+					<input t:type="radio" value="literal:false" t:id="privateType"/>
+					<label t:type="label" for="privateType" class="private">Privada</label>
+					<input t:type="radio" value="literal:true" t:id="publicType"/>
+					<label t:type="label" for="publicType" class="public">Pública</label>
+				</t:radiogroup>
+			</fieldset>
+			<div>
+				<label for="mensaje">Escriba su Notificación:</label>
+				<textarea t:type="textArea" t:id="mensaje" t:validate="required,maxlength=4096" t:value="message" cols="70" rows="5">
+				</textarea>
+			</div>
+			<button t:type="icore/buttonSubmit" t:id="sendNotification" title="Enviar" class="sendSiteNote" value="Enviar">Enviar</button>
+		</form>
+	</div>
+</t:container>

@@ -1,0 +1,15 @@
+# Maven / Java builds (en cualquier subcarpeta)
+**/target/
+
+# (Opcional) Otros artefactos comunes
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+
+# IDEs / Eclipse / IntelliJ (opcional pero recomendado)
+**/.classpath
+**/.project
+**/.settings/
+**/.idea/
+**/*.iml

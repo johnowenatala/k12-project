@@ -1,0 +1,7 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="message:page-title" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div id="docRequestsArea" t:id="docRequestsArea" t:type="zone" t:update="show">
+		<t:docrequest.documentTypeSelector t:id="documentTypeSelector"/>
+		<t:docrequest.docRequestHistory t:id="docRequestHistory"/>
+	</div>
+</html>

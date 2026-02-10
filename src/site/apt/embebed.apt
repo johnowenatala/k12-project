@@ -1,0 +1,15 @@
+Items Embebables
+
+	Estos items podrán ser agregados desde alguna instancia de fckeditor,
+y están destinados a ser el reemplazo de los actuales tags dinámicos.
+
+	Para esto hay que solucionar dos cosas:
+	* Parte interna: en el modelo, esto se hará con un registro de "cosas embebables", un servicio que sepa de todas
+	ellas probablemente y una interfaz que hay que implementar para poder ser embebido.
+	
+	* Parte externa (vista): En fckeditor, será necesario crear un botón especial para listar estos posibles items embebables,
+	y al seleccionarlo se permitirá configurarlo según sus parámetros. Luego de esto, se mostrará una imagen estatica en su reemplazo
+	para marcar la posición y al enviarse, se hará un reemplazo de esa imagen por algun texto probablemente xml que sea el 
+	reemplazo de los tags dinámicos, y así quedará almacenado en BD. Luego, al momento de mostrarse, se necesitará cambiar el template de documento
+	de manera de tener un loop que dentro tenga una expansion de texto html raw seguido de un componente delegate, el cual se 
+	cambiaría por el componente adecuado según diga el tag especial que había.

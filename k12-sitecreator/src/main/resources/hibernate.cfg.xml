@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<property name="connection.url">
+			jdbc:mysql://database/k12bd
+		</property>
+		<property name="connection.username">k12bd</property>
+		<property name="connection.password">arbol</property>
+		<property name="connection.driver_class">
+			com.mysql.jdbc.Driver
+		</property>
+		<property name="dialect">
+			org.hibernate.dialect.MySQL5InnoDBDialect
+		</property>
+
+		<!-- <property name="transaction.factory_class">
+			org.hibernate.transaction.JDBCTransactionFactory
+		</property>-->
+
+		<!--  thread is the short name for
+			org.hibernate.context.ThreadLocalSessionContext
+			and let Hibernate bind the session automatically to the thread
+		-->
+		<!-- <property name="current_session_context_class">thread</property>-->
+		<!-- this will show us all sql statements -->
+		<property name="hibernate.show_sql">false</property>
+		<property name="hibernate.format_sql">false</property>
+		<!--<property name="hbm2ddl.auto">create</property>-->
+		<property name="hbm2ddl.auto">validate</property>
+		<property name="hibernate.cache.provider_class">
+			org.hibernate.cache.EhCacheProvider
+		</property>
+		<property name="hibernate.cache.use_second_level_cache">
+			false
+		</property>
+
+		<property name="hibernate.connection.provider_class">
+			org.hibernate.connection.C3P0ConnectionProvider
+		</property>
+		<property name="hibernate.c3p0.min_size">2</property>
+		<property name="hibernate.c3p0.max_size">1000</property>
+		<property name="hibernate.c3p0.timeout">1800</property>
+		<property name="hibernate.c3p0.max_statements">1000</property>
+		
+		<property name="hibernate.search.default.directory_provider">org.hibernate.search.store.FSDirectoryProvider</property>
+		<property name="hibernate.search.default.indexBase">/var/lucene/indexes</property>
+		<!-- mapping files -->
+		<!-- <mapping resource="de/laliluna/example/Honey.hbm.xml" />-->
+		<!-- <mapping class="cl.k12.core.dao.db.dto.ResourceDTO"/>-->
+	</session-factory>
+</hibernate-configuration>

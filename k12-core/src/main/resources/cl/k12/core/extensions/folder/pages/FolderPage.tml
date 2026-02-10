@@ -1,0 +1,12 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Folder">
+<t:block t:id="view">
+	<h1>Contenido de ${name}</h1>
+	<ul>
+		<li t:type="loop" source="children" value="child">
+			<a t:type="pagelink" page="icore/viewcore" context="child.id"><img src="${typeIcon}" alt="${child.type.humanName}" title="${child.name}" /></a>
+			<a t:type="pagelink" page="icore/viewcore" context="child.id">${child.name}</a>
+		</li>
+	</ul>
+</t:block>
+</html>

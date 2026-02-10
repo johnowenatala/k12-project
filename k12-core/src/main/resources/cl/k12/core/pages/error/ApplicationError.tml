@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd"
+	title="Error de aplicación">
+	<div id="error503" title="No está disponible">
+		<p id="errorExplanation">Puede intentar lo siguiente:</p>
+		<ul>
+			<li>Recargue la página.</li>
+			<li>Inténtelo más tarde y regrese a la página anterior.</li>
+			<li>
+				Si el problema persiste, le recomendamos reportar este error
+				contactándonos en
+				<a href="http://ayuda.k12.cl/" target="_blank" title="Soporte a Usuarios">Soporte a
+					Usuarios</a>
+				.
+			</li>
+		</ul>
+		<p>
+			<small>Detalles: ${message}</small>
+		</p>
+	</div>
+</html>

@@ -1,0 +1,100 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_0_0.xsd"
+title="Site creator" hideLogin="true">
+
+<t:EnvironmentChecker type="DB" />
+
+	<t:if test="successMessage">
+		<p>${successMessage}</p>
+		<p><a t:type="pagelink" t:page="sitepopulator" t:context="siteHostname">Ir a popular el sitio</a></p>
+	</t:if>
+	<t:form t:id="create">
+		<p>
+		<t:errors />
+		</p>
+		<p>
+		<t:radiogroup value="siteType">
+			Type of site: 
+			<t:radio t:id="schoolSiteType" t:label="School" t:mixins="triggerfragment" fragment="schoolXtras" />
+			<t:label for="schoolSiteType"/>
+			<t:radio t:id="supporterSiteType" t:label="Supporter" t:mixins="triggerfragment" fragment="supporterXtras" />
+			<t:label for="supporterSiteType"/>
+		</t:radiogroup>
+		</p>
+		
+		<t:formfragment t:id="schoolXtras" visible="creatingSchool">
+			<p>
+			<t:label for="supporter" />: 
+			<t:select t:id="supporter" t:value="supporter" t:model="supportersModel" t:blankOption="always" t:blankLabel="Seleccione un sostenedor" />
+			</p>
+			<p>
+			<t:label for="educationTypes" />: 
+			<t:ck.multipleSelect t:id="educationTypes" t:value="educationTypes" t:model="educationTypesModel" t:encoder="educationTypesEncoder" />
+			</p>
+		</t:formfragment>
+		<t:formfragment t:id="supporterXtras" visible="creatingSupporter">
+			<p>
+			<t:label for="supporterType" />: 
+			<t:select t:id="supporterType" t:value="supporterType" t:blankOption="never" t:validate="required" />
+			</p>
+			<p>
+			<t:label for="supporterRut" />: 
+			<t:textfield t:id="supporterRut" t:value="supporterRut" t:validate="rut" t:label="rut" />
+			</p>
+			<p>
+			<t:label for="schools" />: 
+			<t:ck.multipleSelect t:id="schools" t:value="schools" t:model="schoolsModel" t:encoder="schoolsEncoder" />
+			</p>
+		</t:formfragment>
+		<p>
+		<t:label for="adminName" />:
+		<t:textfield t:id="adminName" id="adminName" t:value="adminName" t:validate="required" />
+		<t:label for="adminLastname" />:
+		<t:textfield t:id="adminLastname" id="adminLastname" t:value="adminLastname" t:validate="required" />
+		</p>
+		<p>
+			<label t:type="label" for="username" />
+			<input t:type="textfield" id="username" t:id="username" value="username" validate="required,minlength=3,username" 
+			t:mixins="ck/OnEvent" t:event="blur" t:onCompleteCallback="K12.UsersUtil.uniqueValidationCallback" t:stop="editingUser"/>
+			<span id="uniqueValidationFeedback">*</span>
+			<a href="#" onclick="$('username').value = ($('adminName').value.substring(0,1) + $('adminLastname').value.substring(0,8)).toLowerCase(); $('username').focus(); this.focus();"> (generar)</a>
+		</p>
+		<p>
+		<t:label for="hostname" />:
+		<t:textfield t:id="hostname" t:value="hostname" t:validate="required" />.k12.cl
+		</p>
+		<p>
+		<t:label for="name" />: 
+		<t:textfield t:id="name" t:value="name" />
+		</p>
+		<p>
+		<t:label for="piwikTrackingCode" />
+		<t:textfield t:id="piwikTrackingCode" t:value="piwikTrackingCode" />
+		</p>
+		<p>
+		<t:label for="skinParams" />: 
+		<t:textarea t:id="skinParams" t:value="skinParams" cols="85" rows="20" />
+		</p>
+		<p>
+			<style type="text/css">
+				input[type=file] {
+					height: 19px;
+				}
+			</style>
+			<a href="#" onclick="checkAll(); return false;">Marcar Todos</a> | 
+			<a href="#" onclick="checkNone(); return false;">Marcar Ninguno</a> | 
+			<a href="#" onclick="generateNamesStart(); return false;">Comenzar nombres</a>
+			<div t:type="loop" t:source="gaLines" encoder="gaEncoder" value="currentGALine">
+				<fieldset>
+					<legend>GA: ${currentGALine.generatedAsset.path}</legend>
+					<input t:type="checkbox" value="currentGALine.use" class="useCheck"/>
+					<input t:type="textfield" t:value="currentGALine.resourceTemplateName" class="resourceTemplateName"/>
+					<select t:type="select" model="rtModel" encoder="rtEncoder" value="currentGALine.reusedTemplateId"/><br />
+					<input t:type="upload" t:value="currentGALine.file" />
+				</fieldset>
+			</div>
+		</p>
+		<p>
+		<t:submit class="actionButtons" t:id="selectSite" t:value="Crear sitio" style="padding-left: 4px" />
+		</p>
+	</t:form>
+</html>

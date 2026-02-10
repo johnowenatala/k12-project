@@ -1,0 +1,147 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="menuItemContainer_${menuItem.id}" class="dragMenu">
+		<t:if test="sessionState.editingMenu">
+			<a class="menu_drag"> </a>
+			<a id="change_${menuItem.id}" class="menu_change" href="#" onclick="return false;"> </a>
+		</t:if>
+		<t:if test="menuItem.container">
+			<t:if test="sessionState.editingMenu">
+				<div class="ParentMenu">
+					<t:delegate to="block:menuItemInside" />
+				</div>
+			<p:else>
+				<div class="ParentMenu closedMenu">
+					<a id="menuItem_${menuItem.id}" href="#" class="ParentMenu" title="${menuItem.name}" onclick="return false">
+						<t:delegate to="block:menuItemInside" />
+					</a>
+				</div>
+			</p:else>
+			</t:if>
+		<p:else>
+			<div class="MenuButton">
+				<t:if test="menuItem.resourceId">
+					<a t:type="pageLink" disabled="sessionState.editingMenu" class="ParentMenu" t:page="icore/ViewCore" t:context="menuItem.resourceId" title="${menuItem.name}">
+						<t:delegate to="block:menuItemInside" />
+					</a>
+				<p:else>
+					<t:if test="sessionState.editingMenu">
+						<t:delegate to="block:menuItemInside" />
+					<p:else>
+						<a href="${menuItem.externalURL}" class="ParentMenu" title="${menuItem.name}" target="_blank">
+							<t:delegate to="block:menuItemInside" />
+						</a>
+					</p:else>
+					</t:if>
+				</p:else>
+				</t:if>
+			</div>
+		</p:else>
+		</t:if>
+		
+		<t:if test="menuItem.menuItems">
+			<t:if test="sessionState.editingMenu">
+				<t:icore.mainmenu.sortingScript containerId="subMenuItems_${menuItem.id}" />
+				<div id="subMenuItems_${menuItem.id}" class="menuItemsHolder">
+					<t:delegate to="block:subMenuItems" />
+				</div>
+			<p:else>
+				<div id="subMenuItems_${menuItem.id}" class="menuItemsHolder" style="display: none;">
+					<div>
+						<t:delegate to="block:subMenuItems" />
+					</div>
+				</div>
+			</p:else>
+			</t:if>
+		</t:if>
+		
+		<t:block t:id="actionDialogForMenuItem">
+			<div class="menuDialog" id="menuDialog_${menuItem.id}" style="display: none;">
+				<div class="menuDialogContent">
+					<t:if test="menuItem.container">
+						<a t:type="eventLink" event="addSubmenuItem" context="menuItem.id" zone="mainMenuZone" class="dialogButton ButtonGroup" href="#" onclick='$("menuDialog_${menuItem.id}").hide(); return false;'>Agregar un Submenú</a>
+						<a t:type="eventLink" event="removeButton" context="menuItem.id" zone="mainMenuZone" class="dialogButton ButtonLess" href="#" onclick='$("menuDialog_${menuItem.id}").hide(); return false;'>Eliminar este Contenedor</a>												
+					<p:else>
+						<a t:type="eventLink" event="showTargetDialog" context="menuItem.id" class="dialogButton ButtonTarget" href="#" onclick='MainMenu.showTargetDialog(this,$("menuDialog_${menuItem.id}")); return false;'>Modificar Destino</a>
+						<a t:type="eventLink" event="removeButton" context="menuItem.id" zone="mainMenuZone" class="dialogButton ButtonLess" href="#" onclick='$("menuDialog_${menuItem.id}").hide(); return false;'>Eliminar este Botón</a>												
+					</p:else>
+					</t:if>
+				</div>
+			</div>
+		</t:block>
+		
+		<t:block t:id="actionDialogForSubMenuItem">
+			<div class="menuDialog" id="submenuDialog_${currentSubmenuItem.id}" style="display: none;">
+				<div class="menuDialogContent">
+					<a t:type="eventLink" event="showTargetDialog" context="currentSubmenuItem.id" class="dialogButton ButtonTarget" href="#" onclick='MainMenu.showTargetDialog(this,$("submenuDialog_${currentSubmenuItem.id}")); return false;'>Modificar Destino</a>
+					<a t:type="eventLink" event="removeSubmenuButton" context="currentSubmenuItemContext" zone="mainMenuZone" class="dialogButton ButtonLess" href="#" onclick='$("submenuDialog_${currentSubmenuItem.id}").hide(); return false;'>Eliminar este Botón</a>												
+				</div>
+			</div>
+		</t:block>
+		
+		<t:block t:id="subMenuItems">
+			<t:loop source="menuItem.menuItems" value="currentSubmenuItem">
+				<div id="menuItem_${currentSubmenuItem.id}" class="dragMenu">
+					<t:if test="sessionState.editingMenu">
+						<a class="menu_drag"> </a>
+						<a id="change_${currentSubmenuItem.id}" class="menu_change"> </a>
+					</t:if>
+					<div class="ChildrenButton">
+						<t:if test="currentSubmenuItem.resourceId">
+							<a t:type="pageLink" disabled="sessionState.editingMenu" class="ChildrenMenus" t:page="icore/ViewCore" t:context="currentSubmenuItem.resourceId" title="${currentSubmenuItem.name}">
+								<t:delegate to="block:submenuItemInside" />
+							</a>
+						<p:else>
+							<t:if test="sessionState.editingMenu">
+								<t:delegate to="block:submenuItemInside" />
+							<p:else>
+								<a href="${currentSubmenuItem.externalURL}" class="ChildrenMenus" title="${currentSubmenuItem.name}" target="_blank">
+									<t:delegate to="block:submenuItemInside" />
+								</a>
+							</p:else>
+							</t:if>
+						</p:else>
+						</t:if>
+					</div>
+				</div>
+			</t:loop>
+		</t:block>
+		
+		<t:block t:id="submenuItemInside">
+			<t:if test="sessionState.editingMenu">
+				<span class="menuTop"> </span>
+				<span class="menuName">
+					<span t:id="submenuItemNameEditor"></span>
+				</span>
+				<span class="menuDown"> </span>
+			<p:else>
+				<span class="menuTop"> </span>
+				<span class="menuName">${currentSubmenuItem.name}</span>
+				<span class="menuDown"> </span>
+			</p:else>
+			</t:if>
+		</t:block>
+		<t:block t:id="menuItemInside">
+			<t:if test="sessionState.editingMenu">
+				<span class="menuTop"> </span>
+				<span class="menuName">
+					<span t:id="menuItemNameEditor"></span>
+				</span>
+				<span class="menuDown"> </span>
+			<p:else>
+				<span class="menuTop"> </span>
+				<span class="menuName">${menuItem.name}</span>
+				<span class="menuDown"> </span>
+			</p:else>
+			</t:if>
+		</t:block>
+		
+	</div>
+	
+	<t:if test="sessionState.editingMenu">
+		<t:delegate to="block:actionDialogForMenuItem" />
+		<t:loop source="menuItem.menuItems" value="currentSubmenuItem">
+			<t:delegate to="block:actionDialogForSubMenuItem" />
+		</t:loop>
+	</t:if>
+</t:container>

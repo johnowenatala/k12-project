@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es"
+xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>K12</title>
+    </head>
+    <body>
+	<h1>k12-webapp Start Page</h1>
+<!-- 
+	<p>This is the start page for this application, a good place to
+	start your modifications. Just to prove this is live:</p>
+
+	<p>The current time is: ${currentTime}.</p>
+
+
+	<p>[<t:pagelink t:page="Index">refresh</t:pagelink>]</p>
+
+	<div><t:grid source="roots" /></div>
+	<div><t:grid source="groups" rowsPerPage="2" inPlace="true"/></div>
+	<hr />
+	-->
+    </body>
+</html>

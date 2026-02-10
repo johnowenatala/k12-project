@@ -1,0 +1,112 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Administrador de usuarios">
+	<div id="UsersManager">
+		<div id="Title">
+			<div id="TitleLeft"/>
+			<div id="TitleCenter">
+				<t:if test="creatingUser">
+					Creación de usuario
+				<p:else>
+					Edición de usuario
+				</p:else>
+				</t:if>
+			</div>
+			<div id="TitleRight"/>
+		</div>
+		<div id="Content">
+			<form t:type="form" t:id="userEditor">
+				<t:errors />
+				<div class="userDisplay">
+					<div t:type="beanEditor" object="user" 
+						add="repeatPassword,userProfile,userPrivileges,groups"
+						reorder="username,plainPassword,repeatPassword,email,rut,displayName,firstName,lastName,secondLastName,phoneNumber,cellNumber,birthday,active,modifiable">
+						<p:username>
+							<label t:type="label" for="username" />
+							<input t:type="textfield" t:id="username" value="user.username" disabled="editingUser" validate="required,minlength=3,username" 
+							t:mixins="ck/OnEvent" t:event="blur" t:onCompleteCallback="K12.UsersUtil.uniqueValidationCallback" t:stop="editingUser"/>
+							<t:if test="editingUser" negate="true">
+								<span id="uniqueValidationFeedback">*</span>
+								<p:else>*</p:else>
+							</t:if>
+						</p:username>
+						<p:plainPassword>
+							<label t:type="label" for="plainPassword" />
+							<input t:type="passwordField" t:id="plainPassword" value="user.plainPassword" validate="prop:plainPasswordValidator"/> *
+						</p:plainPassword>
+						<p:repeatPassword>
+							<label t:type="label" for="repeatPassword" />
+							<input t:type="passwordField" t:id="repeatPassword" value="repeatedPassword" /> *
+						</p:repeatPassword>
+						<p:email>
+							<label t:type="label" for="email" />
+							<input t:type="textField" t:id="email" value="user.email" validate="required,regexp=^\w+[\w\.\+-_]*@\w+[\w\.\+-_]*\.\w\w+$" /> *
+						</p:email>
+						<p:active>
+							<t:if test="priviligedEdit">
+								<label t:type="label" for="active" />
+								<input t:type="checkbox" t:id="active" value="user.active" class="checkbox" disabled="ownUserDisabled"/> 
+							</t:if>
+						</p:active>
+						<p:modifiable>
+							<t:if test="priviligedEdit">
+								<label t:type="label" for="modifiable" />
+								<input t:type="checkbox" t:id="modifiable" value="user.modifiable" class="checkbox" disabled="ownUserDisabled"/>
+							</t:if>
+						</p:modifiable>
+						<p:rut>
+							<label t:type="label" for="rut" />
+							<input t:type="textfield" t:id="rut" value="user.rut" validates="rut"/>
+						</p:rut>
+						<p:firstName>
+							<label t:type="label" for="firstName" />
+							<input t:type="textfield" t:id="firstName" value="user.firstName" /> *
+						</p:firstName>
+						<p:lastName>
+							<label t:type="label" for="lastName" />
+							<input t:type="textfield" t:id="lastName" value="user.lastName" /> *
+						</p:lastName>
+						<p:birthday>
+							<label t:type="label" for="birthday" />
+							<input t:type="ck/dateTimeField" t:id="birthday" datePattern="dd/MM/yyyy" value="user.birthday"/>
+						</p:birthday>
+						<p:userProfile>
+							<label t:type="label" for="userProfile" />
+							<select t:type="select" t:id="userProfile" t:value="userProfile" t:blankOption="always" /> *
+						</p:userProfile>
+						<p:userPrivileges>
+							<t:if test="priviligedEdit">
+								<label t:type="label" for="userPrivileges" />
+								<select t:type="select" t:id="userPrivileges" t:value="userPrivileges" t:model="userPrivilegesModel" t:blankOption="never"  t:disabled="ownUserDisabled"/>
+							</t:if>
+						</p:userPrivileges>
+						<p:groups>
+							<t:if test="priviligedEdit">
+								<fieldset class="PersonalData">
+									<legend>Deje en el cuadro de la derecha los grupos a los que pertenecerá este usuario:</legend>
+									<div t:type="palette" select="selectImgAsset" deselect="deselectImgAsset" selected="groupsSelected" model="groupsModel" encoder="groupsEncoder"> 
+										<p:availableLabel>
+											Grupos disponibles
+										</p:availableLabel>
+										<p:selectedLabel>
+											Grupos asignados
+										</p:selectedLabel>
+									</div>
+								</fieldset>
+							</t:if>
+						</p:groups>
+					</div>
+					<div>* Campos obligatorios</div>
+					<div class="t-beaneditor-buttons">
+						<button t:type="icore/buttonsubmit" value="prop:submitLabel" class="save" title="prop:submitLabel">${prop:submitLabel}</button>
+						<t:if test="canListUsers">
+							<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users" class="back">Volver</a>
+						<p:else>
+							<a t:type="pagelink" t:mixins="icore/likeButton" t:page="icore/admin/users/View" t:context="user.id" class="back">Volver</a>
+						</p:else>
+						</t:if>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

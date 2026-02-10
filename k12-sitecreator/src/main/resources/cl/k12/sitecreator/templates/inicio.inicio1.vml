@@ -1,0 +1,71 @@
+<table width="570">
+	<tbody>
+		<tr>
+			<td width="255" valign="top">
+
+			<h3 style="text-align: center;">Bienvenidos a Nuestro Nuevo
+			Sitio, Comunidad Estudiantil</h3>
+			<hr />
+			<h4>Lo Último</h4>
+			<ul>
+				<li><a href="${t.link('/inicio del sitio/inicio')}">Admisión 2010</a></li>
+				<li><a href="${t.link2Post('/noticias/noticias',0)}">Bullying
+				en la Escuela (Comenta)</a></li>
+			</ul>
+			</td>
+			<td width="20">&nbsp;</td>
+			<td valign="top">
+			<h2><img alt="" src="${t.er('images/alumnosLink.png')}"
+				style="padding: 5px; margin-right: 5px;" border="2" height="115"
+				width="120" align="left"><a
+				href="${t.link('/alumnos/inicio alumnos')}">Alumnos</a></h2>
+			<em>Formemos nuestra Comunidad Educativa, tendras acceso a foros
+			entre gente como tú, y muchos otros recursos.</em>
+			<hr />
+			<h2><img alt="" style="padding: 5px; margin-left: 5px;"
+				src="${t.er('images/profesoresLink.png')}" border="2" height="115"
+				width="120" align="right"><a 
+				href="${t.link('/profesores/inicio profesores')}">Profesores</a></h2>
+			<em>Aquí tendrás información y recursos de interes para formarte
+			y desarrollarte.&nbsp;</em>
+			<hr />
+						<h4 style="text-align: center;">Tags</h4>
+			<table>
+				<tr>
+					<td width="93">
+						<h6 style="text-align: right;"><span
+							style="font-size: 0.8em;"><a
+							href="${t.link('/institucional/circulares')}">Circulares</a></span></h6>
+					</td>
+					<td width="93">
+					<h4 style="text-align: center;"><a
+						href="${t.link('/enlaces/inicio enlaces')}">Enlaces</a></h4>
+					</td>
+					<td width="93">
+					<h5><span
+						style="font-size: 0.8em;"><a href="${t.link('/CRA/LEM/inicio LEM')}">LEM</a></span></h5>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+					<h5 style="text-align: center;"><span style="font-size: 0.8em;"><a
+						href="${t.link('/institucional/reglamento')}">Reglamento</a></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a
+						href="${t.link('/CRA/inicio CRA')}">CRA</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+						style="font-size: 0.8em;"><a
+						href="${t.link('/institucional/himno del colegio')}">Himno del Colegio</a></span></h5>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+					<h5 style="text-align: center;"><span
+						style="font-size: 0.8em;"><a href="${t.link('/ex-alumnos/inicio ex-alumnos')}">Ex Alumnos</a></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a
+						href="${t.link('/proyectos/inicio de proyectos')}">Proyectos</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+					</td>
+				</tr>
+			</table>
+
+			</td>
+		</tr>
+	</tbody>
+</table>
+

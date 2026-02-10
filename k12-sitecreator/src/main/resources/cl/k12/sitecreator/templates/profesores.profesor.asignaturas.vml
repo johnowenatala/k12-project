@@ -1,0 +1,36 @@
+<h1>$title</h1>
+#foreach( $courseIndex in $coursesList )
+<hr />
+<h2>Asignatura $courseIndex</h2>
+<table>
+<tbody>
+	<tr>
+	#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/planificación de asignatura" )
+	<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt="planificación"
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_planificacion.png')}" /> </a></td>
+	#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/guías" )
+	<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt="guías"
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_guias.png')}" /> </a></td>
+	#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/calendario de pruebas" )
+	<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt="calendario de pruebas"
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_calendario.png')}" /> </a></td>
+	#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/clases" )
+	<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt="clases"
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_clases.png')}" /> </a></td>
+	#set( $linkURL = "/profesores/profesor $teacherIndex/asignatura $courseIndex/buzón de tareas" )
+	<td valign="middle"><a href="${t.link($linkURL)}"> <img
+				align="left" width="80" height="108" border="2" alt="buzón de tareas"
+				style="padding: 5px; margin-right: 5px;"
+				src="${t.er('images/asignatura_buzon.png')}" /> </a></td>
+	</tr>	
+</tbody>
+</table>
+#end

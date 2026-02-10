@@ -1,0 +1,32 @@
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" class="${PublicPrivateCSSClass} ${ReadUnreadCSSClass}"
+	id="siteNotification-${siteNotification.id}" t:type="zone">
+	<div class="taskZoneTop">
+	</div>
+	<div class="taskZoneBody">
+		<div>
+			<p>
+				<small>
+					<t:output value="siteNotification.sentAt" format="dateFormat" />
+				</small>
+			</p>
+			<p>
+				<strong><span t:type="icore/UserPrinter" t:user="siteNotification.from" t:linkable="false"/></strong><span class="noteContent"><h6>${siteNotification.subject}</h6> ${siteNotification.message}</span>
+			</p>
+			<hr/><span class="readeable">${siteNotificationPublicStatus}</span>
+			<t:if test="sentToCurrentSite">
+				<t:if test="userIsAdmin" negate="literal:true">
+					<span class="noteStatus"><span>${readStatus}</span></span>
+				</t:if>
+				<t:if test="userIsAdmin">
+					<span class="noteStatus">
+						<a t:type="actionlink" t:id="toggleNotificationReadStatus" t:context="siteNotification" t:zone="siteNotification-${siteNotification.id}">
+							${readStatus}
+						</a>
+					</span>
+				</t:if>
+			</t:if>
+		</div>
+	</div>
+	<div class="taskZoneBottom">
+	</div>
+</div>

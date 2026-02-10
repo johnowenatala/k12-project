@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/messageslayout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" title="Escribir mensaje">
+	<form t:type="form" t:id="message">
+		<div id="messagesMenubar">
+			<button t:type="icore/buttonsubmit" t:id="sendMessageTop" value="Enviar" class="sendmess" title="Enviar mensaje">Enviar</button>
+			<a t:type="pagelink" t:mixins="icore/likeButton" t:id="discardMessage" page="icore/messages/List" class="delete" title="Descartar este mensaje">Descartar</a>
+		</div>
+		<hr/>
+		<div id="messagesWriteBody">
+			<t:errors />
+			<label t:type="label" for="messageReceivers">Para:</label>
+			<t:icore.userAutocompleter t:id="messageReceivers" t:tokens="," t:multipleUsers="true" validate="required" class="field" size="10"/><br/>
+			<label t:type="label" for="messageSubject">Asunto:</label>
+			<input t:type="textfield" t:id="messageSubject" validate="required" class="field" size="10" /><br/>
+
+
+			<label t:type="label" for="messageBody">Mensaje:</label>
+			<textarea t:type="icore/richTextEditor" t:id="messageBody" t:value="messageBody" class="field" editorType="MESSAGES" useSiteCSS="false" />
+
+			<hr />
+			<div id="attachedFileList">
+				<label>Adjuntos:</label>
+				<div id="${containedFilesContainerId}">
+					<div>
+						<div t:type="ajaxFormLoop" t:source="containedFiles" t:value="containedFile" t:encoder="containedFileEncoder" t:show="show" t:hide="fade">
+							<a t:type="eventlink" t:event="download" t:context="containedFile.fileId" target="_blank">
+								<span class="attachedFile"></span>
+								<span class="attachedFileName">
+									${containedFile.fileName}
+								</span>
+							</a>
+							<a class="${removeLinkCSSClass}">
+								<span class="inlineActionButton deleteElement"></span>
+								Eliminar
+							</a>
+							<input t:type="hidden" value="containedFile.fileId" />
+							<p:addRow>
+							</p:addRow>
+						</div>
+					</div>
+					<div>
+						<div t:type="ajaxFormLoop" t:source="uploadSlots" t:value="uploadSlot" t:encoder="uploadSlotEncoder" t:show="show" t:hide="fade">
+							<span class="attachedFile"></span>
+							<input t:type="upload" t:id="uploadFile" value="uploadSlot.file" class="file"/>
+							<a class="${removeLinkCSSClass}">
+								<span class="inlineActionButton deleteElement"></span>
+								Eliminar
+							</a>
+							<p:addRow>
+								<t:addRowLink class="button">
+									<span class="button">
+										<span class="buttonImg attach"></span>
+										<span class="innerButton">Adjuntar archivo</span>
+									</span>
+								</t:addRowLink>
+							</p:addRow>
+						</div>
+					</div>
+				</div>
+			</div>
+			<hr />
+		</div>
+		<button t:id="sendMessageBottom" t:type="icore/buttonsubmit" title="Enviar mensaje" value="Enviar" class="sendmess">Enviar</button>
+	</form>
+</div>

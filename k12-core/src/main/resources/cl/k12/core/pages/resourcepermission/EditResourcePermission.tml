@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Ver permisos del material">
+	<div id="breadcrumbs">
+		<div>Cambiando permisos de:</div>
+		<a class="bags" title="Inicio" t:type="pagelink" t:page="icore/resourceadministrator" t:context="prop:rootFolderId" >	</a>
+		<t:loop t:source="breadCrumbs" value="breadCrumb">
+			<div>
+				&gt;
+				<a t:type="pagelink" t:page="icore/resourceadministrator" t:context="prop:breadCrumb.id">
+					${breadCrumb.name}
+				</a>
+			</div>
+		</t:loop>
+		<div>
+			&gt;
+			<a t:type="pagelink" t:page="icore/editCore" t:context="prop:resource.id">
+				${resource.name}
+			</a>
+		</div>
+	</div>
+
+	<div class="permissionContainer">
+		<div class="permissionTop" id="permissionViewTop"></div>
+		<div class="permissionTitle" id="permissionViewTitle">Pueden Ver</div>
+		<div class="permissionSearch" id="permissionViewSearch">
+			<form t:type="form" t:id="addViewForm" t:zone="viewersZone">
+				<input t:type="submit" class="add_button" value="&nbsp;" />
+				<input class="searchField" t:type="textfield" t:value="newUserOrGroup" t:id="newUserOrGroupForView" t:mixins="icore/userAutocomplete"/>
+			</form>
+		</div>
+		<div class="permissionContent" style="height: 65px;">
+			<form action="#" t:type="form" style="margin: 0;">
+				<t:radiogroup t:id="viewType">
+					<div id="allWorld" class="dragUsers"><input t:type="radio" t:id="everyone" class="radio_button"  t:mixins="ck/OnEvent" event="click"/><label t:type="label" for="everyone">Todo Público</label></div>
+					<div id="allUsers" class="dragUsers"><input t:type="radio" t:id="justAllUsers" class="radio_button"  t:mixins="ck/OnEvent" event="click"/><label t:type="label" for="justAllUsers">Todos los Usuarios</label></div>
+					<div id="someUsers" class="dragUsers"><input t:type="radio" t:id="justSomeUsers" class="radio_button"  t:mixins="ck/OnEvent" event="click"/><label t:type="label" for="justSomeUsers">Sólo los siguientes</label></div>
+				</t:radiogroup>
+			</form>
+		</div>
+		<div id="overR" style="background: #777; position: absolute; display: none;"></div>
+		<div t:type="zone" class="permissionContent" t:id="viewersZone" style="height: 193px; border-top: 1px solid #777; padding-top: 2px;">
+			<t:delegate to="block:viewers" />
+		</div>
+		<t:block t:id="viewers">
+			<t:loop source="viewGroups" value="viewGroup">
+				<div class="groupUsers">
+					<a href="#" class="less_button" t:type="eventlink" t:event="removeViewGroup" t:context="viewGroup.id" t:zone="viewersZone">&nbsp;</a>${viewGroup.name}
+				</div>
+			</t:loop>
+			<t:loop source="viewUsers" value="viewUser">
+				<div class="oneUsers" title="${viewUser.firstName} ${viewUser.lastName} (${viewUser.username})">
+					<a href="#" class="less_button" title="${viewUser.firstName} ${viewUser.lastName} (${viewUser.username})" t:type="eventlink" t:event="removeViewUser" t:context="viewUser.id" t:zone="viewersZone">&nbsp;</a>${viewUser.displayName}
+				</div>
+			</t:loop>
+			<script type="text/javascript">
+				//<![CDATA[
+					document.getElementById("newUserOrGroupForView").value="";
+				//]]>
+			</script>
+		</t:block>
+		<div class="permissionBottom"></div>
+	</div>
+	<div class="permissionSpace"></div>
+	<div class="permissionContainer">
+		<div class="permissionTop" id="permissionEditTop"></div>
+		<div class="permissionTitle" id="permissionEditTitle">Pueden Ver y Modificar</div>
+		<div class="permissionSearch" id="permissionEditSearch">
+			<form t:type="form" t:id="addForm" t:zone="editorsZone">
+				<input t:type="submit" class="add_button" value="&nbsp;" />
+				<input class="searchField" t:type="textfield" t:value="newUserOrGroup" t:id="newUserOrGroup" t:mixins="icore/userAutocomplete"/>
+			</form>
+		</div>
+		<div t:type="zone" class="permissionContent" t:id="editorsZone">
+			<t:delegate to="block:editors" />
+		</div>
+		<t:block t:id="editors">
+			<t:loop source="editGroups" value="editGroup">
+				<div class="groupUsers">
+					<a href="#" class="less_button" t:type="eventlink" t:event="removeGroup" t:context="editGroup.id" t:zone="editorsZone">&nbsp;</a>${editGroup.name}
+				</div>
+			</t:loop>
+			<t:loop source="editUsers" value="editUser">
+				<div class="oneUsers" title="${editUser.firstName} ${editUser.lastName} (${editUser.username})">
+					<a href="#" class="less_button" title="${editUser.firstName} ${editUser.lastName} (${editUser.username})" t:type="eventlink" t:event="removeUser" t:context="editUser.id" t:zone="editorsZone">&nbsp;</a>${editUser.displayName}
+				</div>
+			</t:loop>
+			<script type="text/javascript">document.getElementById("newUserOrGroup").value="";</script>
+		</t:block>
+		<div class="permissionBottom"></div>
+	</div>
+	<div style="clear:both;">&nbsp;</div>
+	<div id="EditorMessages">
+		<div t:type="zone" t:id="messagesZone">
+			<t:if test="infoMessage">
+				<div class="message">${infoMessage}</div>
+			</t:if>
+			<t:if test="warningMessage">
+				<div class="message warningMessage">${warningMessage}</div>
+			</t:if>
+			<t:if test="errorMessage">
+				<div class="message errorMessage">${errorMessage}</div>
+			</t:if>
+			<t:if test="successMessage">
+				<div class="message successMessage">${successMessage}</div>
+			</t:if>
+		</div>
+	</div>
+	<t:if test="folder">
+		<div>
+			<div style="text-align:center;">
+				<a t:type="eventlink" t:mixins="icore/likeButton" t:event="applyToChildren" t:zone="messagesZone" class="lock" title="Enviar">Aplicar permisos al contenido*</a>
+			</div>
+			<p>
+			(*)<small>
+			Este material es una carpeta. Al hacer clic en este botón se aplicarán 
+			los permisos de esta carpeta a 
+			todos los materiales dentro de ella, incluyendo a otras carpetas y los materiales
+			dentro de éstas.
+			</small>
+			</p>
+		</div>
+	</t:if>
+</html>

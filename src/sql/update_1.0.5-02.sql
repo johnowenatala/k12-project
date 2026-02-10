@@ -1,0 +1,1 @@
+Alter table `User` add column modifiable bit(1) NOT NULL DEFAULT true AFTER active;

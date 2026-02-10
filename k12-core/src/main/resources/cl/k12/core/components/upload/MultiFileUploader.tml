@@ -1,0 +1,46 @@
+<div class="taskZone" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div class="taskZoneTop"></div>
+	<div class="taskZoneBody uploadImages" id="${idPrefix}_container">
+		<h4>Agregar Imágenes</h4>
+		<span>Seleccione las fotografías que desea agregar a este Álbum</span>
+		<div>
+			<div class="fileUploaderZone" id="${idPrefix}_filelist">
+				<div class="cb"></div>
+			</div>
+			<div class="uploadProgressContainer">
+				<div class="fr ar">
+					<small class="uploadStatus">Agregadas <span class="uploadStatusQuantity">0/0</span> imágenes</small>
+					<small class="fileStatus"><span class="toUploadQuantity">0</span> imágenes seleccionadas</small>
+				</div>
+				<div>
+					<small class="uploadStatus">Progreso <span class="pausedStatus">(en pausa)</span><span class="completedStatus">(completo)</span></small>
+					<small class="fileStatus">Lista de imágenes por agregar</small>
+				</div>
+				<div class="fileWeight fullStack">
+					<span class="fullStackPercentage">0%</span>
+					<div style="width: 0%;" class="fileProgress"></div>
+				</div>
+				<div class="cb"></div>
+			</div>
+			
+			<form t:type="form">
+				<div class="uploadButtons initialButtons"> 
+					<a id="${idPrefix}_pickfiles" t:type="icore/javascriptButton" class="search" title="Examinar y Seleccionar imágenes">Seleccionar imágenes</a>
+					<a id="${idPrefix}_uploadfiles" t:type="icore/javascriptButton" class="add" title="Agregar las imágenes al álbum">Agregarlas al álbum</a>
+					<a t:type="icore/javascriptButton" class="delete" rel="delete" title="Vaciar lista para comenzar de nuevo">Vaciar lista</a>
+				</div>
+				<div class="uploadButtons uploadingButtons">
+					<a t:type="icore/javascriptButton" class="pause" rel="pause" title="Pausar">Pausar</a>
+				</div>
+				<div class="uploadButtons pausedButtons">
+					<a t:type="icore/javascriptButton" class="play" rel="play" title="Continuar">Continuar</a>
+					<a t:type="icore/javascriptButton" class="delete" rel="delete" title="Vaciar lista para comenzar de nuevo">Vaciar lista</a>
+				</div>
+				<div class="uploadButtons finishedButtons">
+					<a t:type="icore/javascriptButton" class="update" rel="update" title="Agregar nuevas imágenes">Agregar nuevas imágenes</a>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div class="taskZoneBottom"></div>
+</div>

@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="Edición de noticia" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div style="width: 640px;">
+		<div class="message">Puede volver al <a t:type="pagelink" page="icore/editcore" context="post.newsParent.id">administrador de este Diario Mural</a>.</div>
+		<t:ck.remove>
+			<a t:type="pagelink" t:mixins="icore/likeButton" class="back" page="icore/editCore" context="post.newsParent.id">Volver al Diario</a>
+		</t:ck.remove>
+		<div id="EditorTitle">
+			<div id="EdTi_left"/>
+			<div id="EdTi_center">Nueva noticia en "${news.title}"</div>
+			<div id="EdTi_right"/>
+		</div>
+		<div id="EditorMessages">
+			<t:if test="infoMessage">
+				<div class="message">${infoMessage}</div>
+			</t:if>
+			<t:if test="warningMessage">
+				<div class="message warningMessage">${warningMessage}</div>
+			</t:if>
+			<t:if test="errorMessage">
+				<div class="message errorMessage">${errorMessage}</div>
+			</t:if>
+			<t:if test="successMessage">
+				<div class="message successMessage">${successMessage}</div>
+			</t:if>
+		</div>
+		<div>
+			<form t:id="createNewPost" t:type="form">
+				<div class="actionButtonsHolder">
+					<button t:type="icore/buttonsubmit" class="save" t:id="save" t:value="prop:saveText">${saveText}</button>
+					<t:if test="post.published">
+						<button t:type="icore/buttonsubmit" class="hide" t:id="hide" t:value="Ocultar">Ocultar</button>
+					<p:else>
+						<t:if test="canPublish">
+							<button t:type="icore/buttonsubmit" class="publish" t:id="publish" t:value="Publicar">Publicar</button>
+						</t:if>
+					</p:else>
+					</t:if>
+					<t:if test="post.id">
+						<a t:type="pagelink" t:mixins="icore/likeButton" page="news/viewPost" context="list:news.id,post.id" class="cancel" onclick='if (confirm("Seguro desea salir? Perderá los cambios que haya hecho.")){ return true; } return false;'>Salir sin guardar</a>
+					<p:else>
+						<a t:type="pagelink" t:mixins="icore/likeButton" page="news/edit" context="news.id" class="cancel" onclick='if (confirm("Seguro desea salir? Perderá los cambios que haya hecho.")){ return true; } return false;'>Salir sin guardar</a>
+					</p:else>
+					</t:if>
+				</div>
+				<label t:type="label" for="newPostTitle" class="newsLabel"/>:
+				<input t:id="newPostTitle" class="titulos" t:type="textfield" value="post.title" t:validate="required" />
+				<br />
+				<label t:type="label" for="newPostSummary" class="newsLabel"/>
+				<textarea t:id="newPostSummary" t:type="icore/RichTextEditor" t:value="post.content.text" t:resource="news" rows="10" cols="10">BlaBla</textarea>
+				<input t:id="moreContentFlag" t:type="checkbox" value="moreContentFlag" />
+				&nbsp;<label t:type="label" for="moreContentFlag" />
+				<br />
+				<label t:type="label" for="newPostMore" class="newsLabel" />
+				<textarea t:id="newPostMore" t:type="icore/RichTextEditor" t:value="post.moreContent.text" t:resource="news" rows="10" cols="10">BlaBla</textarea>
+				
+			</form>
+			<t:icore.moderation t:for="news" t:onlyModerated="true" attachedMessage="(para el diario mural esta petición es en una noticia específica)" />
+		</div>
+	</div></html>

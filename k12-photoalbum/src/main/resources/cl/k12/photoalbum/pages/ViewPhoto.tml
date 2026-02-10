@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" t:title="prop:pageTitle" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div id="resourceView">
+		<div class="singlePhoto">
+			<h2 class="photoAlbum">${photoAlbum.title}</h2>
+			<a t:type="pagelink" t:mixins="icore/likeButton" id="viewPHotoAlbum" page="icore/viewcore" context="photoAlbum.id" class="backToAlbum" title="${message:seeCompleteAlbum}">${message:seeAlbum}</a>
+			<a t:type="pagelink" t:mixins="icore/likeButton" id="previousPhotoButton" page="photoalbum/viewphoto" disabled="!previousImageContext" context="previousImageContext" class="previousPhoto" title="${message:upperPrevious}"></a>
+			<a t:type="pagelink" t:mixins="icore/likeButton" id="nextPhotoButton" page="photoalbum/viewphoto" disabled="!nextImageContext" context="nextImageContext" class="nextPhoto" title="${message:upperNext}"></a>
+			<div class="cb"></div>
+			<div class="singlePhotoData">${message:image} ${message:publishedOn} <strong>${publishedDate}</strong> ${message:by} <a t:type="icore/userPrinter" user="photoData.author" /></div>
+			<div class="singlePhotoNumber"><strong>${photoNumber}</strong>/${totalPhotos}</div>
+			<div class="singlePhotoContainer">
+				<div class="photoFrame">
+					<img width="${imageWidth}" src="${imageClientURL}" alt="Foto" />
+				</div>
+			</div>
+			<p class="singlePhotoCaption">
+				<t:outputRaw value="photoDataDescriptionFiltered" />
+			</p>
+			<div t:type="icore/sharer"></div>
+			<div class="actionButtonsHolder">
+				<a t:type="pagelink" t:mixins="icore/likeButton" page="photoalbum/viewphoto" disabled="!previousImageContext" context="previousImageContext" class="previousPhoto" title="${message:upperPrevious}">${message:upperPrevious}</a>
+				<a t:type="pagelink" t:mixins="icore/likeButton" page="photoalbum/viewphoto" disabled="!nextImageContext" context="nextImageContext" class="nextPhoto" title="${message:upperNext}">${message:upperNext}</a>
+			</div>
+		</div>
+		<t:icore.commentswidget for="photoData" canAdmin="editPermissions" />
+	</div></html>

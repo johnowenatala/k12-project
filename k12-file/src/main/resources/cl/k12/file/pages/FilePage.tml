@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" t:title="Document">
+<!-- 	<t:block id="emptyFile">
+		<div style="color: red;">
+			Este material de archivo aún no posee un archivo publicado. 
+			<t:if test="canPublish">Intente primero <a t:type="pagelink" page="icore/editcore" context="file.id">publicar un archivo</a>.
+			</t:if>
+		</div>
+	</t:block> -->
+	<t:block id="view">
+		<div>
+			
+		</div>
+	</t:block>
+	
+	<t:block id="fileUpload">
+		<label t:type="label" t:for="file" />
+		<input t:type="upload" t:id="file" t:value="uploadedFile" label="${fileTypeName} a subir: " style="height: 22px; margin: 10px 0;" />
+	</t:block>
+	
+	<t:block id="editFile">
+		<div>
+			<t:delegate to="block:fileUpload" />
+		</div>
+		<t:delegate to="block:infoFile" />
+	</t:block>
+	<t:block id="infoFile">
+		<div>
+			<h2>Información del archivo actual</h2>
+			<t:if test="versionedFileData.file">
+				<ul>
+					<li>Nombre: <a t:type="pagelink" page="icore/viewcore" context="viewContext">${versionedFileData.file.name}</a></li>
+					<li>Tamaño: ${humanFileSize}</li>
+					<li>Tipo: ${versionedFileData.file.contentType}</li>					
+				</ul>
+			<p:else>
+				<p>No hay un archivo subido aún.</p>
+			</p:else>
+			</t:if>
+		</div>
+	</t:block>
+	
+	<t:block id="gviewer">
+		<t:icore.cssIncluder stylesheet="fileCSS" />
+		<t:if test="versionedFileData.file">
+			<div class="${fileType.fileClass}" id="viewFile">
+				<h2>${fileName}</h2>
+				<p>
+					<strong>Tipo de Archivo:</strong>
+					${humanFileType}
+					<br />
+					<strong>Peso:</strong>
+					${humanFileSize}
+				</p>
+				<div class="topButtonsHolder">
+					<a t:type="pagelink" t:mixins="icore/likeButton" page="icore/downloadCore" context="viewContext" title="Descargar Archivo" class="download" target="_blank">Descargar Archivo</a>
+				</div>
+				<iframe src="http://docs.google.com/viewer?embedded=true&amp;url=${gviewerURL}" height="${gViewerHeight}" width="570" />
+				<div class="actionButtonsHolder">
+					<a t:type="pagelink" t:mixins="icore/likeButton" page="icore/downloadCore" context="viewContext" title="Descargar Archivo" class="download" target="_blank">Descargar Archivo</a>
+				</div>
+			</div>
+		<p:else>
+			<p>No hay un archivo subido aún.</p>
+		</p:else>
+		</t:if>
+	</t:block>
+	
+</div>

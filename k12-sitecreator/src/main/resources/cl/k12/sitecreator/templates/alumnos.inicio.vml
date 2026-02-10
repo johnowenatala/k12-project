@@ -1,0 +1,25 @@
+<h1>Alumnos</h1>
+<hr />
+<h4>Cursos de enseñanza básica</h4>
+#if( $basicCoursesLevelsList.isEmpty() )
+	<p>No hay cursos de enseñanza básica</p>
+#end
+#foreach( $level in $basicCoursesLevelsList )
+	<p>
+		#foreach( $course in $level )
+			<a href="${t.link($course.fullPath)}">${course.name}</a>&nbsp;&nbsp;&nbsp;&nbsp;
+		#end
+	</p>
+#end
+<hr />
+<h4>Cursos de enseñanza media</h4>
+#if( $mediaCoursesLevelsList.isEmpty() )
+	<p>No hay cursos de enseñanza media</p>
+#end
+#foreach( $level in $mediaCoursesLevelsList )
+	<p>
+		#foreach( $course in $level )
+			<a href="${t.link($course.fullPath)}">${course.name}</a>&nbsp;&nbsp;&nbsp;&nbsp;
+		#end
+	</p>
+#end

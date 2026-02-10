@@ -1,0 +1,14 @@
+<h1>Alumnos</h1>
+<hr />
+<h4>Niveles</h4>
+#if( $basicCoursesLevelsList.isEmpty() )
+	<p>No hay cursos de enseñanza básica</p>
+#end
+#foreach( $level in $basicCoursesLevelsList )
+	<p>
+		#foreach( $course in $level )
+			<a href="${t.link($course.fullPath)}">${course.name}</a>&nbsp;&nbsp;&nbsp;&nbsp;
+		#end
+	</p>
+#end
+

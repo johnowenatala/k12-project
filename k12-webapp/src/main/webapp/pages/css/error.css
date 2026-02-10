@@ -1,0 +1,37 @@
+@charset "utf-8";
+/** 
+ * $Id: error.css 3228 2011-10-26 18:22:59Z john $
+ *
+ * k12 Core: error 503
+ */
+html, body {
+	font:0.9em "Trebuchet MS", Arial, Helvetica, sans-serif;
+	text-shadow:0px 1px 1px #f1faff;
+	color:#2577ae;
+}
+body {
+	background:url(../images/background.gif) repeat-x #f8f7ee;
+	text-align:center;
+}
+a {color:#3261b7;}
+a:hover {color:#24457a;}
+p {text-align:left;}
+small {
+	color:#4da4de;
+	text-indent:0;
+	font-size:0.8em;
+}
+div {
+	width:900px;
+	height:400px;
+	margin:0 auto;
+	cursor:default;
+}
+div#serviceUnavailable {background:url(../images/serviceUnavailable.jpg) no-repeat 0 8px;}
+div#siteUnavailable {background:url(../images/siteUnavailable.jpg) no-repeat 0 50px;}
+div#suspendedSite {background:url(../images/suspendedSite.jpg) no-repeat 0 8px;}
+div#closedSite {background:url(../images/closedSite.jpg) no-repeat 0 8px;}
+div#doesntExist {background:url(../images/doesntExist.jpg) no-repeat 0 8px;}
+
+div p {padding:155px 210px 0 350px;}	
+div#siteUnavailable p {padding:155px 0 0 242px;}

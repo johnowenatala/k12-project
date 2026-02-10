@@ -1,0 +1,46 @@
+<h1>Profesor $teacherIndex</h1>
+<hr />
+<p><img alt="" style="padding: 5px; margin-right: 5px;"
+	src="${t.er('images/insertar-imagen80x107.png')}" border="2"
+	height="107" width="80" align="left" />El gran desafío al trabajar
+con niños y adolescente se manifiesta al poder facilitar la adquisición
+de conocimientos, valores, destrezas, y toda gama de aprendizajes
+aprovechando al máximo la asombrosa capacidad que poseen nuestros
+estudiantes para asimilar y acomodar estas herramientas, las que a la
+larga permitirán ser resultante de un desarrollo integral y con
+proyección en el transcurso de su vida. En otras palabras para que esto
+suceda tienen que desarrollarse una serie de eventos, entre los que cabe
+destacar una colaboración permanente entre familia y colegio, una
+metodología de enseñanza acorde a los cambios cada vez más vertiginosos
+de la tecnología, los procesos propios de cada etapa de maduración, el
+aporte de las redes de apoyo con las que contamos.</p>
+<hr />
+<table>
+	<tbody>
+		<tr>
+			<td style="text-align: center"> #set( $linkURL = "/profesores/profesor $teacherIndex/mi formulario de contacto" )
+				<a href="${t.link($linkURL)}"><small>Correo</small></a><br />
+				<a href="${t.link($linkURL)}">
+					<img alt="correo" src="${t.er('images/profesores_mail.png')}" style="padding: 5px;" height="30" width="30" align="middle" />
+				</a>
+			</td>
+			<td>&nbsp;</td>
+			<td style="text-align: center"> #set( $linkURL = "/profesores/profesor $teacherIndex/reunión de apoderados" )
+				<a href="${t.link($linkURL)}"><small>Reunión</small></a><br />
+				<a href="${t.link($linkURL)}">
+					<img alt="reunión de apoderados" src="${t.er('images/profesores_reunion.png')}" style="padding: 5px;" height="30" width="30" align="middle" />
+				</a>
+			</td>
+			<td>&nbsp;</td>
+			<td style="text-align: center"> #set( $linkURL = "/profesores/profesor $teacherIndex/atención de apoderados" )
+				<a href="${t.link($linkURL)}"><small>Atención</small></a><br />
+				<a href="${t.link($linkURL)}">
+					<img alt="atención de apoderados" src="${t.er('images/profesores_atencion.png')}" style="padding: 5px;" height="30" width="30" align="middle" />
+				</a>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+
+

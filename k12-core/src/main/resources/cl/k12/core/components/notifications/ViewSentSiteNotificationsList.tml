@@ -1,0 +1,35 @@
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<h6>Notificaciones Enviadas</h6>
+	<div id="sendedNotes">
+		<table>
+			<thead>
+				<tr>
+					<td class="detail">
+						Autor y Contenido
+					</td>
+					<td class="date">
+						Fecha
+					</td>
+					<td class="status">
+						Estado
+					</td>
+				</tr>
+			</thead>
+			<tbody>
+				<tr t:type="loop" t:source="sentNotifications" t:value="siteNotification" id="siteNotificationRow-${siteNotification.id}">
+					<td>
+						<strong class="${CSSClass}"><span t:type="icore/UserPrinter" t:user="siteNotification.from" t:linkable="false"/></strong>:<h6>${siteNotification.subject}</h6>
+						${previewMessage}
+					</td>
+					<td>
+						<t:output value="siteNotification.sentAt" format="dateFormat" />
+					</td>
+					<td>
+						<a t:type="eventLink" t:context="siteNotification" t:event="showDetails" t:zone="sitenoteContent"><strong>${notificationReadCount} Leídos</strong></a>
+						<a t:type="eventLink" t:context="siteNotification" t:event="showDetails" t:zone="sitenoteContent">${notificationUnreadCount} No Leídos</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</t:container>

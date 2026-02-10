@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<head>
+		<title>${configuration.site.name} - Seleccionar Materiales</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="language" content="es-cl" />
+		<meta name="description" content="Colegio" />
+		<meta name="keywords" content="k12,educacion,liceo,instituto,colegio,corporacion,primaria,secundaria,basica,media" />
+		<link href="${favicon}" rel="shortcut icon" />
+    </head>
+    <body class="resourceSelector">
+		<div class="popup-content">
+			<t:if test="permissionErrorMessage">
+				<div class="errorMessage">No tiene permisos para adjuntar en este material.</div>
+			<p:else>
+				<div class="al">
+					<form t:type="form" t:id="uploadMedia">
+						<label>Seleccione el archivo que desa subir:</label>
+						<div class="fileinputs">
+							<input t:type="upload" t:id="mediaToUpload" t:value="uploadedMedia" validate="required" class="hideInputFile" />
+							<div class="fakefile">
+								<input type="text" class="text" id="${uploadToShowId}" name="${uploadToShowId}" disabled="disabled" />
+								<img src="${uploadImageAsset}" />
+							</div>
+						</div>
+						<button t:type="icore/buttonSubmit" title="Subir" class="upload">Subir</button>
+						<button t:type="icore/javaScriptButton" title="Cancelar" class="cancel" code="tinyMCEPopup.close();">Cancelar</button>
+					</form>
+				</div>
+			</p:else>
+			</t:if>
+		</div>
+    </body>
+</html>

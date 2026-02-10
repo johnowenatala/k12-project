@@ -1,0 +1,14 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Administrador de recursos">
+	<div id="ViewModeration">
+		<div><a t:type="pagelink" t:page="icore/moderation/List">Volver a Materiales esperando moderación</a></div>
+		<h2>Moderación del material ${resource.name}</h2>
+		<div><a t:type="pagelink" t:page="icore/viewcore" t:context="list:resource.id,next">Ir al material</a></div>
+		<t:icore.moderation t:for="resource" t:onlyModerator="true" />
+		<hr />
+		<div class="message warningMessage">Vista previa del material:</div>
+		<div class="resourcePreview">
+			<div t:type="delegate" t:to="resourcePreview"></div>
+		</div>
+	</div>
+</html>

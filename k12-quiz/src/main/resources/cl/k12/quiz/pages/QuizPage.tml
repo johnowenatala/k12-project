@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" t:title="Evaluación en línea">
+	<t:block id="view">
+		<t:if test="quiz.open">
+			<t:icore.CSSIncluder stylesheet="quizCss"/>
+			<t:if test="capableOfAnswerThisQuiz">
+				<div id="quizZone" t:type="zone" t:id="quizZone">
+					<t:trigger event="addScripts" />
+					<t:delegate to="answeringQuizBlock" />
+				</div>
+				
+				<t:block t:id="userQuizSetup">
+					<form t:type="form" t:id="userQuizSetupInfo" zone="quizZone">
+						<h2>${quiz.title}</h2>
+						<p class="quizDescription">${quiz.description}</p>
+						<fieldset>
+		                	<legend>Instrucciones:</legend>
+		                    <p class="quizDescription">${quiz.instructions}</p>
+		                    <p class="quizDescription"><strong>Extensión: </strong>${questionsQuantity}</p>
+		                    <p class="quizDescription"><strong>Tipo: </strong>${alternativesQuantity} alternativas por pregunta</p>
+		                    <p class="quizDescription"><strong>Tiempo: </strong>${quiz.minutesToComplete} minutos</p>
+		                    <p class="quizDescription"><strong>Ordenamiento de preguntas: </strong>${questionsSortOrder}</p>
+							<hr />
+							<label t:type="label" for="quizName" class="quizHeader" />
+		                    <input t:type="textfield" t:id="quizName" t:value="anonymousUser.name" validate="required" />
+							<label t:type="label" class="quizHeader" for="quizMail" />
+		                    <input t:type="textfield" t:id="quizMail" t:value="anonymousUser.emailAddress" validate="required,regexp" />
+		                </fieldset>
+						<hr />
+						
+						<button t:type="icore/buttonsubmit" title="Comenzar Evaluación" class="startTest">Comenzar Evaluación</button>
+                    </form>
+				</t:block>
+				<t:block t:id="userQuizResolving">
+					<span id="quizUserName">
+						<strong>Nombre:</strong>
+						${partialResult.anonymousUser?.name}
+					</span>
+					<h2>${quiz.title}</h2>
+					<p class="quizInstructions">
+						<strong>Condiciones de la prueba:</strong>
+						${quiz.instructions}
+					</p>
+			
+					<!--Lista de Preguntas-->
+					<div id="quizEditor">
+						<form t:type="form" t:id="answersForm">
+							<div id="questionsContainersWrapper">
+							<div id="questionsContainers">
+								<ul class="quizView">
+									<t:loop source="questions" value="currentQuestion" index="currentQuestionIndex"
+										class="quizView">
+										<li class="quizItem publishedItem">
+											<div class="itemStatement">
+												<strong>${currentHumanQuestionIndex}. </strong>
+												${currentQuestion.body}
+											</div>
+											<div class="answerList">
+												<t:radiogroup t:id="chosenAlternative" value="chosenAlternative">
+													<ol>
+														<li t:type="loop" class="checkedAnswer" value="currentAnswerChoice"
+															source="answerChoices">
+															<input t:type="radio" t:id="alternative" value="currentAnswerChoice" />
+															<label t:type="label" for="alternative">${currentAnswerChoice.text}</label>
+														</li>
+													</ol>
+												</t:radiogroup>
+												<a title="Omitir" href="javascript:void(0)" class="quizAction leaveOut active">Omitir Pregunta</a>
+											</div>
+										</li>
+										<t:if test="questionsPageBreak">
+											<t:outputRaw value="questionsPageBreakContent" />
+										</t:if>
+									</t:loop>
+								</ul>
+							</div>
+							</div>
+							<a title="Primera" href="javascript:void(0);" class="first" id="${otraLink}"> OTRA </a>
+							<div class="pagination">
+								<a title="Primera" href="#" class="first"> Primera </a>
+								<a title="Anterior" href="#"> « </a>
+								<a title="3" href="#" class="page"> 3 </a>
+								<a title="4" href="#" class="page"> 4 </a>
+								<span class="current"> 5 </span>
+								<a title="6" href="#" class="page"> 6 </a>
+								<a title="7" href="#" class="page"> 7 </a>
+								<a title="8" href="#" class="page"> 8 </a>
+								<a title="Posterior" href="#"> » </a>
+								<a title="Última" href="#" class="last"> Última </a>
+							</div>
+							<span title="Concluir Evaluación" class="button">
+								<button type="submit" value="" class="button">
+									<span id="" class="buttonImg"></span>
+									<span class="innerButton">Concluir Evaluación</span>
+								</button>
+							</span>
+						</form>
+					</div>
+				</t:block>
+			<p:else>
+				Lo sentimos pero no puede responder esta prueba...
+			</p:else>			
+			</t:if>
+		<p:else>
+			Esta evaluación aún no está abierta para ser respondida.
+		</p:else>
+		</t:if>
+	</t:block>
+	<t:block id="edit">
+		<div>
+		</div>
+	</t:block>
+</html>

@@ -1,0 +1,112 @@
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:k="tapestry-library:icore"
+title="Creador de pseudo sitio de cursos" hideLogin="true">
+
+<t:EnvironmentChecker type="DB" />
+
+<t:zone id="baseZone">
+	<t:delegate to="block:introInfoBlock" />
+</t:zone>
+
+
+<t:block t:id="introInfoBlock">
+	<p>Esta a punto de crear pseudo cursos para el sitio: <em>${site.name}</em> (${hostname})</p>
+	<t:form t:id="introInfo" zone="baseZone">
+	<t:errors />
+	<p>
+	<t:label for="adminSelect">Usuario para crear materiales:</t:label> 
+	<t:select t:id="adminSelect" t:value="admin" t:model="localUsers" t:validate="required" />
+	</p>
+	<t:textarea t:value="rawdata" cols="100" rows="10"  /> <br />
+	<t:submit class="actionButtons" t:value="Continuar" />
+	</t:form>
+</t:block>
+
+<t:block t:id="confirmBlock">
+	
+	<div class="message warningMessage">¿En serio va a crear pseudo cursos para el sitio: <em>${site.name}</em> (${hostname}) ?</div>
+	<p>
+	<small>Se usara el admin <k:UserPrinter user="admin" /></small>
+	<h2>Profesores</h2>
+	<p>Se crearan los siguientes profesores</p>
+	<ul>
+	<t:loop source="courseGenerationData.teachers" value="teacher">
+		<t:if test="uteacher">
+			<li>${uteacher}: ${cteacher}</li>
+		</t:if>
+	</t:loop>
+	</ul>
+	<h2>Profesores y sus cursos</h2>
+	<t:loop source="courseGenerationData.teachers" value="teacher">
+		<dl>
+			<dt>${teacher}</dt>
+			<dd>
+				<ul>
+					<t:loop source="courses" value="course">
+					<li>${course}</li>
+					</t:loop>
+				</ul>
+			</dd>
+		</dl>
+	</t:loop>
+	<h2>Niveles, cursos y sus profesores</h2>
+	<t:loop source="courseGenerationData.levels" value="level">
+		<dl>
+			<dt>${level}</dt>
+			<dd>
+				<dl>
+					<t:loop source="lcourses" value="course">
+						<dt>${course}</dt>
+						<dd>
+							<ul>
+								<t:loop source="lteachers" value="teacher">
+								<li>${teacher}</li>
+								</t:loop>
+							</ul>
+						</dd>
+					</t:loop>
+				</dl>
+			</dd>
+		</dl>
+	</t:loop>
+	</p>
+	<t:eventLink event="confirm" zone="baseZone">Confirmar</t:eventLink>
+</t:block>
+<t:block t:id="finishBlock">
+	
+	<div class="message successMessage">Se han creado pseudo cursos para el sitio: <em>${site.name}</em> (${hostname}) ?</div>
+	<p>
+	<small>Se usó el admin <k:UserPrinter user="admin" /></small>
+	<h2>Profesores creados</h2>
+	<ul>
+		<t:loop source="cteachers" value="teacher">
+			<li>${teacher}: ${cteacherPassword}</li>
+		</t:loop>
+	</ul>
+	<h2>Niveles, cursos y sus profesores</h2>
+	<t:loop source="courseGenerationData.levels" value="level">
+		<dl>
+			<dt>${level}</dt>
+			<dd>
+				<dl>
+					<t:loop source="lcourses" value="course">
+						<dt>${course}</dt>
+						<dd>
+							<ul>
+								<t:loop source="lteachers" value="teacher">
+								<li>${teacher}</li>
+								</t:loop>
+							</ul>
+						</dd>
+					</t:loop>
+				</dl>
+			</dd>
+		</dl>
+	</t:loop>
+	</p>
+</t:block>
+
+<p><t:eventLink event="reset" zone="baseZone">Volver a iniciar</t:eventLink></p>
+<p><a t:type="pageLink" t:page="Index" >Volver</a></p>
+
+
+</html>

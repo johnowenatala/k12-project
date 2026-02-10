@@ -1,0 +1,12 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div t:id="progressiveDisplay" t:type="progressiveDisplay" initial="prop:initial" context="context" update="prop:update">
+		<t:body />
+	</div>
+	<t:block t:id="initialBlock">
+		<div class="waitingForContent" title="${message:waitForLoading}">
+			<div class="loadingImage" title="${message:loading}"></div>
+		</div>
+	</t:block>
+</t:container>

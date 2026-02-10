@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html 
+     PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>k12: Únete, Colabora, Crea</title>
+		<style type="text/css">
+			body {
+				background: white url(background.gif) repeat-x;
+				overflow: hidden;
+				text-align: center;
+			}
+			#content {
+				width: 100%;
+			}
+			#images {
+				width: 300px;
+				margin: 30px auto;
+				text-align: center;
+				position: relative;
+			}
+			#logoDiv {
+				margin: 20px auto;
+				width: 300px;
+				height: 197px;
+				text-align: left;
+			}
+			#wordsDiv {
+				width: 272px;
+				height: 51px;
+				position: absolute;
+				top: 230px;
+				left: -300px;
+			}
+			#prontoDiv {
+				text-align: center;
+				margin-top: 100px;
+				color: #0071BC;
+				font: 20px "Trebuchet MS", Trebuchet, Verdana, Arial;
+			}
+		</style>
+		<script type="text/javascript" src="js/prototype.js"></script>
+		<script type="text/javascript" src="js/scriptaculous.js"></script>
+		<script type="text/javascript">
+			function animate() {
+				new Effect.Grow("logo", {direction:"center", duration: 2});
+				window.setTimeout(function() {
+						var positionX = Math.round($("images").getWidth()/2) - 136;
+						new Effect.Appear("wordsDiv", {
+							duration: 2});
+						new Effect.Morph("wordsDiv",{style:'left: '+positionX+'px;',duration:2,onComplete: function() {}});
+					},500);
+			}
+		</script>
+	</head>
+	<body onload="animate();">
+		<div id="content">
+			<div id="images">
+				<div id="logoDiv">
+					<img src="logo.gif" id="logo" style="display: none;"/>
+				</div>
+				<div id="wordsDiv" style="display: none;">
+					<img src="words.gif" id="words" style="display: inline;"/>
+				</div>
+				<div id="prontoDiv">
+					La dirección que ingresaste no es correcta o no fue encontrada. Intenta reescribir la dirección.
+				</div>
+			</div>
+		</div>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-2565417-1");
+pageTracker._trackPageview();
+</script>
+	</body>
+</html>

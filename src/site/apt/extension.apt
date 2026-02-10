@@ -1,0 +1,83 @@
+Extensiones 
+
+	Una extension debe:
+	
+	* Incluir una clase que implemente cl.k12.core.extensions.ResourceExtension . 
+Para facilitar esto, existen las clases abstractas cl.k12.core.extensions.AbstractUnversionedResourceExtension 
+y cl.k12.core.extensions.AbstractVersionedResourceExtension . La primera clase posee facilidades para manejar
+sólo recursos de un tipo que no son versionados, mientras la segunda puede manejar tanto recursos de tipos
+versionados como recursos de tipo que no son versionados
+
+	* Si se extiende una extension abstracta, será necesario incluir un archivo properties cuyo nombre
+sea el nombre de la extension y que tenga, al menos, las propiedades <humanName> y <defaultName>.
+
+	* Una clase que describa la extension (AppModule.java), la cual se especifica en el pom.xml de la extension.
+En esta clase se especifica al menos los servicios (la clase que implementa ResourceExtension es un servicio) y
+una contribución con la extensionInfo asociada a la extension.
+Además es posible especificar: un package para las entidades de hibernate, una contribución con los resourceType
+o tipos de recurso que maneja esta extensión y finalmente un mapeo al package principal de la extensión, donde,
+por ejemplo, está el subpackage <pages>, donde se encuentran las páginas de la extensión. 
+
+	* Si la extension manejará tipos propios, entonces debe incluir las clases de esos tipos, las cuales deben
+extender a la clase cl.k12.core.model.entities.Resource, implementando el método <<clone()>>. 
+Para los tipos con versiones (es decir, que contengan información que puede variar de una versión a 
+otra del recurso) debe también incluirse una clase que extienda a 
+cl.k12.core.model.entities.VersionedResourceData (también implementando clone()), lugar donde se 
+almacenará dicha información.
+
+	* Para cada tipo propio es necesario contribuir el resourceType en el AppModule.
+	
+	* Opcionalmente es posible utilizar DAOs para acceder a las entidades (siempre y cuando estas persistan 
+utilizando hibernate y especificando el package de las entidades en el AppModule). Para ello es necesario:
+
+		* Crear una interfaz que extienda a cl.k12.core.model.dao.SitedGenericDAO< Entidad, Long> donde
+Entidad es la entidad que administra este DAO.
+
+		* Crear una clase que implemente dicha interfaz, para lo cual es posible extender
+cl.k12.core.model.dao.impl.AbstractHibernateSitedDAO<Entidad, Long>.
+ 
+		* Obtener una instancia de la clase declarada mediante el servicio DAOFactory, para lo cual es
+recomendable declarar un servicio como este:
+
++-------------------------------------------------------------------+
+public static InterfazDAODeLaEntidad buildDAO(DAOFactory factory) {
+		return factory.getDAO(ImplementacionDAODeLaEntidad.class);
+	}
++-------------------------------------------------------------------+
+
+
+* La estructura recomendada de packages es:
+
+-------------------------------------------------------------
++ cl.k12.nombreextension 
+	| package raiz de la extension
+	+ components
+	|	| clases con todos los componentes utilizados por la extension
+	|	| (...)
+	+ dao 
+	|	| interfaces de los DAOs utilizados por la extension
+	|	| (...)
+	|	+ impl
+	|	|	| implementaciones de los DAOs
+	|	|	| (...)
+	+ entities
+	|	| entidades de hibernate que extienden Resource o VersionedResourceData y representan tipos propios
+	|	| (...)
+	+ pages
+	|	| páginas utilizadas por la extension
+	|	| (...)
+	+ services
+	|	| otros servicios de la extension
+	|	| (...)
+	|	+ impl
+	|	|	| implementaciones de los servicios adicionales de la extension
+	|	| AppModule.java - (de acuerdo a la clase declarada en el pom.xml)
+	| NombreExtensionExtension.java - la extension
+	| ResourceTypes.java - variables estáticas finales desde donde se obtiene todos los resourceTypes
+	| NombreExtensionExtension.properties - archivo de propiedades con los mensajes de la extension.
+-------------------------------------------------------------
+
+
+Este sistema de extensiones lo extenderemos, valga la redundancia, a permitir CRUD's para cualquier familia de tipos.
+Por ejemplo, inicialmente servirá para los tipos de recursos y para las informaciones extras de los usuarios (si es alumno,
+profesor, etc, etc). Probablemente un Before-CRUD y un After-CRUD.

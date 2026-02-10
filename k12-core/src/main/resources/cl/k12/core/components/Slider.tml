@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div id="${sliderId}" class="slider" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div class="sliderBackground">
+		<div class="sliderValues">
+			<span>
+				<t:loop source="values" value="currentValue" formState="ITERATION">
+					<t:if test="currentValueSelected">
+						<strong id="${sliderId}_value_${currentValue.key}" class="selected">${currentValue.value}</strong>
+					<p:else>
+						<strong id="${sliderId}_value_${currentValue.key}">${currentValue.value}</strong>
+					</p:else>
+					</t:if>
+				</t:loop>
+			</span>
+		</div>
+		<div id="${sliderId}_track" class="track">
+			<div id="${sliderId}_handle" class="handle selected"></div>
+		</div>
+	</div>
+	<input t:type="hidden" value="value" id="${sliderId}_value" />
+</div>

@@ -1,0 +1,19 @@
+<h1>${title}</h1>
+<hr />
+
+<h2>Por e-mail:</h2>
+<ul>
+	<li>Para consultas relacionadas a nuestra institución escríbanos
+	en nuestro <a href="${t.link('/institucional/formulario de contacto')}">formulario
+	de contacto</a></li>
+</ul>
+<h2>Por teléfono o fax:</h2>
+<ul>
+	<li>Fono: ?????</li>
+	<li>Fax: ?????</li>
+	<li>Por carta: ?????</li>
+</ul>
+<h2>Nuestra Ubicación</h2>
+<ul>
+	<li>Avenida ?????? N ° ?????, Santiago.</li>
+</ul>

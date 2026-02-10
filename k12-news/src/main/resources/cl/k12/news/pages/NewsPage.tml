@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" t:title="Diario mural" xmlns:p="tapestry:parameter">
+	<t:block id="view">
+		<t:icore.cssIncluder stylesheet="newsCss" />
+		<h1>${news.title}</h1>
+		<div class="newsPostContainer">
+			<div t:type="ck/pagedloop" source="newsposts" value="currentPost" rowsPerPage="5" pagerPosition="both">
+				<div class="newPost">
+					<h3 class="postTitle"><a t:type="pagelink" page="news/ViewPost" context="list:news.id,currentPost.id">${currentPost.title}</a></h3>
+					<span class="creado">(por </span>
+					<span class="autor"><t:icore.userPrinter user="currentPost.publishedBy" /></span>
+					<span class="creado"> el <t:output value="currentPost.publishedDate" format="dateFormat"/> )</span>
+					<div class="postContent">
+						<t:outputRaw value="currentPost.content?.text" />
+					</div>
+					<t:if test="currentPost.moreContent">
+						<div>
+							<a t:type="pagelink" page="news/ViewPost" context="list:news.id,currentPost.id" anchor="moreContent">[Seguir leyendo]</a>
+						</div>
+					</t:if>
+				</div>
+				<hr />
+				<p:empty>
+					
+				</p:empty>
+			</div>
+			<t:unless test="atLeastOnePost">
+				<t:delegate to="block:noPublishedPosts" />
+			</t:unless>
+			<t:block t:id="noPublishedPosts">
+				No hay noticias publicadas.
+			</t:block>
+		</div>
+	</t:block>
+	
+	<t:block id="edit">
+		<div>
+			
+		</div>
+	</t:block>
+</html>

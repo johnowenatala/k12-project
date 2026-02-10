@@ -1,0 +1,19 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div id="breadcrumbs" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+	<div>Estás en:</div>
+	<a class="bags" title="Inicio" t:type="pagelink" t:page="icore/resourceadministrator" t:context="prop:rootFolderId" > </a>
+	<t:loop t:source="breadCrumbs" value="breadCrumb">
+		<div>
+			&gt;
+			<a t:type="pagelink" t:page="icore/resourceadministrator" t:context="prop:breadCrumb.id">
+				${breadCrumb.name}
+			</a>
+		</div>
+	</t:loop>
+	<div>
+		&gt;
+		<a t:type="pagelink" t:page="icore/editcore" t:context="prop:resource.id">
+			${resource.name}
+		</a>
+	</div>
+</div>

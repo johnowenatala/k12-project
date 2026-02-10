@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd">
+    <head>
+		<title>${configuration.site.name} - Seleccionar Materiales</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="language" content="es-cl" />
+		<meta name="description" content="Colegio" />
+		<meta name="keywords" content="k12,educacion,liceo,instituto,colegio,corporacion,primaria,secundaria,basica,media" />
+		<link href="${favicon}" rel="shortcut icon" />
+    </head>
+    <body class="resourceSelector">
+    	<div id="insertionPoint" style="display: none;"> </div>
+    	<div id="menuButtonTargetChoser">
+			<div class="popup-content">
+				<div class="popupDownText">Selecciona un Material:</div>
+				<div t:type="icore/treeResourceSelector" callback="function(selectedResource) {window.selectedResource = selectedResource;}" selectedResourceId="resourceId">
+				</div>
+				<div class="actionButtonsHolder">
+					<a t:type="icore/javaScriptButton" class="accept" code="FileBrowserDialogue.selectResource();">Seleccionar</a>
+					<a t:type="icore/javaScriptButton" class="cancel" code="tinyMCEPopup.close();">Cancelar</a>
+				</div>
+			</div>
+		</div>
+    </body></html>

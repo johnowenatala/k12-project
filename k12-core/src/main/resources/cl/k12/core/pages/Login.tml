@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" title="Ingresar" hideLogin="true">
+	<div class="taskZone">
+		<div class="taskZoneTop"></div>
+		<div class="taskZoneBody pageLogIn"  id="loginZone" t:type="zone" t:update="show">
+			<t:delegate to="block:loginBlock" />
+		</div>
+		<div class="taskZoneBottom"></div>
+	</div>
+	<t:block id="loginBlock">
+		<h3>Bienvenid@ a k12</h3>
+		<p class="intructions">Complete los campos para ingresar</p>
+		<hr />
+		<div id="pageLogIn">
+			<div class="">
+				<form t:type="form" t:id="loginForm">
+					<div>
+						<label t:type="label" t:for="formusername">Nombre de Usuario (o rut o correo electrónico)</label><br />
+						<input t:type="textfield" t:id="formusername" value="username" class="inputLogin" validate="required"/>
+					</div>
+					<div>
+						<label t:type="label" t:for="formpassword">Contraseña</label><br />
+						<input t:type="passwordfield" t:id="formpassword" value="password" class="inputLogin" validate="required"/>
+					</div>
+					<div>
+						<a class="fr" t:type="actionLink" t:id="forgetPasswordLink" t:zone="loginZone">¿Olvidó su contraseña?</a>
+					</div>
+					<t:if test="needsCaptcha">
+						<hr />
+						<div class="message warningMessage">
+							<span><span class="icon exclamation_button"></span>${whyCaptchaErrorMessage}</span>
+						</div>
+						<t:icore.captcha />
+					</t:if>
+					<hr />
+					<div class="ac">
+						<button t:type="icore/buttonSubmit" class="unlock" title="Entrar" value="Entrar">Entrar</button>
+					</div>
+				</form>
+			</div>
+			<div class="cb"></div>
+		</div>
+	</t:block>
+	<t:block id="newPasswordSend">
+		<h3>Bienvenid@ a k12</h3>
+		<p class="intructions">Para continuar, revisa tu correo.</p>
+		<p>Te hemos enviado un correo electŕonico para que obtengas una nueva contraseña. Tienes una semana para crear una nueva contraseña
+		con este link o necesitarás solicitar uno nuevo.</p>
+		<hr />
+		<div id="pageLogIn">
+			
+			<div class="ac">
+				<a t:type="actionLink" t:id="backFromForgetPasswordLink2" t:zone="loginZone" t:mixins="icore/likebutton" class="back" title="Volver al Ingreso de Usuario">Volver al Ingreso de Usuario</a>
+			</div>
+		</div>
+	</t:block>
+	<t:block id="requestNewPasswordBlock">
+		<h3>Bienvenid@ a k12</h3>
+		<p class="intructions">Ingrese su correo para enviarle instrucciones de ingreso</p>
+		<hr />
+		<div id="pageLogIn">
+			<div class="">
+				<form t:type="form" t:id="requestNewPassword" t:zone="loginZone">
+					<div>
+						<label t:type="label" t:for="email">Correo electrónico</label><br />
+						<input t:type="textfield" t:id="email" class="inputLogin" validate="required"/>
+					</div>
+					
+					<t:icore.captcha />
+					<hr />
+					<div class="ac">
+						<button t:type="icore/buttonSubmit" class="yes" title="Aceptar" value="Aceptar">Aceptar</button>
+						<a t:type="actionLink" t:id="backFromForgetPasswordLink" t:zone="loginZone" t:mixins="icore/likebutton" class="back" title="Volver al Ingreso de Usuario">Volver al Ingreso de Usuario</a>
+					</div>
+				</form>
+			</div>
+			<div class="cb"></div>
+		</div>
+	</t:block>
+</html>

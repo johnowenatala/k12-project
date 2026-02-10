@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" t:title="Configuración del sitio" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<h1>Configuración del sitio</h1>
+		<form t:type="form">
+			<div class="siteName">
+				<div class="siteNameLabel">Nombre del sitio:</div>
+				<div class="siteNameValue">
+					<span t:id="siteNameEditor"></span>
+				</div>
+			</div>
+			<div class="siteIndexResource">
+				<div t:type="zone" t:id="indexResourceZone">
+					<t:delegate to="block:indexResourceBlock" />
+				</div>
+				<t:block t:id="indexResourceBlock">
+					<span class="indexResourceLabel">Material de inicio:</span>
+					<t:if t:test="configuration.indexResource">
+						<img src="${indexResourceIcon}" alt="ícono" title="${indexResourceType.humanName}" />${completePath}
+					<p:else>
+						<span>No hay un material asociado</span>
+					</p:else>
+					</t:if>
+					<a t:type="eventLink" event="showIndexSelector" class="k12links" href="#" onclick="EditConfiguration.showResourceSelector(this.href); return false;">Cambiar</a>
+				</t:block>
+			</div>
+		</form>
+	</div>
+	
+	<t:block t:id="indexSelectorBlock">
+		<div class="popup-content">
+			<form t:id="chooseIndexResource" t:type="form" zone="indexResourceZone">
+				<div class="popupDownText">Selecciona un Material:</div>
+				<input t:id="selectedResourceInput" t:type="ck/Hidden" t:value="indexResourceIdSelected" />
+				<div t:type="icore/treeResourceSelector" selectedResourceId="indexResourceIdSelected" callback='function(selectedResource) {$("${selectedResourceHiddenId}").value=selectedResource;}'>
+				</div>
+				<div class="actionButtonsHolder">
+					<button t:type="icore/buttonsubmit" class="accept" value="literal:Aceptar" onclick="K12.hideWindow();">Aceptar</button>
+					<button t:type="icore/javaScriptButton" class="cancel" code="K12.hideWindow();">Cancelar</button>
+				</div>
+			</form>				
+		</div>
+	</t:block>
+	</html>

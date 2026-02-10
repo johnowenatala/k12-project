@@ -1,0 +1,11 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter" xmlns:fb="facebook">
+	<t:if test="twitter">
+		<a href="http://twitter.com/share" class="twitter-share-button" data-count="horizontal" data-lang="${locale}">Tweet</a><script type="text/javascript" src="http://platform.twitter.com/widgets.js"></script>
+	</t:if>
+	<t:if test="facebook">
+		<script src="http://connect.facebook.net/es_CL/all.js#xfbml=1"></script>
+		<fb:like layout="button_count" width="110" font="trebuchet ms" style="vertical-align: top"></fb:like>
+	</t:if>
+</div>

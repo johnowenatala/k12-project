@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:k="tapestry-library:icore">
+    <head>
+		<title>${siteName} - ${title}</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="k12-version" content="${k12version}" />
+		<meta name="k12-node" content="${serverName}" />
+		<meta name="language" content="es-cl" />
+		<k:facebookMeta />
+		<meta name="description" content="${siteName}" />
+		<meta name="keywords" content="k12,educacion,liceo,instituto,colegio,corporacion,primaria,secundaria,basica,media" />
+		<link href="${favicon}" rel="shortcut icon" />
+    </head>
+    <body>
+    	<div id="opening"></div>
+    	<t:outputraw value="ieDivOpen" />
+		<div id="feedbackMessages"></div>
+		<div id="loadingInsertPoint"></div>
+		<div id="fullScreen" class="fullScreen" style="display: none"></div>
+    	<div id="insertionPoint" style="display: none"> </div>
+    	<div id="background">
+			<div id="layout">
+				<div id="user" t:type="icore/loginbar" t:hideLogin="hideLogin"></div>
+				<div id="header">
+					<div id="headerLogo" title="${siteName}"></div>
+					<div id="headerTop"><div id="headerExtra"></div></div>
+					<div id="headerDown"></div>
+				</div>
+				<div id="main">
+					<div id="mainInnerBackground">
+						<div id="main-up">
+							<t:if test="sessionState.editMode">				
+								<div class="message warningMessage">
+									Recuerda que estás en la Vista de Editor
+								</div>
+							</t:if>
+						</div>
+						<div id="left">
+							<div id="left-up">
+							</div>
+							<div id="left-middle"><t:body /></div>
+							<div id="left-down"> </div>
+						</div>
+						<div id="right">
+							<div id="right-up"> </div>
+							<div id="right-middle">
+								<div t:type="icore/MainMenuEditor" t:id="mainMenuEditor">
+								</div>
+							</div>
+							<div id="right-down">
+								<div id="partnerLogo"> </div>
+							</div>
+						</div>
+						<div style="clear: both;"> </div>
+					</div>
+				</div>
+				<div id="footer">
+					<div id="footerInnerBackground">
+						<div id="footer-right"></div>
+						<div id="footer-left"></div>
+						<div id="footer-center"><a id="K12" href="http://www.k12.cl">k12.cl</a>
+						  <div id="PUC"><a href="http://www.uc.cl">Pontificia Universidad Católica de Chile</a></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="ending">
+			<div id="e-right"></div>
+			<div id="e-left"></div>
+			<div id="e-center"></div>
+		</div>
+		<t:outputraw value="ieDivClose" />
+		<t:if test="hasWebTrackingCode">
+			<!-- Piwik -->
+			<script type="text/javascript">
+				var pkBaseURL = (("https:" == document.location.protocol) ? "https://huidobro.k12.cl/piwik/" : "http://huidobro.k12.cl/piwik/");
+				document.write(unescape("%3Cscript src='" + pkBaseURL + "piwik.js' type='text/javascript'%3E%3C/script%3E"));
+			</script>
+			<script type="text/javascript">
+				try {
+				var piwikTracker = Piwik.getTracker(pkBaseURL + "pi" + "wik.php", ${webTrackingCode});
+				piwikTracker.trackPageView();
+				piwikTracker.enableLinkTracking();
+				} catch( err ) {}
+			</script>
+			<!-- End Piwik Tag -->
+		</t:if>
+	</body>
+</html>

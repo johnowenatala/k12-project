@@ -1,0 +1,9 @@
+<div t:type="icore/layout" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" t:title="Formulario de Contacto">
+    <t:block id="view">
+        <t:contactForm.contactUserForm contactForm="contactForm" />
+    </t:block>
+    <t:block id="edit">
+        <div>
+        </div>
+    </t:block>
+</div>

@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd"	xmlns:p="tapestry:parameter">
+	<div id="tableHead">
+		<form t:type="form" t:id="filterDocRequests" t:zone="${docRequestListZoneClientId}">
+			<table>
+				<thead>
+					<tr>
+						<td class="spacer">
+						</td>
+						<td class="date">
+							<span>Fecha</span>
+						</td>
+						<td class="user">
+							<span>Usuario</span>
+							<input t:type="icore/userAutocompleter" t:value="userId" t:id="userFilter"/>
+							<input t:type="submit" value="Buscar" class="searchButton" />
+						</td>
+						<td>
+							<label t:type="label" for="docRequestTypeSelect">
+								Documento
+							</label>
+							<select t:type="select" t:id="docRequestTypeSelect" t:model="docRequestTypeSelectModel"
+								t:blankLabel="Ver todos" t:value="docRequestType" class="docRequestSelect"/>
+						</td>
+						<td>
+							<label t:type="label" t:for="requestStateSelect">Estado</label>
+							<select t:type="select" t:id="requestStateSelect" t:value="requestState"
+								blankLabel="literal:Ver todos" class="docRequestSelect"/>
+						</td>
+						<td class="spacer">
+						</td>
+					</tr>
+				</thead>
+			</table>
+		</form>
+	</div>
+	<div id="${docRequestListZoneClientId}" t:type="zone" t:id="docRequestListZone" t:update="show">
+		<table t:id="requestedDocumentsList" id="${requestedDocumentsTableClientId}"
+			t:type="icore/paginatedLoop" t:source="requestedDocumentSource" t:row="loopingDocRequest">
+
+			<t:docrequest.reviewAction docRequest="loopingDocRequest" zone="docRequestListZone" clientId="prop:generateDocRequestClientId(loopingDocRequest)" />
+
+			<p:empty>
+				<tbody>
+					<tr>
+						<td colspan="5" class="docRequestComment">
+							<div>
+								<p>${message:no-requests}</p>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</p:empty>
+		</table>
+	</div>
+
+</t:container>

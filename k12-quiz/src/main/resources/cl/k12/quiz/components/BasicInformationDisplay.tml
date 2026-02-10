@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div class="quizInformation" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<p class="quizDescription">
+		<strong class="descriptionLabel">${message:quizDescription-label}</strong>
+	</p>
+	<div>
+		<t:if test="quiz.description">
+			<div t:type="outputraw" value="quiz.description" />
+		<p:else>
+			${message:quizDescription-empty}
+		</p:else>
+		</t:if>
+	</div>
+	<p class="quizDescription">
+		<strong class="descriptionLabel">${message:quizInstructions-label}</strong>
+	</p>
+	<div>
+		<t:if test="quiz.description">
+			<div t:type="outputraw" value="quiz.instructions" />
+		<p:else>
+			${message:quizInstructions-empty}
+		</p:else>
+		</t:if>
+	</div>
+	<t:if test="displayQuestionQuantity">
+		<p class="quizDescription">
+			<strong class="descriptionLabel">${message:questionsQuantityLabel}</strong> ${quiz.questionsQuantity}
+		</p>
+	</t:if>
+	<p class="quizDescription">
+		<strong class="descriptionLabel">${message:choicesQuantity-label}</strong> ${quiz.alternativesQuantity}
+	</p>
+	<p class="quizDescription">
+		<strong class="descriptionLabel">${message:wrongsDiscount-label}</strong> ${wrongsDiscount}
+	</p>
+	<p class="quizDescription">
+		<strong class="descriptionLabel">${message:quizTime-label}</strong> 
+		<t:if test="quiz.minutesToComplete">
+			${quiz.minutesToComplete} ${message:minutes}
+		<p:else>
+			${message:minutes-empty}
+		</p:else>
+		</t:if>
+	</p>
+</div>

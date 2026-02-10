@@ -1,0 +1,12 @@
+<h1>${title}</h1>
+<hr />
+<p>Estimado <strong>Profesor</strong>, deposite su planificación en el buzón correspondiente.</p>
+#foreach( $course in $courses )
+	<h6>
+		<a href="${t.link($course.fullPath)}">
+		<img style="margin: 0px; border: 0pt none; vertical-align: bottom;" width="30" height="30"
+			src="${t.er('images/buzon.png')}" alt="Buzon" />
+		${course.name}
+		</a>
+	</h6>
+#end 

@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="Modificar Diario Mural" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+    <div id="resourceView">
+		<div class="message">Si quiere, puede revisar el <a t:type="pagelink" page="icore/viewcore" context="news.id">material actualmente publicado</a>.</div>
+		<div id="EditorMessages">
+			<t:if test="infoMessage">
+				<div class="message">${infoMessage}</div>
+			</t:if>
+			<t:if test="warningMessage">
+				<div class="message warningMessage">${warningMessage}</div>
+			</t:if>
+			<t:if test="errorMessage">
+				<div class="message errorMessage">${errorMessage}</div>
+			</t:if>
+			<t:if test="successMessage">
+				<div class="message successMessage">${successMessage}</div>
+			</t:if>
+		</div>
+		
+		<h1 class="newsParentTitle">Diario Mural - Administración</h1>
+		
+		<div class="taskZone newsAdministrator">
+			<div class="taskZoneTop"></div>
+			<div class="taskZoneBody">
+				<div class="newsEditRow">
+					<div class="newsEditRowValue">
+						<h4 t:id="newsTitleEditor"></h4>
+					</div>
+				</div>
+				<hr />
+				<div class="optionsbar">
+					<a t:type="pagelink" t:mixins="icore/likeButton" class="add" page="news/EditPost" context="news.id">Nueva Noticia</a>
+				</div>
+				<div t:type="grid" encoder="encoder" source="news.posts" class="newsAdministrator" row="currentPost" rowsPerPage="20" rowClass="rowClass" add="actions,publisher" exclude="id,content,moreContent,modifiedDate,published" reorder="title,publisher,publishedDate,status,actions">
+					<p:titleCell>
+						<a t:type="pagelink" class="postTitle" page="news/ViewPost" context="list:news.id,currentPost.id">${currentPost.title}</a>
+					</p:titleCell>
+					<p:publisherCell>
+						<t:icore.userPrinter user="currentPost.publishedBy" />
+					</p:publisherCell>
+					<p:publishedDateCell>
+						<div t:type="ck/tooltip" value="prop:completePostPublishedDate">
+							<t:output format="dateFormat" value="currentPost.publishedDate" />
+						</div>
+					</p:publishedDateCell>
+					<p:actionsCell>
+						<a t:type="pagelink" page="news/EditPost" context="list:news.id,currentPost.id" class="news_change" title="Editar" href="#"> </a>
+						<t:icore.multipleToggle class="status" context="currentPost.id" value="currentPost.status" enumMessages="messages" title="${message:status-label}" />
+						<t:icore.commentsSettings for="currentPost" />
+					</p:actionsCell>
+					<p:empty>
+						<div class="newsAdministrator">
+							No hay ninguna noticia en este diario mural.
+						</div>
+					</p:empty>
+				</div>
+				<div class="optionsbar">
+					<a t:type="pagelink" t:mixins="icore/likeButton" class="add" page="news/EditPost" context="news.id">Nueva Noticia</a>
+				</div>
+			</div>
+			<div class="taskZoneBottom"></div>
+		</div>
+		
+	</div>
+</html>

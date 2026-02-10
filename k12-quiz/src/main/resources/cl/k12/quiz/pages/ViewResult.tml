@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html t:type="icore/layout" title="message:pageTitle" xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="resourceView">
+		<div t:type="icore/progressiveDisplay">
+			<div id="quizZone">
+				<h2>${message:quizTitle} - ${quiz.title}</h2>
+				<p class="quizIdentification">
+					<strong>${quiz.grade.name}</strong>
+					- ${quiz.subject.name}
+				</p>
+				<t:unless test="fullResult">
+					<t:unless test="quiz.approved">
+						<div class="message infoMessage">
+							<p>
+								<span class="iconTip writeTip"></span>
+								${sentToMail}
+							</p>
+						</div>
+					</t:unless>
+				</t:unless>
+				<div class="taskZone resultResume">
+					<div class="taskZoneTop"></div>
+					<div class="taskZoneBody">
+						<h3><span t:type="ck/tooltip" value="${printableResult.email}">${printableResult.fullname}</span></h3>
+						<p><small>${finishdate}</small></p>
+						<hr />
+						<p>${message:usedTime}: <strong>${printableResult.time} ${message:minutes}</strong></p>
+						<p>${message:resultResume}:
+							<strong>${printableResult.correctAnswersCount} </strong> <span class="resultIcon correctAnswer"></span> 
+							<strong>${printableResult.incorrectResponsesCount} </strong> <span class="resultIcon incorrectAnswer"></span> 
+							<strong>${printableResult.unansweredQuestionsCount} </strong> <span class="resultIcon leaveOut"></span>
+						</p>
+						<hr />
+					</div>
+					<div class="taskZoneBottom"></div>
+				</div>
+				<t:if test="fullResult">
+					<div id="quizEditor">
+						<ol class="quizView">
+							<li class="quizItem publishedItem" t:type="loop" t:source="questions" t:value="question">
+								<div class="itemStatement" t:type="outputRaw" value="question.container.text"></div>
+								<div class="answerList">
+									<t:delegate to="answerBlock" />
+								</div>
+							</li>
+						</ol>
+					</div>
+				</t:if>
+			</div>
+		</div>
+	</div>
+	<t:block t:id="correctAnswer">
+		<ul>
+			<li class="correctAnswer">
+				<span class="resultIcon correctAnswer"></span>
+				<span>${answer}</span>
+			</li>
+		</ul>
+	</t:block>
+	<t:block t:id="wrongAnswer">
+		<ul>
+			<li>
+				<span class="resultIcon incorrectAnswer"></span>
+				<span>${answer}</span>
+			</li>
+			<li class="correctAnswer" title="${message:correctAnswer}">
+				<strong>${message:correctAnswerPrevText} </strong>
+				<span>${correctAnswer}</span>
+			</li>
+		</ul>
+	</t:block>
+	<t:block t:id="omittedAnswer">
+		<ul>
+			<li>
+				<span class="resultIcon leaveOut"></span>
+				<span>${message:omitted}</span>
+			</li>
+			<li class="correctAnswer" title="${message:correctAnswer}">
+				<strong>${message:correctAnswerPrevText} </strong>
+				<span>${correctAnswer}</span>
+			</li>
+		</ul>
+	</t:block>
+</html>

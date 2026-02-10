@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<t:container xmlns:t="http://tapestry.apache.org/schema/tapestry_5_1_0.xsd" xmlns:p="tapestry:parameter">
+	<div id="${clientId}">
+		<div id="noIE6top">
+		</div>
+		<div id="noIE6mid">
+			<div id="noIE6inner">
+				<span>
+					<a title="cerrar ventana" id="closeNoIE">
+						<strong>Cerrar Ventana</strong>
+					</a>
+					<p>
+						Usted está utilizando <strong>Internet Explorer versión 6</strong>. Por su seguridad y comodidad, le recomendamos 
+						<a>
+							<strong>
+								<a href="http://microsoft.com/ie">
+									actualizar
+								</a>
+							</strong>
+						</a>
+						su versión de Internet Explorer o utilizar otro navegador, como:
+						<br/>
+						<span id="noIE6links">
+							<a href="http://firefox.com">
+								<strong>Mozilla Firefox</strong>
+							</a>
+							/ 
+							<a href="http://google.com/chrome">
+								<strong>Google Chrome</strong>
+							</a>
+							/ 
+							<a href="http://apple.com/safari">
+								<strong>Apple Safari</strong>
+							</a>
+						</span>
+					</p>
+				</span>
+			</div>
+		</div>
+		<div id="noIE6bot">
+		</div>
+	</div>
+</t:container>
